@@ -1,0 +1,3 @@
+[submodule "grounded-kernel"]
+	path = grounded-kernel
+	url = git@github.com:oldnordic/grounded-kernel.git
