@@ -1,0 +1,1211 @@
+{
+  "cases": [
+    {
+      "assertions": 125,
+      "description": "Manifest parity + exact git_status verb across all 3 adapters",
+      "details": {
+        "host_manifest_tests": [
+          {
+            "name": "manifest_validation_shape_and_overreach_events",
+            "status": "ok"
+          },
+          {
+            "name": "sidecar_manifest_errors_and_init_error",
+            "status": "ok"
+          }
+        ],
+        "manifest_sizes_bytes": {
+          "node-gitops": 982,
+          "python-gitops": 980,
+          "rust-gitops": 972
+        },
+        "manifest_token_estimates": {
+          "node-gitops": 245,
+          "python-gitops": 245,
+          "rust-gitops": 243
+        }
+      },
+      "failures": [],
+      "id": "manifest-parity",
+      "section": "A",
+      "status": "passed"
+    },
+    {
+      "assertions": 155,
+      "description": "discover catalog schema/token estimate across all 3",
+      "details": {
+        "catalogs": {
+          "node-gitops": {
+            "bytes": 817,
+            "manifest_estimate": 245,
+            "token_estimate": 199
+          },
+          "python-gitops": {
+            "bytes": 815,
+            "manifest_estimate": 245,
+            "token_estimate": 198
+          },
+          "rust-gitops": {
+            "bytes": 807,
+            "manifest_estimate": 243,
+            "token_estimate": 196
+          }
+        }
+      },
+      "failures": [],
+      "id": "discover-full",
+      "section": "A",
+      "status": "passed"
+    },
+    {
+      "assertions": 75,
+      "description": "discover --task match",
+      "details": {},
+      "failures": [],
+      "id": "discover-task-match",
+      "section": "A",
+      "status": "passed"
+    },
+    {
+      "assertions": 72,
+      "description": "discover --task keyword",
+      "details": {},
+      "failures": [],
+      "id": "discover-task-keyword",
+      "section": "A",
+      "status": "passed"
+    },
+    {
+      "assertions": 150,
+      "description": "discover --task fallback",
+      "details": {},
+      "failures": [],
+      "id": "discover-task-nomatch",
+      "section": "A",
+      "status": "passed"
+    },
+    {
+      "assertions": 6,
+      "description": "discover invalid descriptor exit 2",
+      "details": {},
+      "failures": [],
+      "id": "discover-bad-descriptor",
+      "section": "A",
+      "status": "passed"
+    },
+    {
+      "assertions": 9,
+      "description": "discover invalid policy exit 2",
+      "details": {},
+      "failures": [],
+      "id": "discover-bad-policy",
+      "section": "A",
+      "status": "passed"
+    },
+    {
+      "assertions": 2,
+      "description": "--version exact output",
+      "details": {},
+      "failures": [],
+      "id": "version",
+      "section": "A",
+      "status": "passed"
+    },
+    {
+      "assertions": 200,
+      "description": "clean repo status",
+      "details": {
+        "adapters": {
+          "node-gitops": {
+            "elapsed_ms": 38.859,
+            "ok": true,
+            "receipts": 1
+          },
+          "python-gitops": {
+            "elapsed_ms": 64.036,
+            "ok": true,
+            "receipts": 1
+          },
+          "rust-gitops": {
+            "elapsed_ms": 393.413,
+            "ok": true,
+            "receipts": 1
+          }
+        }
+      },
+      "failures": [],
+      "id": "git-clean",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 285,
+      "description": "clean repo explicit path '.'",
+      "details": {},
+      "failures": [],
+      "id": "git-clean-explicit-path",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 167,
+      "description": "dirty repo status",
+      "details": {},
+      "failures": [],
+      "id": "git-dirty",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 161,
+      "description": "git_status in subdirectory",
+      "details": {},
+      "failures": [],
+      "id": "git-subdir",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 182,
+      "description": "non-git directory",
+      "details": {},
+      "failures": [],
+      "id": "git-nongit",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 137,
+      "description": "unknown verb",
+      "details": {},
+      "failures": [],
+      "id": "git-unknown-verb",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 126,
+      "description": "args path wrong type",
+      "details": {},
+      "failures": [],
+      "id": "git-invalid-args-type",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 126,
+      "description": "args path empty",
+      "details": {},
+      "failures": [],
+      "id": "git-invalid-args-empty",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 126,
+      "description": "args extra key",
+      "details": {},
+      "failures": [],
+      "id": "git-invalid-args-extra",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 9,
+      "description": "args array -> CLI exit 2",
+      "details": {},
+      "failures": [],
+      "id": "git-invalid-args-array",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 9,
+      "description": "args bad JSON -> CLI exit 2",
+      "details": {},
+      "failures": [],
+      "id": "git-invalid-args-badjson",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 123,
+      "description": "path not found",
+      "details": {},
+      "failures": [],
+      "id": "git-path-not-found",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 123,
+      "description": "path is file",
+      "details": {},
+      "failures": [],
+      "id": "git-path-is-file",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 153,
+      "description": "relative path outside workspace",
+      "details": {},
+      "failures": [],
+      "id": "git-path-outside-rel",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 168,
+      "description": "absolute path outside workspace",
+      "details": {},
+      "failures": [],
+      "id": "git-path-outside-abs",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 162,
+      "description": "symlink escape",
+      "details": {},
+      "failures": [],
+      "id": "git-path-symlink-escape",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 53,
+      "description": "fixture denied_exec callback denial",
+      "details": {},
+      "failures": [],
+      "id": "git-exec-denied",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 158,
+      "description": "production manifest overreach under no_git",
+      "details": {},
+      "failures": [],
+      "id": "git-exec-denied-production",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 161,
+      "description": "verb not in allowed_verbs",
+      "details": {},
+      "failures": [],
+      "id": "git-verb-denied",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 53,
+      "description": "manifest max_output_bytes overreach",
+      "details": {},
+      "failures": [],
+      "id": "git-manifest-overreach-limit",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 42,
+      "description": "initialize protocol version mismatch",
+      "details": {},
+      "failures": [],
+      "id": "git-initialize-version-mismatch",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 42,
+      "description": "manifest adapter.id != descriptor.id",
+      "details": {},
+      "failures": [],
+      "id": "git-bad-adapter-id",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 42,
+      "description": "missing wasm module",
+      "details": {},
+      "failures": [],
+      "id": "git-unavailable-module",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 42,
+      "description": "missing sidecar executable",
+      "details": {},
+      "failures": [],
+      "id": "git-unavailable-executable",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 129,
+      "description": "git missing from PATH",
+      "details": {},
+      "failures": [],
+      "id": "git-missing-git-binary",
+      "section": "B",
+      "status": "passed"
+    },
+    {
+      "assertions": 167,
+      "description": "budget large preserves full status",
+      "details": {},
+      "failures": [],
+      "id": "budget-large",
+      "section": "C",
+      "status": "passed"
+    },
+    {
+      "assertions": 182,
+      "description": "budget 30 truncates status",
+      "details": {
+        "adapters": {
+          "node-gitops": {
+            "status_len": 40,
+            "token_estimate": 105
+          },
+          "python-gitops": {
+            "status_len": 40,
+            "token_estimate": 105
+          },
+          "rust-gitops": {
+            "status_len": 40,
+            "token_estimate": 105
+          }
+        }
+      },
+      "failures": [],
+      "id": "budget-truncates-status",
+      "section": "C",
+      "status": "passed"
+    },
+    {
+      "assertions": 161,
+      "description": "tiny budget floor marker",
+      "details": {},
+      "failures": [],
+      "id": "budget-tiny-floor",
+      "section": "C",
+      "status": "passed"
+    },
+    {
+      "assertions": 438,
+      "description": "exact budget boundary B and B-1",
+      "details": {
+        "adapters": {
+          "node-gitops": {
+            "B": 33,
+            "truncated_at_B_minus_1": true
+          },
+          "python-gitops": {
+            "B": 33,
+            "truncated_at_B_minus_1": true
+          },
+          "rust-gitops": {
+            "B": 33,
+            "truncated_at_B_minus_1": true
+          }
+        }
+      },
+      "failures": [],
+      "id": "budget-exact-boundary",
+      "section": "C",
+      "status": "passed"
+    },
+    {
+      "assertions": 6,
+      "description": "budget CLI range exit 2",
+      "details": {},
+      "failures": [],
+      "id": "budget-zero-cli",
+      "section": "C",
+      "status": "passed"
+    },
+    {
+      "assertions": 143,
+      "description": "truncated payload parity across adapters",
+      "details": {},
+      "failures": [],
+      "id": "budget-truncation-adapters-parity",
+      "section": "C",
+      "status": "passed"
+    },
+    {
+      "assertions": 326,
+      "description": "receipt fields, seal recomputation, timestamps",
+      "details": {
+        "host_unit_tests": {
+          "receipt-fields-seal": {
+            "matched": [
+              {
+                "name": "receipt_seal_matches_python_oracle_vectors",
+                "status": "ok"
+              }
+            ],
+            "patterns": [
+              "receipt_seal",
+              "seal.*oracle",
+              "seal"
+            ]
+          }
+        },
+        "seal_assertions": [
+          {
+            "adapter": "python-gitops",
+            "case": "clean",
+            "chain_valid": true,
+            "hash_valid": true
+          },
+          {
+            "adapter": "python-gitops",
+            "case": "dirty",
+            "chain_valid": true,
+            "hash_valid": true
+          },
+          {
+            "adapter": "node-gitops",
+            "case": "clean",
+            "chain_valid": true,
+            "hash_valid": true
+          },
+          {
+            "adapter": "node-gitops",
+            "case": "dirty",
+            "chain_valid": true,
+            "hash_valid": true
+          },
+          {
+            "adapter": "rust-gitops",
+            "case": "clean",
+            "chain_valid": true,
+            "hash_valid": true
+          },
+          {
+            "adapter": "rust-gitops",
+            "case": "dirty",
+            "chain_valid": true,
+            "hash_valid": true
+          }
+        ]
+      },
+      "failures": [],
+      "id": "receipt-fields-seal",
+      "section": "D",
+      "status": "passed"
+    },
+    {
+      "assertions": 72,
+      "description": "two-command receipt chain",
+      "details": {},
+      "failures": [],
+      "id": "receipt-chain-two-commands",
+      "section": "D",
+      "status": "passed"
+    },
+    {
+      "assertions": 19,
+      "description": "receipt chain reset across bench invocations",
+      "details": {
+        "host_unit_tests": {
+          "receipt-chain-reset-bench": {
+            "matched": [
+              {
+                "name": "cli_bench_shape_persistence_and_stats",
+                "status": "ok"
+              },
+              {
+                "name": "cli_bench_wasm_persistent_instance",
+                "status": "ok"
+              },
+              {
+                "name": "exec_success_default_cwd_stdin_and_chain",
+                "status": "ok"
+              },
+              {
+                "name": "sidecar_two_exec_receipt_chain",
+                "status": "ok"
+              }
+            ],
+            "patterns": [
+              "chain",
+              "bench.*persist"
+            ]
+          }
+        }
+      },
+      "failures": [],
+      "id": "receipt-chain-reset-bench",
+      "section": "D",
+      "status": "passed"
+    },
+    {
+      "assertions": 57,
+      "description": "exec timeout receipt",
+      "details": {
+        "host_unit_tests": {
+          "receipt-exec-timeout": {
+            "matched": [
+              {
+                "name": "exec_timeout_kills_and_marks_receipt",
+                "status": "ok"
+              },
+              {
+                "name": "exec_timeout_kills_process_group_children",
+                "status": "ok"
+              }
+            ],
+            "patterns": [
+              "exec_timeout",
+              "timeout.*exec",
+              "receipt.*timeout",
+              "sleep"
+            ]
+          }
+        }
+      },
+      "failures": [],
+      "id": "receipt-exec-timeout",
+      "section": "D",
+      "status": "passed"
+    },
+    {
+      "assertions": 56,
+      "description": "host/exec stdin receipt",
+      "details": {
+        "host_unit_tests": {
+          "receipt-stdin": {
+            "matched": [
+              {
+                "name": "exec_success_default_cwd_stdin_and_chain",
+                "status": "ok"
+              }
+            ],
+            "patterns": [
+              "stdin"
+            ]
+          }
+        }
+      },
+      "failures": [],
+      "id": "receipt-stdin",
+      "section": "D",
+      "status": "passed"
+    },
+    {
+      "assertions": 45,
+      "description": "host/exec missing executable UNAVAILABLE",
+      "details": {
+        "host_unit_tests": {
+          "receipt-missing-executable": {
+            "matched": [
+              {
+                "name": "exec_missing_executable_unavailable_no_receipt",
+                "status": "ok"
+              }
+            ],
+            "patterns": [
+              "missing_exec",
+              "missing.*exec",
+              "unavailable.*exec",
+              "exec.*unavailable"
+            ]
+          }
+        }
+      },
+      "failures": [],
+      "id": "receipt-missing-executable",
+      "section": "D",
+      "status": "passed"
+    },
+    {
+      "assertions": 53,
+      "description": "host/exec default cwd",
+      "details": {
+        "host_unit_tests": {
+          "receipt-default-cwd": {
+            "matched": [
+              {
+                "name": "exec_success_default_cwd_stdin_and_chain",
+                "status": "ok"
+              }
+            ],
+            "patterns": [
+              "default_cwd",
+              "cwd_default",
+              "default.*cwd"
+            ]
+          }
+        }
+      },
+      "failures": [],
+      "id": "receipt-default-cwd",
+      "section": "D",
+      "status": "passed"
+    },
+    {
+      "assertions": 11,
+      "description": "production WASM imports/exports",
+      "details": {
+        "exports": {
+          "alloc": "func",
+          "dealloc": "func",
+          "gkh_call": "func",
+          "gkh_init": "func",
+          "gkh_manifest": "func",
+          "memory": "memory"
+        },
+        "imports": [
+          {
+            "kind": "func",
+            "module": "gkh",
+            "name": "gkh_host_exec"
+          },
+          {
+            "kind": "func",
+            "module": "gkh",
+            "name": "gkh_host_handle_len"
+          },
+          {
+            "kind": "func",
+            "module": "gkh",
+            "name": "gkh_host_handle_drop"
+          },
+          {
+            "kind": "func",
+            "module": "gkh",
+            "name": "gkh_host_handle_read"
+          }
+        ],
+        "module_bytes": 38354
+      },
+      "failures": [],
+      "id": "wasm-imports-clean",
+      "section": "E",
+      "status": "passed"
+    },
+    {
+      "assertions": 260,
+      "description": "fixture forbidden WASM import rejected",
+      "details": {},
+      "failures": [],
+      "id": "wasm-forbidden-import",
+      "section": "E",
+      "status": "passed"
+    },
+    {
+      "assertions": 49,
+      "description": "guest source/WASI linker absence",
+      "details": {
+        "audited_sources": [
+          "phase1/adapters/rust_gitops/src/lib.rs",
+          "phase1/adapters/rust_gitops/Cargo.toml"
+        ]
+      },
+      "failures": [],
+      "id": "wasm-no-wasi-linking",
+      "section": "E",
+      "status": "passed"
+    },
+    {
+      "assertions": 43,
+      "description": "WASM fuel exhaustion",
+      "details": {},
+      "failures": [],
+      "id": "wasm-fuel-exhausted",
+      "section": "E",
+      "status": "passed"
+    },
+    {
+      "assertions": 43,
+      "description": "WASM epoch wall timeout",
+      "details": {},
+      "failures": [],
+      "id": "wasm-wall-timeout",
+      "section": "E",
+      "status": "passed"
+    },
+    {
+      "assertions": 43,
+      "description": "WASM memory limit",
+      "details": {
+        "wasm_memory_limit_bytes": 1245184
+      },
+      "failures": [],
+      "id": "wasm-memory-limit",
+      "section": "E",
+      "status": "passed"
+    },
+    {
+      "assertions": 7,
+      "description": "production WASM source audit",
+      "details": {
+        "audit": "pass",
+        "audited_sources": [
+          "phase1/adapters/rust_gitops/src/lib.rs"
+        ]
+      },
+      "failures": [],
+      "id": "wasm-no-fs-net",
+      "section": "E",
+      "status": "passed"
+    },
+    {
+      "assertions": 7,
+      "description": "Python sidecar static source audit",
+      "details": {
+        "audit": "pass",
+        "audited_sources": [
+          {
+            "file": "adapter.py",
+            "stripped_chars": 14411
+          }
+        ],
+        "banned_patterns": [
+          "\\bimport\\s+(subprocess|socket|urllib|http|ctypes|multiprocessing|pty|resource)\\b",
+          "\\bfrom\\s+(subprocess|socket|urllib|http|ctypes|multiprocessing|pty)\\b",
+          "\\bos\\.(system|popen|exec[lvpe]*|spawn[lvpe]*|fork|open)\\b",
+          "\\bopen\\s*\\(",
+          "\\bexec\\s*\\(",
+          "\\beval\\s*\\(",
+          "__import__\\s*\\(",
+          "\\bcompile\\s*\\(",
+          "\\binput\\s*\\("
+        ],
+        "gitops_reuse": {
+          "called": true,
+          "imported": true
+        }
+      },
+      "failures": [],
+      "id": "sidecar-source-audit-python",
+      "section": "F",
+      "status": "passed"
+    },
+    {
+      "assertions": 7,
+      "description": "Node sidecar static source audit",
+      "details": {
+        "audit": "pass",
+        "audited_sources": [
+          {
+            "file": "adapter.mjs",
+            "stripped_chars": 12661
+          }
+        ],
+        "banned_patterns": [
+          "child_process",
+          "node:child_process",
+          "node:fs",
+          "from\\s+['\\\"]fs",
+          "require\\s*\\(\\s*['\\\"]fs",
+          "node:net",
+          "node:http",
+          "node:https",
+          "node:dgram",
+          "node:tls",
+          "node:worker_threads",
+          "node:vm",
+          "\\bfetch\\s*\\(",
+          "Deno\\.",
+          "Bun\\.",
+          "process\\.dlopen",
+          "process\\.binding",
+          "eval\\s*\\(",
+          "new\\s+Function",
+          "WebAssembly\\.(instantiate|compile)",
+          "import\\s*\\(",
+          "\\b(spawn|exec|execFile|fork)\\s*\\("
+        ]
+      },
+      "failures": [],
+      "id": "sidecar-source-audit-node",
+      "section": "F",
+      "status": "passed"
+    },
+    {
+      "assertions": 93,
+      "description": "sidecar lifecycle protocol + host lifecycle tests",
+      "details": {
+        "host_unit_tests": {
+          "lifecycle-initialize-health": {
+            "matched": [
+              {
+                "name": "sidecar_session_health_and_shutdown_exit",
+                "status": "ok"
+              },
+              {
+                "name": "sidecar_lifecycle_before_init_unknown_method_shutdown",
+                "status": "ok"
+              },
+              {
+                "name": "wasm_session_health_and_shutdown",
+                "status": "ok"
+              }
+            ],
+            "patterns": [
+              "lifecycle",
+              "initialize.*health",
+              "health.*initialize",
+              "shutdown",
+              "before.*init"
+            ]
+          }
+        }
+      },
+      "failures": [],
+      "id": "lifecycle-initialize-health",
+      "section": "G",
+      "status": "passed"
+    },
+    {
+      "assertions": 86,
+      "description": "sidecar id type collision",
+      "details": {},
+      "failures": [],
+      "id": "sidecar-id-collision",
+      "section": "G",
+      "status": "passed"
+    },
+    {
+      "assertions": 43,
+      "description": "sidecar stdout noise rejected",
+      "details": {},
+      "failures": [],
+      "id": "sidecar-stdout-purity",
+      "section": "G",
+      "status": "passed"
+    },
+    {
+      "assertions": 45,
+      "description": "slow sidecar invoke timeout and kill",
+      "details": {},
+      "failures": [],
+      "id": "sidecar-invoke-timeout",
+      "section": "G",
+      "status": "passed"
+    },
+    {
+      "assertions": 43,
+      "description": "sidecar exits after initialize",
+      "details": {},
+      "failures": [],
+      "id": "sidecar-exit-mid-invoke",
+      "section": "G",
+      "status": "passed"
+    },
+    {
+      "assertions": 156,
+      "description": "production adapter under timeout_short",
+      "details": {
+        "adapters": {
+          "node-gitops": {
+            "elapsed_ms": 39.002,
+            "ok": true
+          },
+          "python-gitops": {
+            "elapsed_ms": 78.418,
+            "ok": true
+          },
+          "rust-gitops": {
+            "elapsed_ms": 391.207,
+            "ok": true
+          }
+        }
+      },
+      "failures": [],
+      "id": "cli-invoke-timeout-produces-envelope",
+      "section": "G",
+      "status": "passed"
+    },
+    {
+      "assertions": 15,
+      "description": "CLI exit code contract",
+      "details": {},
+      "failures": [],
+      "id": "cli-exit-codes",
+      "section": "G",
+      "status": "passed"
+    },
+    {
+      "assertions": 150,
+      "description": "bench output shape and summary",
+      "details": {
+        "adapters": {
+          "node-gitops": {
+            "init_ms": 0.135,
+            "iterations": 5,
+            "manifest_ms": 23.383,
+            "mean_ms": 8.323,
+            "p95_ms": 9.732
+          },
+          "python-gitops": {
+            "init_ms": 0.146,
+            "iterations": 5,
+            "manifest_ms": 43.624,
+            "mean_ms": 7.671,
+            "p95_ms": 9.704
+          },
+          "rust-gitops": {
+            "init_ms": 0.058,
+            "iterations": 5,
+            "manifest_ms": 377.738,
+            "mean_ms": 8.4,
+            "p95_ms": 9.612
+          }
+        }
+      },
+      "failures": [],
+      "id": "bench-shape",
+      "section": "G",
+      "status": "passed"
+    },
+    {
+      "assertions": 25,
+      "description": "bench reuses sidecar process/instance",
+      "details": {
+        "host_unit_tests": {
+          "bench-persistent-reuse": {
+            "matched": [
+              {
+                "name": "cli_bench_shape_persistence_and_stats",
+                "status": "ok"
+              },
+              {
+                "name": "cli_bench_wasm_persistent_instance",
+                "status": "ok"
+              }
+            ],
+            "patterns": [
+              "cli_bench_shape_persistence_and_stats",
+              "bench.*reuse",
+              "persist",
+              "spawn.*once"
+            ]
+          }
+        }
+      },
+      "failures": [],
+      "id": "bench-persistent-reuse",
+      "section": "G",
+      "status": "passed"
+    },
+    {
+      "assertions": 9,
+      "description": "bench reuses manifest/initialize",
+      "details": {
+        "host_unit_tests": {
+          "bench-per-iteration-envelope": {
+            "matched": [
+              {
+                "name": "cli_bench_shape_persistence_and_stats",
+                "status": "ok"
+              }
+            ],
+            "patterns": [
+              "cli_bench_shape_persistence_and_stats",
+              "per_iteration",
+              "per-iteration",
+              "bench.*envelope",
+              "initialize.*once"
+            ]
+          }
+        }
+      },
+      "failures": [],
+      "id": "bench-per-iteration-envelope",
+      "section": "G",
+      "status": "passed"
+    },
+    {
+      "assertions": 0,
+      "description": "cancel notification (optional for G1)",
+      "details": {
+        "host_unit_tests": {
+          "cancel-notification": {
+            "matched": [],
+            "patterns": [
+              "cancel"
+            ]
+          }
+        },
+        "skip_reason": "CASES.md marks cancel-notification optional for G1; host CLI never sends cancel (PROTOCOL.md \u00a76)"
+      },
+      "failures": [],
+      "id": "cancel-notification",
+      "section": "G",
+      "status": "skipped"
+    },
+    {
+      "assertions": 7,
+      "description": "host offline build and wasmtime pin",
+      "details": {
+        "build_elapsed_s": 2.845
+      },
+      "failures": [],
+      "id": "host-build-offline",
+      "section": "H",
+      "status": "passed"
+    },
+    {
+      "assertions": 12,
+      "description": "guest offline wasm build",
+      "details": {
+        "build_elapsed_s": 0.021,
+        "fixture_wasm_builds": {
+          "forbidden_import": {
+            "copied": true,
+            "rc": 0
+          },
+          "infinite_loop": {
+            "copied": true,
+            "rc": 0
+          },
+          "instance_counter": {
+            "copied": true,
+            "rc": 0
+          },
+          "memory_hog": {
+            "copied": true,
+            "rc": 0
+          }
+        }
+      },
+      "failures": [],
+      "id": "guest-build-offline",
+      "section": "H",
+      "status": "passed"
+    },
+    {
+      "assertions": 4,
+      "description": "host/sidecar no-shell source audit",
+      "details": {
+        "host_sources": [
+          "budget.rs",
+          "engine.rs",
+          "error.rs",
+          "exec.rs",
+          "lib.rs",
+          "main.rs",
+          "policy.rs",
+          "receipt.rs",
+          "sidecar.rs",
+          "wasm.rs"
+        ],
+        "shell_patterns": [
+          "\\bsh\\s+-c\\b",
+          "\\bbash\\s+-c\\b",
+          "Command::new\\s*\\(\\s*\"(?:sh|bash)\"\\s*\\)",
+          "Command::new\\s*\\(\\s*\"/bin/(?:sh|bash)\"\\s*\\)"
+        ]
+      },
+      "failures": [],
+      "id": "no-shell-git",
+      "section": "H",
+      "status": "passed"
+    },
+    {
+      "assertions": 2,
+      "description": "grounded-kernel untouched before/after",
+      "details": {
+        "after": "",
+        "before": ""
+      },
+      "failures": [],
+      "id": "submodule-clean",
+      "section": "H",
+      "status": "passed"
+    }
+  ],
+  "generated_at": "2026-12-14T23:21:03.681437+00:00",
+  "host_unit_tests": {
+    "elapsed_s": 2.468,
+    "rc": 0,
+    "stderr_tail": "   Compiling gkh-adapter-host v0.1.0 (/Users/jarad/git/ldlt-gkern/phase1/host-rs)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.54s\n     Running unittests src/lib.rs (target/debug/deps/gkh_adapter_host-68a0bdb9560d3364)\n     Running unittests src/main.rs (target/debug/deps/gkh_adapter_host-7e097ac6b2da3771)\n     Running tests/canonical_receipt_budget.rs (target/debug/deps/canonical_receipt_budget-2b3056175203f641)\n     Running tests/cli_bench.rs (target/debug/deps/cli_bench-05f84ee55708b486)\n     Running tests/policy_manifest.rs (target/debug/deps/policy_manifest-f66af5dd6c25d472)\n     Running tests/sidecar_wasm.rs (target/debug/deps/sidecar_wasm-5a54b53d6cd099f0)\n   Doc-tests gkh_adapter_host\n",
+    "stdout_tail": "\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 11 tests\ntest shrink_picks_longest_list_not_first ... ok\ntest shrink_pops_longest_list_lexicographic_tie ... ok\ntest estimate_is_canonical_len_div_4 ... ok\ntest enforce_budget_noop_when_within_budget ... ok\ntest canonical_json_matches_python_ensure_ascii ... ok\ntest shrink_respects_len1_and_80_char_floor ... ok\ntest enforce_budget_tiny_floor_keeps_marker ... ok\ntest timestamp_formatting_known_epochs ... ok\ntest shrink_skips_truncation_note_strings ... ok\ntest enforce_budget_adds_marker_and_respects_utf8_codepoints ... ok\ntest receipt_seal_matches_python_oracle_vectors ... ok\n\ntest result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 9 tests\ntest cli_version_exact ... ok\ntest cli_wasm_missing_module_and_discover_overreach ... ok\ntest cli_bench_shape_persistence_and_stats ... ok\ntest cli_budget_truncation_envelope_dual_note ... ok\ntest cli_input_errors_exit_2_no_stdout ... ok\ntest cli_bench_handshake_failure_shape ... ok\ntest cli_bench_wasm_persistent_instance ... ok\ntest cli_invoke_success_default_budget_and_error_envelope ... ok\ntest cli_discover_and_task_filter ... ok\n\ntest result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s\n\n\nrunning 14 tests\ntest args_schema_validation_and_defaults ... ok\ntest exec_allowlist_and_malformed_params ... ok\ntest exec_cwd_escape_symlink_and_invalid ... ok\ntest exec_missing_executable_unavailable_no_receipt ... ok\ntest manifest_validation_shape_and_overreach_events ... ok\ntest timeout_seconds_formatting ... ok\ntest descriptor_validation_and_path_resolution ... ok\ntest path_resolution_and_symlink_escape ... ok\ntest exec_output_cap_prefix_only ... ok\ntest policy_validation_rules_and_relative_workspace ... ok\ntest exec_success_default_cwd_stdin_and_chain ... ok\ntest exec_invoke_deadline_produces_killed_receipt ... ok\ntest exec_timeout_kills_and_marks_receipt ... ok\ntest exec_timeout_kills_process_group_children ... ok\n\ntest result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s\n\n\nrunning 20 tests\ntest canonical_output_is_sorted_and_ascii ... ok\ntest sidecar_stdout_purity_protocol_error ... ok\ntest sidecar_id_collision_protocol_error_no_hang ... ok\ntest sidecar_exit_mid_invoke_protocol_error ... ok\ntest sidecar_session_health_and_shutdown_exit ... ok\ntest sidecar_lifecycle_before_init_unknown_method_shutdown ... ok\ntest sidecar_callback_denial_propagates_error_and_event ... ok\ntest sidecar_invoke_callback_success_and_receipt ... ok\ntest wasm_missing_module_unavailable ... ok\ntest sidecar_two_exec_receipt_chain ... ok\ntest wasm_forbidden_import_adapter_error ... ok\ntest wasm_fuel_exhaustion_limit_exceeded ... ok\ntest wasm_session_health_and_shutdown ... ok\ntest wasm_host_exec_denied_event ... ok\ntest sidecar_manifest_errors_and_init_error ... ok\ntest wasm_host_exec_callback_receipt_and_handle_cleanup ... ok\ntest wasm_basic_invoke_and_discover ... ok\ntest wasm_unknown_verb_and_invalid_args ... ok\ntest sidecar_invoke_timeout_kills_process ... ok\ntest wasm_wall_timeout_epoch_interrupt ... ok\n\ntest result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+    "suite_results": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s",
+      "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s",
+      "test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+    ],
+    "tests": {
+      "args_schema_validation_and_defaults": "ok",
+      "canonical_json_matches_python_ensure_ascii": "ok",
+      "canonical_output_is_sorted_and_ascii": "ok",
+      "cli_bench_handshake_failure_shape": "ok",
+      "cli_bench_shape_persistence_and_stats": "ok",
+      "cli_bench_wasm_persistent_instance": "ok",
+      "cli_budget_truncation_envelope_dual_note": "ok",
+      "cli_discover_and_task_filter": "ok",
+      "cli_input_errors_exit_2_no_stdout": "ok",
+      "cli_invoke_success_default_budget_and_error_envelope": "ok",
+      "cli_version_exact": "ok",
+      "cli_wasm_missing_module_and_discover_overreach": "ok",
+      "descriptor_validation_and_path_resolution": "ok",
+      "enforce_budget_adds_marker_and_respects_utf8_codepoints": "ok",
+      "enforce_budget_noop_when_within_budget": "ok",
+      "enforce_budget_tiny_floor_keeps_marker": "ok",
+      "estimate_is_canonical_len_div_4": "ok",
+      "exec_allowlist_and_malformed_params": "ok",
+      "exec_cwd_escape_symlink_and_invalid": "ok",
+      "exec_invoke_deadline_produces_killed_receipt": "ok",
+      "exec_missing_executable_unavailable_no_receipt": "ok",
+      "exec_output_cap_prefix_only": "ok",
+      "exec_success_default_cwd_stdin_and_chain": "ok",
+      "exec_timeout_kills_and_marks_receipt": "ok",
+      "exec_timeout_kills_process_group_children": "ok",
+      "manifest_validation_shape_and_overreach_events": "ok",
+      "path_resolution_and_symlink_escape": "ok",
+      "policy_validation_rules_and_relative_workspace": "ok",
+      "receipt_seal_matches_python_oracle_vectors": "ok",
+      "shrink_picks_longest_list_not_first": "ok",
+      "shrink_pops_longest_list_lexicographic_tie": "ok",
+      "shrink_respects_len1_and_80_char_floor": "ok",
+      "shrink_skips_truncation_note_strings": "ok",
+      "sidecar_callback_denial_propagates_error_and_event": "ok",
+      "sidecar_exit_mid_invoke_protocol_error": "ok",
+      "sidecar_id_collision_protocol_error_no_hang": "ok",
+      "sidecar_invoke_callback_success_and_receipt": "ok",
+      "sidecar_invoke_timeout_kills_process": "ok",
+      "sidecar_lifecycle_before_init_unknown_method_shutdown": "ok",
+      "sidecar_manifest_errors_and_init_error": "ok",
+      "sidecar_session_health_and_shutdown_exit": "ok",
+      "sidecar_stdout_purity_protocol_error": "ok",
+      "sidecar_two_exec_receipt_chain": "ok",
+      "timeout_seconds_formatting": "ok",
+      "timestamp_formatting_known_epochs": "ok",
+      "wasm_basic_invoke_and_discover": "ok",
+      "wasm_forbidden_import_adapter_error": "ok",
+      "wasm_fuel_exhaustion_limit_exceeded": "ok",
+      "wasm_host_exec_callback_receipt_and_handle_cleanup": "ok",
+      "wasm_host_exec_denied_event": "ok",
+      "wasm_missing_module_unavailable": "ok",
+      "wasm_session_health_and_shutdown": "ok",
+      "wasm_unknown_verb_and_invalid_args": "ok",
+      "wasm_wall_timeout_epoch_interrupt": "ok"
+    }
+  },
+  "report_schema": "gkh-phase1-conformance-report/1.0",
+  "runner": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.9.6"
+  },
+  "summary": {
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 69,
+    "skipped": 1,
+    "total": 70
+  }
+}

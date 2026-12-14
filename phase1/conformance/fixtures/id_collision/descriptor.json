@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "sidecar.py"
+  ],
+  "id": "id-collision",
+  "kind": "sidecar",
+  "source_paths": [
+    "sidecar.py"
+  ]
+}

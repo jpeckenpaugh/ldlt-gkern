@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "sidecar.py"
+  ],
+  "id": "init-version-mismatch",
+  "kind": "sidecar",
+  "source_paths": [
+    "sidecar.py"
+  ]
+}

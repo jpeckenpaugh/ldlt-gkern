@@ -1,0 +1,52 @@
+{
+  "adapter": {
+    "id": "slow-sidecar",
+    "language": "python",
+    "transport": "stdio-jsonrpc"
+  },
+  "limits": {
+    "max_output_bytes": 1048576
+  },
+  "protocol_version": "gkh-adapter/1.0",
+  "requested_permissions": {
+    "exec": [
+      "git"
+    ],
+    "fs_read": [],
+    "fs_write": [],
+    "network": []
+  },
+  "verbs": {
+    "git_status": {
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "default": ".",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "keywords": [
+        "git",
+        "status",
+        "fixture"
+      ],
+      "output_schema": {
+        "type": "object"
+      },
+      "required_permissions": {
+        "exec": [
+          "git"
+        ],
+        "fs_read": [],
+        "fs_write": [],
+        "network": []
+      },
+      "summary": "slow-sidecar conformance fixture"
+    }
+  }
+}

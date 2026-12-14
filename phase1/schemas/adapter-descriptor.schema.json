@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gkh.local/schemas/phase1/adapter-descriptor.schema.json",
+  "title": "GKH adapter descriptor",
+  "type": "object",
+  "required": ["id", "kind", "source_paths"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "kind": {"type": "string", "enum": ["wasm", "sidecar"]},
+    "module": {"type": "string", "minLength": 1},
+    "command": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "source_paths": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"const": "wasm"}}},
+      "then": {"required": ["module"], "not": {"required": ["command"]}},
+      "else": {"required": ["command"], "not": {"required": ["module"]}}
+    }
+  ]
+}

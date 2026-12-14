@@ -1,0 +1,20 @@
+{
+  "protocol_version": "gkh-adapter/1.0",
+  "workspace": "../..",
+  "permissions": {
+    "exec": ["git"],
+    "fs_read": [],
+    "fs_write": [],
+    "network": []
+  },
+  "limits": {
+    "init_timeout_ms": 2000,
+    "invoke_timeout_ms": 10000,
+    "exec_timeout_ms": 5000,
+    "max_output_bytes": 1048576,
+    "wasm_fuel": 50000000,
+    "wasm_memory_bytes": 16777216
+  },
+  "allowed_verbs": ["git_status"],
+  "task_hints": ["git", "status"]
+}

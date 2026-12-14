@@ -1,0 +1,9 @@
+{
+  "id": "instance-counter",
+  "kind": "wasm",
+  "module": "guest.wasm",
+  "source_paths": [
+    "guest_src/src/lib.rs",
+    "guest_src/Cargo.toml"
+  ]
+}

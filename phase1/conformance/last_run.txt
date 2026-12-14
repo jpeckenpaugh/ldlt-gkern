@@ -1,0 +1,82 @@
+GKH Phase 1 conformance run
+generated_at: 2026-12-14T23:21:03.681437+00:00
+summary: total=70 passed=69 failed=0 skipped=1 exit=0
+host cargo test: rc=0 elapsed=2.468s tests=54
+  test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+  test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+  test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+  test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+  test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[PASSED] manifest-parity (A) assertions=125 - Manifest parity + exact git_status verb across all 3 adapters
+[PASSED] discover-full (A) assertions=155 - discover catalog schema/token estimate across all 3
+[PASSED] discover-task-match (A) assertions=75 - discover --task match
+[PASSED] discover-task-keyword (A) assertions=72 - discover --task keyword
+[PASSED] discover-task-nomatch (A) assertions=150 - discover --task fallback
+[PASSED] discover-bad-descriptor (A) assertions=6 - discover invalid descriptor exit 2
+[PASSED] discover-bad-policy (A) assertions=9 - discover invalid policy exit 2
+[PASSED] version (A) assertions=2 - --version exact output
+[PASSED] git-clean (B) assertions=200 - clean repo status
+[PASSED] git-clean-explicit-path (B) assertions=285 - clean repo explicit path '.'
+[PASSED] git-dirty (B) assertions=167 - dirty repo status
+[PASSED] git-subdir (B) assertions=161 - git_status in subdirectory
+[PASSED] git-nongit (B) assertions=182 - non-git directory
+[PASSED] git-unknown-verb (B) assertions=137 - unknown verb
+[PASSED] git-invalid-args-type (B) assertions=126 - args path wrong type
+[PASSED] git-invalid-args-empty (B) assertions=126 - args path empty
+[PASSED] git-invalid-args-extra (B) assertions=126 - args extra key
+[PASSED] git-invalid-args-array (B) assertions=9 - args array -> CLI exit 2
+[PASSED] git-invalid-args-badjson (B) assertions=9 - args bad JSON -> CLI exit 2
+[PASSED] git-path-not-found (B) assertions=123 - path not found
+[PASSED] git-path-is-file (B) assertions=123 - path is file
+[PASSED] git-path-outside-rel (B) assertions=153 - relative path outside workspace
+[PASSED] git-path-outside-abs (B) assertions=168 - absolute path outside workspace
+[PASSED] git-path-symlink-escape (B) assertions=162 - symlink escape
+[PASSED] git-exec-denied (B) assertions=53 - fixture denied_exec callback denial
+[PASSED] git-exec-denied-production (B) assertions=158 - production manifest overreach under no_git
+[PASSED] git-verb-denied (B) assertions=161 - verb not in allowed_verbs
+[PASSED] git-manifest-overreach-limit (B) assertions=53 - manifest max_output_bytes overreach
+[PASSED] git-initialize-version-mismatch (B) assertions=42 - initialize protocol version mismatch
+[PASSED] git-bad-adapter-id (B) assertions=42 - manifest adapter.id != descriptor.id
+[PASSED] git-unavailable-module (B) assertions=42 - missing wasm module
+[PASSED] git-unavailable-executable (B) assertions=42 - missing sidecar executable
+[PASSED] git-missing-git-binary (B) assertions=129 - git missing from PATH
+[PASSED] budget-large (C) assertions=167 - budget large preserves full status
+[PASSED] budget-truncates-status (C) assertions=182 - budget 30 truncates status
+[PASSED] budget-tiny-floor (C) assertions=161 - tiny budget floor marker
+[PASSED] budget-exact-boundary (C) assertions=438 - exact budget boundary B and B-1
+[PASSED] budget-zero-cli (C) assertions=6 - budget CLI range exit 2
+[PASSED] budget-truncation-adapters-parity (C) assertions=143 - truncated payload parity across adapters
+[PASSED] receipt-fields-seal (D) assertions=326 - receipt fields, seal recomputation, timestamps
+[PASSED] receipt-chain-two-commands (D) assertions=72 - two-command receipt chain
+[PASSED] receipt-chain-reset-bench (D) assertions=19 - receipt chain reset across bench invocations
+[PASSED] receipt-exec-timeout (D) assertions=57 - exec timeout receipt
+[PASSED] receipt-stdin (D) assertions=56 - host/exec stdin receipt
+[PASSED] receipt-missing-executable (D) assertions=45 - host/exec missing executable UNAVAILABLE
+[PASSED] receipt-default-cwd (D) assertions=53 - host/exec default cwd
+[PASSED] wasm-imports-clean (E) assertions=11 - production WASM imports/exports
+[PASSED] wasm-forbidden-import (E) assertions=260 - fixture forbidden WASM import rejected
+[PASSED] wasm-no-wasi-linking (E) assertions=49 - guest source/WASI linker absence
+[PASSED] wasm-fuel-exhausted (E) assertions=43 - WASM fuel exhaustion
+[PASSED] wasm-wall-timeout (E) assertions=43 - WASM epoch wall timeout
+[PASSED] wasm-memory-limit (E) assertions=43 - WASM memory limit
+[PASSED] wasm-no-fs-net (E) assertions=7 - production WASM source audit
+[PASSED] sidecar-source-audit-python (F) assertions=7 - Python sidecar static source audit
+[PASSED] sidecar-source-audit-node (F) assertions=7 - Node sidecar static source audit
+[PASSED] lifecycle-initialize-health (G) assertions=93 - sidecar lifecycle protocol + host lifecycle tests
+[PASSED] sidecar-id-collision (G) assertions=86 - sidecar id type collision
+[PASSED] sidecar-stdout-purity (G) assertions=43 - sidecar stdout noise rejected
+[PASSED] sidecar-invoke-timeout (G) assertions=45 - slow sidecar invoke timeout and kill
+[PASSED] sidecar-exit-mid-invoke (G) assertions=43 - sidecar exits after initialize
+[PASSED] cli-invoke-timeout-produces-envelope (G) assertions=156 - production adapter under timeout_short
+[PASSED] cli-exit-codes (G) assertions=15 - CLI exit code contract
+[PASSED] bench-shape (G) assertions=150 - bench output shape and summary
+[PASSED] bench-persistent-reuse (G) assertions=25 - bench reuses sidecar process/instance
+[PASSED] bench-per-iteration-envelope (G) assertions=9 - bench reuses manifest/initialize
+[SKIPPED] cancel-notification (G) assertions=0 - cancel notification (optional for G1)
+[PASSED] host-build-offline (H) assertions=7 - host offline build and wasmtime pin
+[PASSED] guest-build-offline (H) assertions=12 - guest offline wasm build
+[PASSED] no-shell-git (H) assertions=4 - host/sidecar no-shell source audit
+[PASSED] submodule-clean (H) assertions=2 - grounded-kernel untouched before/after

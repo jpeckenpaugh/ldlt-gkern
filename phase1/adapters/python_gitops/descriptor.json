@@ -1,0 +1,6 @@
+{
+  "id": "python-gitops",
+  "kind": "sidecar",
+  "command": ["../../../grounded-kernel/.venv/bin/python", "adapter.py"],
+  "source_paths": ["adapter.py"]
+}

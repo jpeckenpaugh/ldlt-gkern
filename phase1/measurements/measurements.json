@@ -1,0 +1,459 @@
+{
+  "adapters": {
+    "node-gitops": {
+      "bench": {
+        "error_count": 0,
+        "host_summary": {
+          "max_ms": 9.894,
+          "mean_ms": 8.144,
+          "median_ms": 8.276,
+          "min_ms": 6.82,
+          "p95_ms": 8.384,
+          "total_ms": 244.33
+        },
+        "init_ms": 0.097,
+        "invoke_ms": [
+          9.894,
+          8.283,
+          8.384,
+          8.28,
+          8.322,
+          8.23,
+          8.37,
+          8.351,
+          8.334,
+          8.272,
+          8.298,
+          8.306,
+          8.268,
+          8.29,
+          8.366,
+          8.246,
+          6.889,
+          8.305,
+          6.82,
+          8.124,
+          6.885,
+          8.167,
+          8.255,
+          8.249,
+          8.26,
+          8.259,
+          8.279,
+          8.31,
+          6.855,
+          8.179
+        ],
+        "iterations": 30,
+        "manifest_ms": 22.959,
+        "ok_count": 30,
+        "peak_rss_bytes": 57344000,
+        "peak_rss_method": "macOS /usr/bin/time -l 'maximum resident set size' (bytes) for the host process; the sidecar/WASM guest runs inside or alongside the host invocation as described in caveats",
+        "shutdown_ms": 1.322,
+        "summary": {
+          "count": 30,
+          "max_ms": 9.894,
+          "mean_ms": 8.144,
+          "median_ms": 8.276,
+          "min_ms": 6.82,
+          "p95_ms": 8.384,
+          "total_ms": 244.33
+        },
+        "time_l_real_s": 0.27,
+        "wall_time_ms": 274.223
+      },
+      "cli_invoke": {
+        "ok": true,
+        "peak_rss_bytes": 55476224,
+        "repetitions": 8,
+        "summary": {
+          "count": 8,
+          "max_ms": 37.057,
+          "mean_ms": 35.851,
+          "median_ms": 35.527,
+          "min_ms": 35.063,
+          "p95_ms": 37.057,
+          "total_ms": 286.807
+        },
+        "wall_ms": [
+          37.026,
+          35.549,
+          35.063,
+          35.505,
+          35.456,
+          37.057,
+          35.846,
+          35.306
+        ]
+      },
+      "descriptor": "phase1/adapters/node_gitops/descriptor.json",
+      "discovery_catalog": {
+        "bytes": 817,
+        "discover_wall_ms": 28.321,
+        "filtered": false,
+        "token_estimate": 199
+      },
+      "language": "javascript",
+      "manifest": {
+        "bytes": 982,
+        "token_estimate": 245,
+        "verb_count": 1
+      },
+      "source_loc": {
+        "files": [
+          {
+            "bytes": 12905,
+            "lines": 434,
+            "nonblank_lines": 413,
+            "path": "adapter.mjs"
+          }
+        ],
+        "total_bytes": 12905,
+        "total_lines": 434,
+        "total_nonblank_lines": 413
+      },
+      "transport": "stdio-jsonrpc",
+      "transport_kind": "sidecar"
+    },
+    "python-gitops": {
+      "bench": {
+        "error_count": 0,
+        "host_summary": {
+          "max_ms": 14.442,
+          "mean_ms": 7.86,
+          "median_ms": 6.865,
+          "min_ms": 6.758,
+          "p95_ms": 11.096,
+          "total_ms": 235.796
+        },
+        "init_ms": 0.07,
+        "invoke_ms": [
+          8.306,
+          8.229,
+          8.158,
+          6.848,
+          14.442,
+          11.096,
+          8.265,
+          9.51,
+          8.356,
+          9.484,
+          8.224,
+          8.285,
+          8.283,
+          6.87,
+          6.809,
+          6.84,
+          6.799,
+          6.859,
+          6.758,
+          6.806,
+          6.78,
+          6.776,
+          6.835,
+          6.822,
+          6.803,
+          8.081,
+          6.763,
+          6.789,
+          8.114,
+          6.806
+        ],
+        "iterations": 30,
+        "manifest_ms": 42.88,
+        "ok_count": 30,
+        "peak_rss_bytes": 33570816,
+        "peak_rss_method": "macOS /usr/bin/time -l 'maximum resident set size' (bytes) for the host process; the sidecar/WASM guest runs inside or alongside the host invocation as described in caveats",
+        "shutdown_ms": 7.583,
+        "summary": {
+          "count": 30,
+          "max_ms": 14.442,
+          "mean_ms": 7.86,
+          "median_ms": 6.864,
+          "min_ms": 6.758,
+          "p95_ms": 11.096,
+          "total_ms": 235.796
+        },
+        "time_l_real_s": 0.28,
+        "wall_time_ms": 291.792
+      },
+      "cli_invoke": {
+        "ok": true,
+        "peak_rss_bytes": 33767424,
+        "repetitions": 8,
+        "summary": {
+          "count": 8,
+          "max_ms": 62.544,
+          "mean_ms": 60.96,
+          "median_ms": 61.031,
+          "min_ms": 59.988,
+          "p95_ms": 62.544,
+          "total_ms": 487.68
+        },
+        "wall_ms": [
+          62.544,
+          61.474,
+          61.273,
+          59.988,
+          60.813,
+          60.107,
+          61.248,
+          60.233
+        ]
+      },
+      "descriptor": "phase1/adapters/python_gitops/descriptor.json",
+      "discovery_catalog": {
+        "bytes": 815,
+        "discover_wall_ms": 52.141,
+        "filtered": false,
+        "token_estimate": 198
+      },
+      "language": "python",
+      "manifest": {
+        "bytes": 980,
+        "token_estimate": 245,
+        "verb_count": 1
+      },
+      "source_loc": {
+        "files": [
+          {
+            "bytes": 14620,
+            "lines": 402,
+            "nonblank_lines": 369,
+            "path": "adapter.py"
+          }
+        ],
+        "reused_plugin": {
+          "file_lines": 183,
+          "note": "Python control adapter imports and calls gitops.git_status unchanged; reused plugin lines are not counted in adapter total_lines.",
+          "path": "grounded-kernel/src/grounded_kernel/plugins/gitops.py"
+        },
+        "total_bytes": 14620,
+        "total_lines": 402,
+        "total_nonblank_lines": 369
+      },
+      "transport": "stdio-jsonrpc",
+      "transport_kind": "sidecar"
+    },
+    "rust-gitops": {
+      "bench": {
+        "error_count": 0,
+        "host_summary": {
+          "max_ms": 9.623,
+          "mean_ms": 6.878,
+          "median_ms": 6.733,
+          "min_ms": 6.693,
+          "p95_ms": 8.098,
+          "total_ms": 206.344
+        },
+        "init_ms": 0.056,
+        "invoke_ms": [
+          9.623,
+          8.098,
+          6.771,
+          6.72,
+          6.708,
+          6.693,
+          6.718,
+          6.723,
+          6.731,
+          6.772,
+          6.735,
+          6.714,
+          6.8,
+          6.703,
+          6.727,
+          6.762,
+          6.743,
+          6.732,
+          6.723,
+          6.72,
+          6.759,
+          6.789,
+          6.75,
+          6.733,
+          6.703,
+          6.717,
+          6.742,
+          6.705,
+          6.747,
+          6.783
+        ],
+        "iterations": 30,
+        "manifest_ms": 377.744,
+        "ok_count": 30,
+        "peak_rss_bytes": 20627456,
+        "peak_rss_method": "macOS /usr/bin/time -l 'maximum resident set size' (bytes) for the host process; the sidecar/WASM guest runs inside or alongside the host invocation as described in caveats",
+        "shutdown_ms": 4.711,
+        "summary": {
+          "count": 30,
+          "max_ms": 9.623,
+          "mean_ms": 6.878,
+          "median_ms": 6.732,
+          "min_ms": 6.693,
+          "p95_ms": 8.098,
+          "total_ms": 206.344
+        },
+        "time_l_real_s": 0.59,
+        "wall_time_ms": 594.284
+      },
+      "cli_invoke": {
+        "ok": true,
+        "peak_rss_bytes": 20791296,
+        "repetitions": 8,
+        "summary": {
+          "count": 8,
+          "max_ms": 394.398,
+          "mean_ms": 393.231,
+          "median_ms": 392.83,
+          "min_ms": 392.505,
+          "p95_ms": 394.398,
+          "total_ms": 3145.848
+        },
+        "wall_ms": [
+          393.909,
+          392.842,
+          392.505,
+          394.398,
+          392.819,
+          392.702,
+          392.772,
+          393.901
+        ]
+      },
+      "descriptor": "phase1/adapters/rust_gitops/descriptor.json",
+      "discovery_catalog": {
+        "bytes": 807,
+        "discover_wall_ms": 392.365,
+        "filtered": false,
+        "token_estimate": 196
+      },
+      "language": "rust",
+      "manifest": {
+        "bytes": 972,
+        "token_estimate": 243,
+        "verb_count": 1
+      },
+      "source_loc": {
+        "files": [
+          {
+            "bytes": 28612,
+            "lines": 881,
+            "nonblank_lines": 827,
+            "path": "src/lib.rs"
+          },
+          {
+            "bytes": 209,
+            "lines": 16,
+            "nonblank_lines": 13,
+            "path": "Cargo.toml"
+          }
+        ],
+        "total_bytes": 28821,
+        "total_lines": 897,
+        "total_nonblank_lines": 840
+      },
+      "transport": "wasm-core",
+      "transport_kind": "wasm"
+    }
+  },
+  "caveats": [
+    "Sidecars (Python/Node) are audited cooperative processes, not OS-sandboxed: the host brokers commands and audits sources statically, but a malicious sidecar could read files or spawn processes directly with user privileges. WASM is a hard sandbox with no WASI/fs/net/process imports plus fuel, memory and epoch limits.",
+    "Python/Node sidecar numbers include per-process interpreter startup (spawn + manifest + initialize); Node warm JIT and Python import time contribute to manifest_ms/init_ms. The WASM column includes wasmtime compilation/instantiation overhead and host fuel/epoch instrumentation.",
+    "`manifest_ms` from host `bench` includes adapter startup plus the single manifest call/compile+instantiate; `init_ms` is initialize/gkh_init; `invoke_ms` is a full host invocation including callback execution (real `git status`), budget enforcement and envelope assembly. `shutdown_ms` includes sidecar shutdown/drop.",
+    "Peak RSS comes from macOS `/usr/bin/time -l` `maximum resident set size` for the host CLI process and is reported in bytes. It may include child-process rusage reported to the parent by wait4 (especially sidecar memory) and is not a per-component breakdown; WASM guest memory is bounded by policy and lives inside the host process.",
+    "Wall time for the benchmark CLI includes Python subprocess + `/usr/bin/time` wrapper overhead (~small relative to the 30-iteration loop); per-invocation CLI wall time includes full OS process startup and teardown, so it is much larger than the in-process bench `invoke_ms`.",
+    "Timing was measured on a single local macOS machine under light load; run-to-run variance exists and these numbers are informational, not conformance pass/fail criteria.",
+    "The host binary is the debug build (`target/debug/gkh-adapter-host`) because Phase 1 builds with `cargo build --offline`; a release build would change host CPU/latency numbers.",
+    "Manifest token estimates use the protocol heuristic `len(canonical_json(value)) // 4` (compact ASCII JSON UTF-8 bytes // 4); discovery catalog token estimate comes from the host's `discover` output.",
+    "The direct Python plugin baseline, when present, is warm in-process and excludes Python process startup; it uses the same real `gitops.git_status` plugin with a subprocess-backed context and is a rough reference, not an apples-to-apples host-protocol comparison."
+  ],
+  "conformance": {
+    "available": true,
+    "generated_at": "2026-12-14T23:21:03.681437+00:00",
+    "host_unit_tests_rc": 0,
+    "report": "phase1/conformance/last_run.json",
+    "summary": {
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 69,
+      "skipped": 1,
+      "total": 70
+    }
+  },
+  "environment": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "host_binary": "phase1/host-rs/target/debug/gkh-adapter-host",
+    "node": "v26.12.0",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.9.6",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  },
+  "generated_at": "2026-12-14T23:21:35.808367+00:00",
+  "host_baseline": {
+    "direct_git_status": {
+      "count": 30,
+      "max_ms": 8.218,
+      "mean_ms": 7.377,
+      "median_ms": 7.32,
+      "min_ms": 6.763,
+      "p95_ms": 8.078,
+      "total_ms": 221.308
+    },
+    "direct_python_plugin_git_status": {
+      "count": 30,
+      "max_ms": 8.923,
+      "mean_ms": 7.76,
+      "median_ms": 7.707,
+      "method": "warm in-process gitops.git_status with subprocess-backed ctx (excludes one-time Python startup)",
+      "min_ms": 7.238,
+      "p95_ms": 8.812,
+      "total_ms": 232.814
+    },
+    "host_version_cli": {
+      "count": 10,
+      "max_ms": 2.867,
+      "mean_ms": 2.473,
+      "median_ms": 2.442,
+      "min_ms": 2.29,
+      "p95_ms": 2.867,
+      "total_ms": 24.728
+    }
+  },
+  "implementation_effort_notes": {
+    "host_source_files": [
+      "phase1/host-rs/src/budget.rs",
+      "phase1/host-rs/src/engine.rs",
+      "phase1/host-rs/src/error.rs",
+      "phase1/host-rs/src/exec.rs",
+      "phase1/host-rs/src/lib.rs",
+      "phase1/host-rs/src/main.rs",
+      "phase1/host-rs/src/policy.rs",
+      "phase1/host-rs/src/receipt.rs",
+      "phase1/host-rs/src/sidecar.rs",
+      "phase1/host-rs/src/wasm.rs"
+    ],
+    "host_source_lines": 4510,
+    "notes": [
+      "Adapter source counts are the descriptor `source_paths` only (no target/, caches, fixtures, or reused grounded-kernel code).",
+      "Python control adapter is a thin JSON-RPC shim that reuses grounded-kernel `plugins/gitops.py:git_status` unchanged; it carries no subprocess/network implementation itself (audited cooperative sidecar).",
+      "Node adapter is a dependency-free ESM sidecar using only `node:readline` and host-brokered `host/exec`; its manifest/error handling is hand-written.",
+      "Rust guest is `#![no_std]` + `alloc` with a hand-written JSON parser/writer, static arena allocator and only the four `gkh.*` host imports; imports are statically audited and enforced by the host (hard WASM sandbox).",
+      "Host implementation (`phase1/host-rs/src/*.rs`) is 4510 lines across 10 files excluding tests/target, covering policy/manifest validation, sidecar JSON-RPC, wasmtime engine/limits, receipts/seals, budget/truncation and CLI.",
+      "Conformance fixtures under `phase1/conformance/fixtures/` are test-only adapters (including four small Rust/WASM fixtures built offline); they are not production code and are excluded from sidecar source audits."
+    ]
+  },
+  "measurements_schema": "gkh-phase1-measurements/1.0",
+  "method": {
+    "bench_iterations": 30,
+    "conformance_report": "phase1/conformance/last_run.json",
+    "direct_git_repetitions": 30,
+    "host_baseline_repetitions": 10,
+    "invoke_cli_repetitions": 8,
+    "latency_source": "real gkh-adapter-host bench (single adapter process/instance reused) and per-invocation CLI wall timing",
+    "manifest_probe": "sidecar JSON-RPC manifest; WASM gkh_manifest through Node WebAssembly instantiation",
+    "peak_rss_method": "macOS /usr/bin/time -l 'maximum resident set size' (bytes) for the host process; the sidecar/WASM guest runs inside or alongside the host invocation as described in caveats",
+    "workspace": "fresh git repo (main branch, a.txt committed) under system temp dir; policy workspace absolute; GIT_CEILING_DIRECTORIES isolated"
+  }
+}

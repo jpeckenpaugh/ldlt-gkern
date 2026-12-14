@@ -1,0 +1,6 @@
+{
+  "id": "node-gitops",
+  "kind": "sidecar",
+  "command": ["node", "adapter.mjs"],
+  "source_paths": ["adapter.mjs"]
+}

@@ -1,0 +1,6 @@
+{
+  "id": "rust-gitops",
+  "kind": "wasm",
+  "module": "target/wasm32-unknown-unknown/release/gkh_gitops.wasm",
+  "source_paths": ["src/lib.rs", "Cargo.toml"]
+}

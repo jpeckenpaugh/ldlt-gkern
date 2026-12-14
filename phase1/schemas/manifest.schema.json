@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gkh.local/schemas/phase1/manifest.schema.json",
+  "title": "GKH adapter capability manifest",
+  "$defs": {
+    "permissions": {
+      "type": "object",
+      "required": ["exec", "fs_read", "fs_write", "network"],
+      "additionalProperties": false,
+      "properties": {
+        "exec": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "fs_read": {"type": "array", "items": {"type": "string"}},
+        "fs_write": {"type": "array", "items": {"type": "string"}},
+        "network": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "jsonSchemaSubset": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"type": "string", "enum": ["object", "array", "string", "integer", "number", "boolean", "null"]},
+        "properties": {"type": "object", "additionalProperties": {"$ref": "#/$defs/jsonSchemaSubset"}},
+        "required": {"type": "array", "items": {"type": "string"}},
+        "additionalProperties": {"type": "boolean"},
+        "items": {"$ref": "#/$defs/jsonSchemaSubset"},
+        "enum": {"type": "array"},
+        "minLength": {"type": "integer", "minimum": 0},
+        "default": {},
+        "description": {"type": "string"}
+      }
+    },
+    "verb": {
+      "type": "object",
+      "required": ["summary", "keywords", "input_schema", "output_schema", "required_permissions"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": {"type": "string", "minLength": 1},
+        "keywords": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "input_schema": {"$ref": "#/$defs/jsonSchemaSubset"},
+        "output_schema": {"$ref": "#/$defs/jsonSchemaSubset"},
+        "required_permissions": {"$ref": "#/$defs/permissions"}
+      }
+    }
+  },
+  "type": "object",
+  "required": ["protocol_version", "adapter", "verbs", "requested_permissions", "limits"],
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {"const": "gkh-adapter/1.0"},
+    "adapter": {
+      "type": "object",
+      "required": ["id", "language", "transport"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+        "language": {"type": "string", "enum": ["python", "javascript", "rust"]},
+        "transport": {"type": "string", "enum": ["stdio-jsonrpc", "wasm-core"]}
+      }
+    },
+    "verbs": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/verb"}
+    },
+    "requested_permissions": {"$ref": "#/$defs/permissions"},
+    "limits": {
+      "type": "object",
+      "required": ["max_output_bytes"],
+      "additionalProperties": false,
+      "properties": {
+        "max_output_bytes": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

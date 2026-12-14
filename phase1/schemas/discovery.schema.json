@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gkh.local/schemas/phase1/discovery.schema.json",
+  "title": "GKH compact discovery catalog",
+  "type": "object",
+  "required": ["protocol_version", "adapter_id", "language", "transport", "verbs", "requested_permissions", "filtered", "token_estimate", "estimate_method"],
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {"const": "gkh-adapter/1.0"},
+    "adapter_id": {"type": "string"},
+    "language": {"type": "string", "enum": ["python", "javascript", "rust"]},
+    "transport": {"type": "string", "enum": ["stdio-jsonrpc", "wasm-core"]},
+    "verbs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "summary", "keywords", "required_permissions", "input_schema"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string"},
+          "summary": {"type": "string"},
+          "keywords": {"type": "array", "items": {"type": "string"}},
+          "required_permissions": {"type": "object"},
+          "input_schema": {"type": "object"}
+        }
+      }
+    },
+    "requested_permissions": {"type": "object"},
+    "filtered": {"type": "boolean"},
+    "token_estimate": {"type": "integer", "minimum": 0},
+    "estimate_method": {"const": "canonical compact JSON UTF-8 bytes // 4"}
+  }
+}
