@@ -1,0 +1,179 @@
+{
+  "artifacts": [
+    {
+      "path": "experiments/conformance/last_run.json",
+      "sha256": "8fad9c17383767cf31dc70cdc678a5339d63688d0d17be62dfa383c9c0712c73",
+      "size": 2196,
+      "type": "file"
+    },
+    {
+      "path": "experiments/conformance/last_run.txt",
+      "sha256": "21d56ee8c12ebded823a1b44dc503e86659856a2ae942dbab1ecd45d08abf43b",
+      "size": 819,
+      "type": "file"
+    },
+    {
+      "path": "experiments/dev_eval/local_metrics.json",
+      "sha256": "e3dfa1411e05751804978efadb2f46905825ec63473ee2ed5e0f74b7c9a3426d",
+      "size": 2991,
+      "type": "file"
+    },
+    {
+      "path": "experiments/dev_eval/local_metrics_output.txt",
+      "sha256": "58ce6320c86e9a9baec1052fa099d3e5b2e987cc741c940262f61af634a83c9e",
+      "size": 930,
+      "type": "file"
+    },
+    {
+      "path": "experiments/dev_eval/validation_output.txt",
+      "sha256": "2b77257e55ee6db8ab23ef51f3343ab093fd1364f6d31aefc3b49bb65241afe7",
+      "size": 748,
+      "type": "file"
+    },
+    {
+      "path": "experiments/runs/phase0-baseline/baseline.json",
+      "sha256": "a2efe8f6809e1a77fe6126a2e72c3a5aea1c7b76167094dbba4e22ea7cb4e452",
+      "size": 6590,
+      "type": "file"
+    },
+    {
+      "path": "experiments/runs/phase0-baseline/logs/banned_patterns_lint.log",
+      "sha256": "14104ecbdd41af729817babfccb6e6ea2c8a0799166ae55dc481221edc223885",
+      "size": 79,
+      "type": "file"
+    },
+    {
+      "path": "experiments/runs/phase0-baseline/logs/pre_status.txt",
+      "sha256": "31f6fdd257c7d02d1d2b3f3118bc1ab68fbe9fc05b3cbcb6d43ce098da52d289",
+      "size": 249,
+      "type": "file"
+    },
+    {
+      "path": "experiments/runs/phase0-baseline/logs/unittest_full.log",
+      "sha256": "d9201cd9b159ec922d4d9aaebe24a2e29c80c8c3a9e2f430550b6ef1b2ae803a",
+      "size": 240957,
+      "type": "file"
+    }
+  ],
+  "config": {
+    "canonical_sha256": "d1a76ff7c56a9d811183e2bf9e4d1eb498ad5046415ac71c7e0f9f323ceaaf78",
+    "path": "experiments/configs/phase0-baseline.json",
+    "sha256": "3274b43ee748419c7524b553c29f309eedeb35a7490121dbf059091c8790e394"
+  },
+  "eval": {
+    "path": "experiments/dev_eval/tasks.json",
+    "sha256": "2a50109d59256c82f16565e565b591a83c2a8af3db694b8d4593c4b9c7a3a2a7",
+    "task_set_id": "phase0-dev-eval"
+  },
+  "experiment_id": "phase0-baseline",
+  "git": {
+    "parent": {
+      "available": true,
+      "dirty": true,
+      "error": null,
+      "sha": "ce46e4e181c1f78c11b1e6036777370f24c18a66",
+      "status_count": 1
+    },
+    "submodule": {
+      "available": true,
+      "dirty": false,
+      "error": null,
+      "path": "grounded-kernel",
+      "sha": "d147e8fc9b4e7b81fe915636bb87f88753635bd8",
+      "status_count": 0
+    }
+  },
+  "metrics": {
+    "baseline_type": "deterministic-no-model",
+    "capture_window_note": "22:20:54Z..22:22:10Z baseline capture window; deterministic run, not LLM latency",
+    "capture_window_s": 76.0,
+    "conformance_failed": 0,
+    "conformance_pass_rate": 1.0,
+    "conformance_passed": 19,
+    "conformance_total": 19,
+    "dev_eval_task_count": 14,
+    "dev_eval_validation_passed": true,
+    "lint_files_scanned": 82,
+    "lint_passed": true,
+    "lint_violations": 0,
+    "model_baseline_available": false,
+    "unittest_errors": 104,
+    "unittest_failures": 9,
+    "unittest_passed_derived": 705,
+    "unittest_ran": 938,
+    "unittest_reported_duration_seconds": 45.116,
+    "unittest_skipped": 120,
+    "unittest_wall_time_s": 46.0,
+    "wall_time_s": 76.0
+  },
+  "model": {
+    "decoding_params": {},
+    "endpoint_base_url": "",
+    "model_id": "unavailable-no-endpoint"
+  },
+  "notes": "Phase 0 deterministic baseline capture. Full oracle unittest suite FAILED (938 ran, 705 passed derived, 9 failures, 104 errors, 120 skipped; all non-passes environment-only per baseline.json). Lint PASS (82 files, 0 violations). Conformance 19/19 PASS. Dev-eval validation 11/11 PASS. LLM baseline UNAVAILABLE (no endpoint configured); no LLM success/wrong-claim/token/cost metrics recorded. Wall time is deterministic baseline capture window 76s. Parent repo dirty due to untracked Phase 0 files; grounded-kernel submodule clean at d147e8f.",
+  "outcome": {
+    "failure_classification": "environment-only: missing magellan/atheneum/~/.magellan, python shim absent from PATH, bash 3.2 lacks mapfile, /var symlink mismatch; lint PASS; conformance 19/19; no LLM endpoint",
+    "terminal_diagnostics": {
+      "baseline_receipt": "experiments/runs/phase0-baseline/baseline.json",
+      "conformance": "19/19 PASS deterministic",
+      "dev_eval_validation": "PASS (11 checks)",
+      "environment_failures_only": true,
+      "exit_code": 1,
+      "failure_causes": [
+        "missing magellan/atheneum code-index DB and ~/.magellan directory (104 errors)",
+        "magellan CLI missing from PATH (2 failures)",
+        "python executable missing from PATH (1 failure)",
+        "macOS bash 3.2 lacks mapfile (5 failures)",
+        "/var vs /private/var symlink path mismatch (1 failure)"
+      ],
+      "full_suite_exit_code": 1,
+      "full_suite_result": "FAILED",
+      "lint": "PASS (82 files, 0 violations)",
+      "lint_result": "PASS",
+      "llm_baseline": "UNAVAILABLE: no OpenAI-compatible endpoint configured (GKH_LLM_BASE_URL/GKH_LLM_API_KEY/GKH_LLM_MODEL unset; http://127.0.0.1:8080 connection refused)",
+      "unittest_errors": 104,
+      "unittest_failures": 9,
+      "unittest_skipped": 120
+    },
+    "verdict": "ENVIRONMENT_BLOCKED"
+  },
+  "phase": "phase0",
+  "prompt_config": {
+    "sha256": "d1a76ff7c56a9d811183e2bf9e4d1eb498ad5046415ac71c7e0f9f323ceaaf78",
+    "source": "config"
+  },
+  "provenance": {
+    "adapter": {
+      "name": "python-oracle",
+      "sha256": null,
+      "version": "d147e8fc9b4e7b81fe915636bb87f88753635bd8"
+    },
+    "harness_version": "gkh-experiments/0.1.0",
+    "permission_policy": {
+      "network": "denied-unless-test-mocked",
+      "notes": "deterministic baseline capture only; no model-driven tool execution",
+      "profile": "host-enforced-oracle-baseline"
+    },
+    "runtime": {
+      "name": "python",
+      "sha256": null,
+      "version": "3.15.0 (grounded-kernel/.venv/bin/python)"
+    },
+    "sandbox": {
+      "notes": "baseline tests executed in grounded-kernel submodule via .venv/bin/python",
+      "os": "macOS 27.0.1 arm64",
+      "profile": "local-subprocess-oracle",
+      "shell": "/bin/bash 3.2"
+    }
+  },
+  "run_id": "phase0-baseline-record",
+  "schema_version": "1.0.0",
+  "status": "failure",
+  "timestamps": {
+    "created_utc": "2026-12-14T22:34:26.931051Z",
+    "end_utc": "2026-12-14T22:22:10Z",
+    "start_utc": "2026-12-14T22:20:54Z"
+  },
+  "track": "baseline"
+}

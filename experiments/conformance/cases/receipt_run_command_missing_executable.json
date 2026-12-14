@@ -1,0 +1,38 @@
+{
+  "id": "receipt_run_command_missing_executable",
+  "category": "receipts",
+  "description": "Missing executable raises KernelError with PATH guidance and shell-syntax hint",
+  "pins": [
+    "KernelError type",
+    "required CLI not found message",
+    "shell-syntax hint on pipeline argv"
+  ],
+  "input": {
+    "argvs": [
+      [
+        "gkh-definitely-not-a-real-cli"
+      ],
+      [
+        "echo hi | cat"
+      ]
+    ]
+  },
+  "expected": {
+    "results": [
+      {
+        "argv": [
+          "gkh-definitely-not-a-real-cli"
+        ],
+        "error_type": "KernelError",
+        "message": "required CLI not found on PATH: 'gkh-definitely-not-a-real-cli' ([Errno 2] No such file or directory: 'gkh-definitely-not-a-real-cli'). The kernel orchestrates real local CLIs; install it or fix PATH."
+      },
+      {
+        "argv": [
+          "echo hi | cat"
+        ],
+        "error_type": "KernelError",
+        "message": "required CLI not found on PATH: 'echo hi | cat' ([Errno 2] No such file or directory: 'echo hi | cat'). The kernel orchestrates real local CLIs; install it or fix PATH. The command contains shell syntax (pipes/redirects/quotes) — k.exec does NOT run a shell. Either pass an argv array (['find', path, '-name', pattern]) or wrap in ['sh', '-c', 'your shell line']."
+      }
+    ]
+  }
+}

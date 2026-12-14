@@ -1,0 +1,20 @@
+{
+  "id": "cli_status_report",
+  "category": "cli",
+  "description": "gkh status report parses results.tsv, stop/state signals, and git failure honestly",
+  "pins": [
+    "status exit code 0",
+    "results ledger counts",
+    "stop/state markers",
+    "non-git workspace reports Git Info unavailable"
+  ],
+  "input": {
+    "results_tsv": "gen\tcommit\tstatus\tscore\tcomplexity_delta\tdescription\n0\tabc123\tkeep\t0.900000\t+2\tfirst attempt\n1\tdef456\tdiscard\t0.300000\t-1\tsecond attempt\n2\tghi789\tbase\t0.500000\t0\tbase row\n",
+    "stop_file": true,
+    "state_file": true
+  },
+  "expected": {
+    "returncode": 0,
+    "stdout": "============================================================\n=== GKH AUTORESEARCH STATUS & EVOLUTION LEDGER ===\n============================================================\n⚪ Active GKH Process: None (IDLE)\n\n📊 Results Ledger (results.tsv): 3 recorded generations\nSummary: Keep: 1 | Discard: 1 | Base: 1\n------------------------------------------------------------\nHeader: gen\tcommit\tstatus\tscore\tcomplexity_delta\tdescription\nRecent Generations (Last 5):\n  0\tabc123\tkeep\t0.900000\t+2\tfirst attempt\n  1\tdef456\tdiscard\t0.300000\t-1\tsecond attempt\n  2\tghi789\tbase\t0.500000\t0\tbase row\n\n🧬 Evolution Checkpoint: Present (.evolution_state.json)\n\n🛑 Stop Signal: ACTIVE (.stop_evolution detected)\n\n------------------------------------------------------------\n🌿 Git Info: Unavailable (git exited non-zero (rev-parse rc=128, log rc=128))\n============================================================\n"
+  }
+}

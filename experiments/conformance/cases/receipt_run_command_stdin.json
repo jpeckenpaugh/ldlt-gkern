@@ -1,0 +1,36 @@
+{
+  "id": "receipt_run_command_stdin",
+  "category": "receipts",
+  "description": "run_command pipes input_text verbatim to stdin and records it on the receipt",
+  "pins": [
+    "stdin field recorded",
+    "cat round-trips input",
+    "sealed receipt hash valid"
+  ],
+  "input": {
+    "argv": [
+      "cat"
+    ],
+    "timeout": 10,
+    "input_text": "line1\nline2\n"
+  },
+  "expected": {
+    "receipt": {
+      "argv": [
+        "cat"
+      ],
+      "cwd": "<TMP>",
+      "returncode": 0,
+      "stdout": "line1\nline2\n",
+      "stderr": "",
+      "started_at": "<TIMESTAMP>",
+      "duration_ms": "<DURATION>",
+      "timed_out": false,
+      "stdin": "line1\nline2\n",
+      "sha256": "<SHA256>",
+      "prev_sha256": ""
+    },
+    "hash_sealed": true,
+    "hash_valid": true
+  }
+}

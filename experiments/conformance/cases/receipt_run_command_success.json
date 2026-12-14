@@ -1,0 +1,40 @@
+{
+  "id": "receipt_run_command_success",
+  "category": "receipts",
+  "description": "run_command executes a real local subprocess and records stdout/stderr/exit code",
+  "pins": [
+    "stdout/stderr capture",
+    "returncode",
+    "sealed receipt hash valid",
+    "cwd recorded"
+  ],
+  "input": {
+    "argv": [
+      "sh",
+      "-c",
+      "printf 'hello\\n'; printf 'oops\\n' >&2"
+    ],
+    "timeout": 10
+  },
+  "expected": {
+    "receipt": {
+      "argv": [
+        "sh",
+        "-c",
+        "printf 'hello\\n'; printf 'oops\\n' >&2"
+      ],
+      "cwd": "<TMP>",
+      "returncode": 0,
+      "stdout": "hello\n",
+      "stderr": "oops\n",
+      "started_at": "<TIMESTAMP>",
+      "duration_ms": "<DURATION>",
+      "timed_out": false,
+      "stdin": "",
+      "sha256": "<SHA256>",
+      "prev_sha256": ""
+    },
+    "hash_sealed": true,
+    "hash_valid": true
+  }
+}

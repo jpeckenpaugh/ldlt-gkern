@@ -1,0 +1,176 @@
+{
+  "id": "plugin_dynamic_lifecycle",
+  "category": "plugins",
+  "description": "Dynamic Python plugin register_code validation, persistence, execution, quarantine, and re-registration",
+  "pins": [
+    "valid code persisted and callable in-process",
+    "contract violation quarantines and raises at registration",
+    "syntax error rejected before write",
+    "raising verb quarantines handle",
+    "re-register lifts quarantine",
+    "quarantine is advertised in listing"
+  ],
+  "input": {
+    "valid_name": "demo_conf",
+    "valid_code": "_MANIFEST = {\"name\": \"demo_conf\", \"purpose\": \"conformance demo plugin\"}\n\n\ndef manifest():\n    return dict(_MANIFEST)\n\n\nVERBS = {\"echo\": \"echo(text, budget=400) -> echoed text\"}\n\n\ndef echo(ctx, text: str, budget: int = 400):\n    return ctx.respond({\"echo\": text, \"purpose\": ctx.config.get(\"purpose\")}, [], budget)\n",
+    "valid_purpose": "conformance demo plugin",
+    "echo_text": "hello-plugin",
+    "bad_contract_name": "bad_conf",
+    "bad_contract_code": "def manifest():\n    return {\"name\": \"bad_conf\"}\n\n\nVERBS = {}\n",
+    "syntax_name": "syntax_conf",
+    "syntax_error_code": "def broken(:\n    pass\n",
+    "raising_name": "raise_conf",
+    "raising_code": "def manifest():\n    return {\"name\": \"raise_conf\", \"purpose\": \"raises on invocation\"}\n\n\nVERBS = {\"boom\": \"boom(budget=400) -> raises\"}\n\n\ndef boom(ctx, budget: int = 400):\n    raise RuntimeError(\"boom from plugin\")\n"
+  },
+  "expected": {
+    "persisted_file_exists": true,
+    "persisted_file_matches_input": true,
+    "echo_response": {
+      "dict": {
+        "verb": "demo_conf.echo",
+        "payload": {
+          "echo": "hello-plugin",
+          "purpose": null
+        },
+        "token_estimate": 10,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 400,
+        "truncated": false,
+        "provenance": {
+          "commands": [],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": true,
+      "receipts_count": 0,
+      "receipt_hash_validity": [],
+      "repr": "<Response demo_conf.echo: ~10 tok (budget 400), 0 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "listing_after_valid": {
+      "atheneum": "atheneum — atheneum memory graph: decision threads, task kanban, session digests",
+      "ci": "ci — ci gate runner with compact digest and failure signatures",
+      "context_manage": "context_manage — model-callable context management: inspect and manage context segment policy & state",
+      "demo_conf": "demo_conf — conformance demo plugin",
+      "envoy": "envoy — envoy coordination bus: messages, heartbeat, agent presence",
+      "gitops": "gitops — gitops receipted repository inspection and guarded mutations",
+      "llmgrep": "llmgrep — llmgrep structural & semantic search: symbol references, facts, concepts",
+      "magellan": "magellan — magellan code index: compiler-grade symbol graph, ICFG callers/callees, blast radius",
+      "memoria": "memoria — memoria certified bridge: exact arithmetic, cortex-gated memory, floor-gated recall",
+      "mirage": "mirage — mirage control flow graph: paths, dominance, loops, hotspots, blast zones",
+      "repomap": "repomap — repomap codebase onboarding: detect languages, manifests, build/test layout, and verify command",
+      "scaffold": "scaffold — scaffold new codebase with manifest, git init, fail-first test, and registry entry",
+      "splice": "splice — splice span-safe refactoring: graph-backed patching, rename, code suggestions",
+      "web": "web — web online research: search HTML endpoint, fetch and extract readable page text"
+    },
+    "contract_error": "Plugin bad_conf quarantined on registration: contract violation at load: manifest() must return {'name': ..., 'purpose': ...}; VERBS must be a non-empty dict of verb -> usage line",
+    "bad_listing": {
+      "atheneum": "atheneum — atheneum memory graph: decision threads, task kanban, session digests",
+      "bad_conf": "bad_conf — QUARANTINED (contract violation at load: manifest() must return {'name': ..., 'purpose': ...}; VERBS must be a non-empty dict of verb -> usage line)",
+      "ci": "ci — ci gate runner with compact digest and failure signatures",
+      "context_manage": "context_manage — model-callable context management: inspect and manage context segment policy & state",
+      "demo_conf": "demo_conf — conformance demo plugin",
+      "envoy": "envoy — envoy coordination bus: messages, heartbeat, agent presence",
+      "gitops": "gitops — gitops receipted repository inspection and guarded mutations",
+      "llmgrep": "llmgrep — llmgrep structural & semantic search: symbol references, facts, concepts",
+      "magellan": "magellan — magellan code index: compiler-grade symbol graph, ICFG callers/callees, blast radius",
+      "memoria": "memoria — memoria certified bridge: exact arithmetic, cortex-gated memory, floor-gated recall",
+      "mirage": "mirage — mirage control flow graph: paths, dominance, loops, hotspots, blast zones",
+      "repomap": "repomap — repomap codebase onboarding: detect languages, manifests, build/test layout, and verify command",
+      "scaffold": "scaffold — scaffold new codebase with manifest, git init, fail-first test, and registry entry",
+      "splice": "splice — splice span-safe refactoring: graph-backed patching, rename, code suggestions",
+      "web": "web — web online research: search HTML endpoint, fetch and extract readable page text"
+    },
+    "syntax_error": "Plugin code syntax error: invalid syntax (<unknown>, line 1)",
+    "syntax_file_exists": false,
+    "first_quarantine_response": {
+      "dict": {
+        "verb": "raise_conf.boom",
+        "payload": {
+          "plugin": "raise_conf",
+          "verb": "boom",
+          "quarantined": true,
+          "error": "plugin 'raise_conf' is quarantined; its results are not served. This is an honest refusal, not a plugin answer.",
+          "original_failure": "raise_conf.boom raised RuntimeError: boom from plugin",
+          "guidance": "quarantine is not deletion: fix the plugin module and re-register it (k.plugins.register(...)) to lift the quarantine. Do not work around it by calling the plugin's underlying tools blindly."
+        },
+        "token_estimate": 117,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 300,
+        "truncated": false,
+        "provenance": {
+          "commands": [],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": false,
+      "receipts_count": 0,
+      "receipt_hash_validity": [],
+      "repr": "<Response raise_conf.boom: ~117 tok (budget 300), 0 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "second_quarantine_response": {
+      "dict": {
+        "verb": "raise_conf.boom",
+        "payload": {
+          "plugin": "raise_conf",
+          "verb": "boom",
+          "quarantined": true,
+          "error": "plugin 'raise_conf' is quarantined; its results are not served. This is an honest refusal, not a plugin answer.",
+          "original_failure": "raise_conf.boom raised RuntimeError: boom from plugin",
+          "guidance": "quarantine is not deletion: fix the plugin module and re-register it (k.plugins.register(...)) to lift the quarantine. Do not work around it by calling the plugin's underlying tools blindly."
+        },
+        "token_estimate": 117,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 300,
+        "truncated": false,
+        "provenance": {
+          "commands": [],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": false,
+      "receipts_count": 0,
+      "receipt_hash_validity": [],
+      "repr": "<Response raise_conf.boom: ~117 tok (budget 300), 0 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "raising_listing": {
+      "atheneum": "atheneum — atheneum memory graph: decision threads, task kanban, session digests",
+      "bad_conf": "bad_conf — QUARANTINED (contract violation at load: manifest() must return {'name': ..., 'purpose': ...}; VERBS must be a non-empty dict of verb -> usage line)",
+      "ci": "ci — ci gate runner with compact digest and failure signatures",
+      "context_manage": "context_manage — model-callable context management: inspect and manage context segment policy & state",
+      "demo_conf": "demo_conf — conformance demo plugin",
+      "envoy": "envoy — envoy coordination bus: messages, heartbeat, agent presence",
+      "gitops": "gitops — gitops receipted repository inspection and guarded mutations",
+      "llmgrep": "llmgrep — llmgrep structural & semantic search: symbol references, facts, concepts",
+      "magellan": "magellan — magellan code index: compiler-grade symbol graph, ICFG callers/callees, blast radius",
+      "memoria": "memoria — memoria certified bridge: exact arithmetic, cortex-gated memory, floor-gated recall",
+      "mirage": "mirage — mirage control flow graph: paths, dominance, loops, hotspots, blast zones",
+      "raise_conf": "raise_conf — QUARANTINED (raise_conf.boom raised RuntimeError: boom from plugin)",
+      "repomap": "repomap — repomap codebase onboarding: detect languages, manifests, build/test layout, and verify command",
+      "scaffold": "scaffold — scaffold new codebase with manifest, git init, fail-first test, and registry entry",
+      "splice": "splice — splice span-safe refactoring: graph-backed patching, rename, code suggestions",
+      "web": "web — web online research: search HTML endpoint, fetch and extract readable page text"
+    },
+    "relifted_state": {
+      "quarantined": false,
+      "loaded": true
+    }
+  }
+}

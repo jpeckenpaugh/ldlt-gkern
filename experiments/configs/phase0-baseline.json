@@ -1,0 +1,112 @@
+{
+  "commands": [
+    {
+      "argv": [
+        ".venv/bin/python",
+        "scripts/banned_patterns_lint.py"
+      ],
+      "cwd": "grounded-kernel",
+      "name": "banned_patterns_lint",
+      "recorded_exit_code": 0,
+      "recorded_summary": "PASS: scanned 82 production source files, 0 violations"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "cwd": "grounded-kernel",
+      "name": "unittest_full",
+      "recorded_exit_code": 1,
+      "recorded_summary": "FAILED (failures=9, errors=104, skipped=120); Ran 938 tests in 45.116s"
+    }
+  ],
+  "config_id": "phase0-baseline",
+  "config_version": "0.1.0",
+  "created_utc": "2026-12-14",
+  "description": "Phase 0 deterministic baseline capture for the Python oracle: records lint, full unittest suite, conformance, and dev-eval environment validation with honest environment-only failure classification and no fabricated LLM metrics.",
+  "environment_limitations": [
+    "magellan CLI missing from PATH and ~/.magellan code-index DB directory absent (104 unittest errors from missing magellan/atheneum code-index DB; 2 failures from missing magellan CLI).",
+    "atheneum CLI missing from PATH.",
+    "python executable missing from PATH (only grounded-kernel/.venv/bin/python and /usr/bin/python3 exist); 1 unittest failure in pipeline e2e mock execution.",
+    "macOS bash 3.2 lacks mapfile; 5 unittest failures in verify-wiring script tests.",
+    "/var vs /private/var symlink path normalization mismatch; 1 unittest failure in registry multi-repo cwd isolation test.",
+    "No healthy OpenAI-compatible LLM endpoint configured (GKH_LLM_BASE_URL, GKH_LLM_API_KEY, GKH_LLM_MODEL unset; http://127.0.0.1:8080 connection refused); LLM baseline is UNAVAILABLE."
+  ],
+  "evidence_artifacts": [
+    "experiments/runs/phase0-baseline/baseline.json",
+    "experiments/runs/phase0-baseline/logs/banned_patterns_lint.log",
+    "experiments/runs/phase0-baseline/logs/pre_status.txt",
+    "experiments/runs/phase0-baseline/logs/unittest_full.log",
+    "experiments/conformance/last_run.json",
+    "experiments/conformance/last_run.txt",
+    "experiments/dev_eval/local_metrics.json",
+    "experiments/dev_eval/local_metrics_output.txt",
+    "experiments/dev_eval/validation_output.txt"
+  ],
+  "metrics_policy": {
+    "fabricated_llm_metrics": false,
+    "measured_deterministic_fields": [
+      "unittest_ran",
+      "unittest_passed_derived",
+      "unittest_skipped",
+      "unittest_failures",
+      "unittest_errors",
+      "unittest_reported_duration_seconds",
+      "unittest_wall_time_s",
+      "lint_files_scanned",
+      "lint_violations",
+      "conformance_total",
+      "conformance_passed",
+      "conformance_failed",
+      "dev_eval_task_count",
+      "capture_window_s"
+    ],
+    "unavailable_metrics_omitted": [
+      "task_success_rate",
+      "wrong_claim_rate",
+      "abstention_correctness",
+      "tokens_total",
+      "cost_usd"
+    ]
+  },
+  "phase": "phase0",
+  "redaction_policy": "Only environment variable names are listed, never values. No tokens, keys, passwords, or endpoint credentials are stored in configs, manifests, artifacts metadata, or ledger rows.",
+  "reproduction": {
+    "baseline_receipt": "experiments/runs/phase0-baseline/baseline.json",
+    "conformance_outputs": [
+      "experiments/conformance/last_run.json",
+      "experiments/conformance/last_run.txt"
+    ],
+    "dev_eval_outputs": [
+      "experiments/dev_eval/local_metrics.json",
+      "experiments/dev_eval/local_metrics_output.txt",
+      "experiments/dev_eval/validation_output.txt"
+    ],
+    "full_suite_status_note": "Full suite failure is environment-only as classified in baseline.json; lint PASS and conformance 19/19 PASS. Re-run after environment dependencies are installed."
+  },
+  "scope": {
+    "deterministic_only": true,
+    "grounded_kernel_submodule_commit": "d147e8fc9b4e7b81fe915636bb87f88753635bd8",
+    "model_baseline": {
+      "configured_env_vars_present": [],
+      "endpoint_base_url": null,
+      "model_id": null,
+      "reason": "No OpenAI-compatible LLM endpoint configured; missing GKH_LLM_BASE_URL, GKH_LLM_API_KEY, GKH_LLM_MODEL.",
+      "required_env_vars": [
+        "GKH_LLM_BASE_URL",
+        "GKH_LLM_API_KEY",
+        "GKH_LLM_MODEL"
+      ],
+      "scores": null,
+      "status": "UNAVAILABLE"
+    },
+    "parent_repo_commit": "ce46e4e181c1f78c11b1e6036777370f24c18a66",
+    "python_oracle": "grounded-kernel/.venv/bin/python (Python 3.15.0)"
+  },
+  "track": "baseline"
+}

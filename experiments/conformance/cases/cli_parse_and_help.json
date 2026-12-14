@@ -1,0 +1,149 @@
+{
+  "id": "cli_parse_and_help",
+  "category": "cli",
+  "description": "CLI argparse subcommands, target parsing, help, and missing-arg errors via real subprocess",
+  "pins": [
+    "parse_args namespaces",
+    "help subcommand set",
+    "invalid choice rc=2",
+    "run missing --task rc=2"
+  ],
+  "input": {
+    "parse_argvs": [
+      [
+        "status"
+      ],
+      [
+        "run",
+        "--task",
+        "fix bug",
+        "--target",
+        "src/a.py",
+        "--turns",
+        "4"
+      ],
+      [
+        "pipeline",
+        "--spec",
+        "spec.md",
+        "--targets",
+        "a.py, b.py",
+        "--cited-symbols",
+        "foo,bar"
+      ],
+      [
+        "registry",
+        "list"
+      ]
+    ],
+    "invalid_command": "bogus"
+  },
+  "expected": {
+    "parsed": [
+      {
+        "argv": [
+          "status"
+        ],
+        "namespace": {
+          "command": "status",
+          "efficiency": false,
+          "campaign": null,
+          "all": false,
+          "live": false
+        }
+      },
+      {
+        "argv": [
+          "run",
+          "--task",
+          "fix bug",
+          "--target",
+          "src/a.py",
+          "--turns",
+          "4"
+        ],
+        "namespace": {
+          "command": "run",
+          "task": "fix bug",
+          "target": "src/a.py",
+          "wall_clock": null,
+          "verify_cmd": null,
+          "turns": 4,
+          "force": false,
+          "targets": [
+            "src/a.py"
+          ]
+        }
+      },
+      {
+        "argv": [
+          "pipeline",
+          "--spec",
+          "spec.md",
+          "--targets",
+          "a.py, b.py",
+          "--cited-symbols",
+          "foo,bar"
+        ],
+        "namespace": {
+          "command": "pipeline",
+          "spec": "spec.md",
+          "task": null,
+          "repo": null,
+          "targets": [
+            "a.py",
+            "b.py"
+          ],
+          "verify_cmd": null,
+          "max_iterations": 5,
+          "turns_per_gen": null,
+          "mock": false,
+          "cited_symbols": [
+            "foo",
+            "bar"
+          ],
+          "resume": null,
+          "campaign_id": null,
+          "force": false
+        }
+      },
+      {
+        "argv": [
+          "registry",
+          "list"
+        ],
+        "namespace": {
+          "command": "registry",
+          "reg_action": "list"
+        }
+      }
+    ],
+    "help": {
+      "returncode": 0,
+      "usage_line": "usage: gkh [-h]",
+      "subcommands": [
+        "daemon} ...",
+        "eval",
+        "evolve",
+        "inspect",
+        "pipeline",
+        "qa",
+        "queue",
+        "registry",
+        "run",
+        "status"
+      ],
+      "has_description": true,
+      "stderr": ""
+    },
+    "invalid": {
+      "returncode": 2,
+      "mentions_invalid_choice": true,
+      "mentions_usage": true
+    },
+    "run_missing_required": {
+      "returncode": 2,
+      "mentions_task_required": true
+    }
+  }
+}

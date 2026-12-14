@@ -1,0 +1,88 @@
+{
+  "id": "llm_endpoint_config",
+  "category": "endpoint_llm",
+  "description": "LLM env precedence, missing-env error, local endpoint detection, router selection errors, endpoint root URL",
+  "pins": [
+    "explicit > phase > global config precedence",
+    "complete missing env error",
+    "GKH_SERVER_N_CTX override",
+    "GKH_TOOL_CALLING off/on",
+    "router no-endpoint RouteError",
+    "Endpoint route validation/root_url"
+  ],
+  "input": {
+    "global": {
+      "base_url": "http://global:8080/v1",
+      "api_key": "global-key",
+      "model": "global-model"
+    },
+    "mutator": {
+      "base_url": "http://mutator:8080/v1",
+      "api_key": "mutator-key",
+      "model": "mutator-model"
+    },
+    "local_endpoint_urls": [
+      "http://127.0.0.1:8080/v1",
+      "http://strix-halo:8000/v1",
+      "http://192.168.1.10:8000/v1",
+      "https://api.example.com/v1"
+    ],
+    "server_n_ctx": 131072,
+    "endpoint": {
+      "base_url": "http://host:8080/v1/",
+      "route": "igpu"
+    }
+  },
+  "expected": {
+    "complete_missing": {
+      "content": null,
+      "err": {
+        "error": "Missing required LLM environment variables (GKH_LLM_BASE_URL, GKH_LLM_API_KEY, GKH_LLM_MODEL)"
+      },
+      "usage": null
+    },
+    "resolution": {
+      "global": [
+        "http://global:8080/v1",
+        "global-key",
+        "global-model"
+      ],
+      "phase_mutator": [
+        "http://mutator:8080/v1",
+        "mutator-key",
+        "mutator-model"
+      ],
+      "phase_unknown_falls_back": [
+        "http://global:8080/v1",
+        "global-key",
+        "global-model"
+      ],
+      "explicit_overrides_phase": [
+        "http://explicit/v1",
+        "explicit-key",
+        "explicit-model"
+      ]
+    },
+    "local_checks": {
+      "http://127.0.0.1:8080/v1": true,
+      "http://strix-halo:8000/v1": true,
+      "http://192.168.1.10:8000/v1": true,
+      "https://api.example.com/v1": false
+    },
+    "probed_n_ctx": 131072,
+    "tool_calling": {
+      "off": false,
+      "on": true
+    },
+    "endpoint_root_url": "http://host:8080",
+    "invalid_route": "route must be one of ('igpu', 'npu'), got 'tpu'",
+    "router_env_endpoint_count": 0,
+    "route_error": {
+      "message": "no endpoint qualifies: {'auto': \"no endpoint configured for route 'auto'\"}",
+      "reasons": {
+        "auto": "no endpoint configured for route 'auto'"
+      }
+    },
+    "route_pref_error": "preference must be 'auto' or one of ('igpu', 'npu'), got 'tpu'"
+  }
+}

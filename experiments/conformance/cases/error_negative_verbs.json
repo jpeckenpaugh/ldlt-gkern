@@ -1,0 +1,226 @@
+{
+  "id": "error_negative_verbs",
+  "category": "errors",
+  "description": "Unknown verb suggestion, missing plugin, missing file, placeholder/empty/outside-workspace refusals",
+  "pins": [
+    "UnknownVerbError suggestion + valid verb list count",
+    "missing plugin error",
+    "file not found payloads",
+    "workspace escape refusal writes nothing",
+    "empty target/search refusals"
+  ],
+  "input": {
+    "unknown_verb": "reed",
+    "unknown_plugin": "no_such_plugin",
+    "write_file": "notes.txt"
+  },
+  "expected": {
+    "unknown_verb": {
+      "error_type": "UnknownVerbError",
+      "mentions_suggestion": true,
+      "mentions_unknown_name": true,
+      "valid_verbs_section_lines": 65
+    },
+    "missing_plugin": {
+      "error_type": "UnknownVerbError",
+      "message": "Unknown plugin 'no_such_plugin'. Registered plugins: atheneum, ci, context_manage, envoy, gitops, llmgrep, magellan, memoria, mirage, repomap, scaffold, splice, web"
+    },
+    "read_missing": {
+      "dict": {
+        "verb": "read",
+        "payload": {
+          "path": "does-not-exist.txt",
+          "found": false,
+          "error": "file not found: does-not-exist.txt"
+        },
+        "token_estimate": 23,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 1200,
+        "truncated": false,
+        "provenance": {
+          "commands": [],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/ws/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": false,
+      "receipts_count": 0,
+      "receipt_hash_validity": [],
+      "repr": "<Response read: ~23 tok (budget 1200), 0 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "placeholder_patch": {
+      "dict": {
+        "verb": "patch",
+        "payload": {
+          "path": "path",
+          "patched": false,
+          "error": "[HARNESS INTERVENTION] 'path' is a placeholder variable name. Please substitute the real file path you intend to edit (e.g. 'src/module.py')."
+        },
+        "token_estimate": 47,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 400,
+        "truncated": false,
+        "provenance": {
+          "commands": [],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/ws/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": false,
+      "receipts_count": 0,
+      "receipt_hash_validity": [],
+      "repr": "<Response patch: ~47 tok (budget 400), 0 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "empty_patch": {
+      "dict": {
+        "verb": "patch",
+        "payload": {
+          "path": "notes.txt",
+          "patched": false,
+          "error": "refused: target is empty. patch() replaces an exact, non-empty substring - it cannot mean 'prepend' or 'append'. To add content at the top of a file, k.read() it first and use its first real line as the target with your addition included in replacement, or use k.write() to rewrite the whole file."
+        },
+        "token_estimate": 87,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 400,
+        "truncated": false,
+        "provenance": {
+          "commands": [],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/ws/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": false,
+      "receipts_count": 0,
+      "receipt_hash_validity": [],
+      "repr": "<Response patch: ~87 tok (budget 400), 0 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "missing_patch": {
+      "dict": {
+        "verb": "patch",
+        "payload": {
+          "path": "notes.txt",
+          "patched": false,
+          "error": "target string not found in notes.txt."
+        },
+        "token_estimate": 22,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 400,
+        "truncated": false,
+        "provenance": {
+          "commands": [],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/ws/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": false,
+      "receipts_count": 0,
+      "receipt_hash_validity": [],
+      "repr": "<Response patch: ~22 tok (budget 400), 0 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "not_found_patch": {
+      "dict": {
+        "verb": "patch",
+        "payload": {
+          "path": "missing.txt",
+          "patched": false,
+          "error": "file not found: missing.txt"
+        },
+        "token_estimate": 20,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 400,
+        "truncated": false,
+        "provenance": {
+          "commands": [],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/ws/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": false,
+      "receipts_count": 0,
+      "receipt_hash_validity": [],
+      "repr": "<Response patch: ~20 tok (budget 400), 0 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "empty_edit": {
+      "dict": {
+        "verb": "edit",
+        "payload": {
+          "path": "notes.txt",
+          "patched": false,
+          "error": "refused: search string is empty. edit() requires non-empty search text."
+        },
+        "token_estimate": 30,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 400,
+        "truncated": false,
+        "provenance": {
+          "commands": [],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/ws/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": false,
+      "receipts_count": 0,
+      "receipt_hash_validity": [],
+      "repr": "<Response edit: ~30 tok (budget 400), 0 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "outside_write": {
+      "dict": {
+        "verb": "write",
+        "payload": {
+          "path": "<TMP>/outside.txt",
+          "written": false,
+          "error": "refused: '<TMP>/outside.txt' resolves outside the workspace (<TMP>/ws). write() only creates/modifies files inside the current workspace."
+        },
+        "token_estimate": 100,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 400,
+        "truncated": false,
+        "provenance": {
+          "commands": [],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/ws/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": false,
+      "receipts_count": 0,
+      "receipt_hash_validity": [],
+      "repr": "<Response write: ~100 tok (budget 400), 0 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "outside_file_created": false
+  }
+}

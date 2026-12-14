@@ -1,0 +1,40 @@
+{
+  "id": "receipt_run_command_timeout",
+  "category": "receipts",
+  "description": "run_command timeout kills process group, returns -1 and appends TIMEOUT marker",
+  "pins": [
+    "timed_out=true",
+    "returncode=-1",
+    "TIMEOUT stderr marker",
+    "hash still sealed"
+  ],
+  "input": {
+    "argv": [
+      "sh",
+      "-c",
+      "sleep 5"
+    ],
+    "timeout": 1
+  },
+  "expected": {
+    "receipt": {
+      "argv": [
+        "sh",
+        "-c",
+        "sleep 5"
+      ],
+      "cwd": "<TMP>",
+      "returncode": -1,
+      "stdout": "",
+      "stderr": "\n[grounded-kernel] TIMEOUT after 1s; output above is partial.",
+      "started_at": "<TIMESTAMP>",
+      "duration_ms": "<DURATION>",
+      "timed_out": true,
+      "stdin": "",
+      "sha256": "<SHA256>",
+      "prev_sha256": ""
+    },
+    "hash_sealed": true,
+    "hash_valid": true
+  }
+}

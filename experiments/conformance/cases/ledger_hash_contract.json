@@ -1,0 +1,45 @@
+{
+  "id": "ledger_hash_contract",
+  "category": "ledger",
+  "description": "Ledger receipt and entry hashing canonical JSON rules",
+  "pins": [
+    "_hash_receipt deterministic for receipt and dict",
+    "sealed receipt hash reuse",
+    "_compute_entry_hash excludes entry_hash/payload_full/receipts"
+  ],
+  "input": {
+    "receipt": {
+      "argv": [
+        "git",
+        "status"
+      ],
+      "cwd": "/fixture/repo",
+      "returncode": 0,
+      "stdout": "clean\n",
+      "stderr": "",
+      "started_at": "2026-01-01T00:00:00+00:00",
+      "duration_ms": 12
+    },
+    "fixed_entry": {
+      "session_id": "s1",
+      "sequence": 0,
+      "timestamp": "2026-01-01T00:00:00+00:00",
+      "kind": "claim",
+      "verdict": null,
+      "payload": {
+        "msg": "hello"
+      },
+      "receipt_hashes": [],
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "expected": {
+    "receipt_unsealed_hash": "809668c7375e5397009c9291dceea81e6cf139c068bac71e0b2ab85cb1845906",
+    "receipt_dict_hash": "809668c7375e5397009c9291dceea81e6cf139c068bac71e0b2ab85cb1845906",
+    "receipt_sealed_hash": "809668c7375e5397009c9291dceea81e6cf139c068bac71e0b2ab85cb1845906",
+    "receipt_sealed_sha256": "809668c7375e5397009c9291dceea81e6cf139c068bac71e0b2ab85cb1845906",
+    "fixed_entry_hash": "46cfb00188cda28f9dfe519bfedfe40c12eddf8c3bab43d76911ee8291b2b4fb",
+    "entry_hash_ignores_payload_full_and_receipts": true,
+    "entry_hash_ignores_entry_hash_field": true
+  }
+}

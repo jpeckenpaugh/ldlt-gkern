@@ -1,0 +1,173 @@
+{
+  "id": "response_envelope_budget",
+  "category": "responses",
+  "description": "make_response enforces token budget via list/string truncation with visible marker",
+  "pins": [
+    "truncated flag and truncation_note",
+    "no silent truncation",
+    "untruncated payload under large budget",
+    "Response __str__/repr/slice/get"
+  ],
+  "input": {
+    "verb": "demo",
+    "payload": {
+      "ok": true,
+      "items": [
+        "item-0-xxxxxxxxxxxxxxxxxxxxxxxx",
+        "item-1-xxxxxxxxxxxxxxxxxxxxxxxx",
+        "item-2-xxxxxxxxxxxxxxxxxxxxxxxx",
+        "item-3-xxxxxxxxxxxxxxxxxxxxxxxx",
+        "item-4-xxxxxxxxxxxxxxxxxxxxxxxx",
+        "item-5-xxxxxxxxxxxxxxxxxxxxxxxx",
+        "item-6-xxxxxxxxxxxxxxxxxxxxxxxx",
+        "item-7-xxxxxxxxxxxxxxxxxxxxxxxx",
+        "item-8-xxxxxxxxxxxxxxxxxxxxxxxx",
+        "item-9-xxxxxxxxxxxxxxxxxxxxxxxx",
+        "item-10-xxxxxxxxxxxxxxxxxxxxxxxx",
+        "item-11-xxxxxxxxxxxxxxxxxxxxxxxx"
+      ],
+      "note": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+      "nested": {
+        "flag": false,
+        "count": 12
+      }
+    },
+    "budgets": [
+      40,
+      5000
+    ]
+  },
+  "expected": {
+    "responses": [
+      {
+        "budget": 40,
+        "response": {
+          "dict": {
+            "verb": "demo",
+            "payload": {
+              "ok": true,
+              "items": [
+                "item-0-xxxxxxxxxxxxxxxxxxxxxxxx"
+              ],
+              "note": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+              "nested": {
+                "flag": false,
+                "count": 12
+              },
+              "truncated": true,
+              "truncation_note": "payload exceeded budget=40 tokens (len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate); list items and/or string content were dropped. Re-call with a larger budget or a narrower query for the rest."
+            },
+            "token_estimate": 106,
+            "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+            "budget": 40,
+            "truncated": true,
+            "provenance": {
+              "commands": [
+                {
+                  "argv": [
+                    "probe",
+                    "arg"
+                  ],
+                  "cwd": "/fixture/cwd",
+                  "returncode": 0,
+                  "stdout": "ok",
+                  "stderr": "",
+                  "started_at": "<TIMESTAMP>",
+                  "duration_ms": "<DURATION>",
+                  "timed_out": false,
+                  "stdin": "",
+                  "sha256": "<SHA256>",
+                  "prev_sha256": ""
+                }
+              ],
+              "timestamp": "<TIMESTAMP>",
+              "dbs": {
+                "atheneum": "/fixture/atheneum.db"
+              },
+              "git_head": "deadbeef"
+            }
+          },
+          "ok": true,
+          "receipts_count": 1,
+          "receipt_hash_validity": [
+            true
+          ],
+          "repr": "<Response demo: ~106 tok (budget 40) truncated, 1 receipts>",
+          "get_missing_default": "fallback",
+          "contains_payload_key": false,
+          "str": "{\n  \"ok\": true,\n  \"items\": [\n    \"item-0-xxxxxxxxxxxxxxxxxxxxxxxx\"\n  ],\n  \"note\": \"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\",\n  \"nested\": {\n    \"flag\": false,\n    \"count\": 12\n  },\n  \"truncated\": true,\n  \"truncation_note\": \"payload exceeded budget=40 tokens (len(json.dumps(payload)) // 4 \\u2014 heuristic chars-to-tokens estimate); list items and/or string content were dropped. Re-call with a larger budget or a narrower query for the rest.\"\n}",
+          "slice_10": "{\n  \"ok\": "
+        }
+      },
+      {
+        "budget": 5000,
+        "response": {
+          "dict": {
+            "verb": "demo",
+            "payload": {
+              "ok": true,
+              "items": [
+                "item-0-xxxxxxxxxxxxxxxxxxxxxxxx",
+                "item-1-xxxxxxxxxxxxxxxxxxxxxxxx",
+                "item-2-xxxxxxxxxxxxxxxxxxxxxxxx",
+                "item-3-xxxxxxxxxxxxxxxxxxxxxxxx",
+                "item-4-xxxxxxxxxxxxxxxxxxxxxxxx",
+                "item-5-xxxxxxxxxxxxxxxxxxxxxxxx",
+                "item-6-xxxxxxxxxxxxxxxxxxxxxxxx",
+                "item-7-xxxxxxxxxxxxxxxxxxxxxxxx",
+                "item-8-xxxxxxxxxxxxxxxxxxxxxxxx",
+                "item-9-xxxxxxxxxxxxxxxxxxxxxxxx",
+                "item-10-xxxxxxxxxxxxxxxxxxxxxxxx",
+                "item-11-xxxxxxxxxxxxxxxxxxxxxxxx"
+              ],
+              "note": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+              "nested": {
+                "flag": false,
+                "count": 12
+              }
+            },
+            "token_estimate": 179,
+            "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+            "budget": 5000,
+            "truncated": false,
+            "provenance": {
+              "commands": [
+                {
+                  "argv": [
+                    "probe",
+                    "arg"
+                  ],
+                  "cwd": "/fixture/cwd",
+                  "returncode": 0,
+                  "stdout": "ok",
+                  "stderr": "",
+                  "started_at": "<TIMESTAMP>",
+                  "duration_ms": "<DURATION>",
+                  "timed_out": false,
+                  "stdin": "",
+                  "sha256": "<SHA256>",
+                  "prev_sha256": ""
+                }
+              ],
+              "timestamp": "<TIMESTAMP>",
+              "dbs": {
+                "atheneum": "/fixture/atheneum.db"
+              },
+              "git_head": "deadbeef"
+            }
+          },
+          "ok": true,
+          "receipts_count": 1,
+          "receipt_hash_validity": [
+            true
+          ],
+          "repr": "<Response demo: ~179 tok (budget 5000), 1 receipts>",
+          "get_missing_default": "fallback",
+          "contains_payload_key": false,
+          "str": "{\n  \"ok\": true,\n  \"items\": [\n    \"item-0-xxxxxxxxxxxxxxxxxxxxxxxx\",\n    \"item-1-xxxxxxxxxxxxxxxxxxxxxxxx\",\n    \"item-2-xxxxxxxxxxxxxxxxxxxxxxxx\",\n    \"item-3-xxxxxxxxxxxxxxxxxxxxxxxx\",\n    \"item-4-xxxxxxxxxxxxxxxxxxxxxxxx\",\n    \"item-5-xxxxxxxxxxxxxxxxxxxxxxxx\",\n    \"item-6-xxxxxxxxxxxxxxxxxxxxxxxx\",\n    \"item-7-xxxxxxxxxxxxxxxxxxxxxxxx\",\n    \"item-8-xxxxxxxxxxxxxxxxxxxxxxxx\",\n    \"item-9-xxxxxxxxxxxxxxxxxxxxxxxx\",\n    \"item-10-xxxxxxxxxxxxxxxxxxxxxxxx\",\n    \"item-11-xxxxxxxxxxxxxxxxxxxxxxxx\"\n  ],\n  \"note\": \"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\",\n  \"nested\": {\n    \"flag\": false,\n    \"count\": 12\n  }\n}",
+          "slice_10": "{\n  \"ok\": "
+        }
+      }
+    ]
+  }
+}

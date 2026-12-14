@@ -1,0 +1,479 @@
+{
+  "id": "kernel_file_verbs",
+  "category": "kernel_verbs",
+  "description": "Real Kernel read/write/patch/edit/search/exec verbs in a temp workspace with receipts",
+  "pins": [
+    "write/read numbered lines",
+    "patch/edit mutate file and return receipts",
+    "overwrite=False refusal",
+    "grep-backed search",
+    "bash-backed exec tail payload",
+    "in-process receipts are unsealed (sha256 empty)"
+  ],
+  "input": {
+    "file": "a.txt",
+    "initial_content": "alpha\nbeta\ngamma\n",
+    "patch_target": "beta",
+    "patch_replacement": "BETA",
+    "edit_search": "BETA\ngamma",
+    "edit_replace": "BETA\nDELTA",
+    "search_pattern": "DELTA",
+    "search_path": ".",
+    "exec_cmd": "printf hi"
+  },
+  "expected": {
+    "write": {
+      "dict": {
+        "verb": "write",
+        "payload": {
+          "path": "a.txt",
+          "written": true,
+          "bytes": 17,
+          "lines": 3
+        },
+        "token_estimate": 14,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 400,
+        "truncated": false,
+        "provenance": {
+          "commands": [
+            {
+              "argv": [
+                "write",
+                "a.txt",
+                "--bytes=17",
+                "--lines=3"
+              ],
+              "cwd": "<TMP>/ws",
+              "returncode": 0,
+              "stdout": "wrote 17 bytes (3 lines) to a.txt",
+              "stderr": "",
+              "started_at": "<TIMESTAMP>",
+              "duration_ms": 1,
+              "timed_out": false,
+              "stdin": "",
+              "sha256": "",
+              "prev_sha256": ""
+            }
+          ],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/ws/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": true,
+      "receipts_count": 1,
+      "receipt_hash_validity": [
+        null
+      ],
+      "repr": "<Response write: ~14 tok (budget 400), 1 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "read": {
+      "dict": {
+        "verb": "read",
+        "payload": {
+          "path": "a.txt",
+          "found": true,
+          "available": true,
+          "refusal": false,
+          "start_line": 1,
+          "end_line": 3,
+          "total_lines": 3,
+          "content": "1: alpha\n2: beta\n3: gamma"
+        },
+        "token_estimate": 40,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 1200,
+        "truncated": false,
+        "provenance": {
+          "commands": [
+            {
+              "argv": [
+                "read",
+                "a.txt",
+                "--lines=1-3"
+              ],
+              "cwd": "<TMP>/ws",
+              "returncode": 0,
+              "stdout": "read 3 lines (1-3) from a.txt",
+              "stderr": "",
+              "started_at": "<TIMESTAMP>",
+              "duration_ms": 1,
+              "timed_out": false,
+              "stdin": "",
+              "sha256": "",
+              "prev_sha256": ""
+            }
+          ],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/ws/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": true,
+      "receipts_count": 1,
+      "receipt_hash_validity": [
+        null
+      ],
+      "repr": "<Response read: ~40 tok (budget 1200), 1 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "patch": {
+      "dict": {
+        "verb": "patch",
+        "payload": {
+          "path": "a.txt",
+          "patched": true,
+          "occurrences_found": 1
+        },
+        "token_estimate": 14,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 400,
+        "truncated": false,
+        "provenance": {
+          "commands": [
+            {
+              "argv": [
+                "patch",
+                "a.txt"
+              ],
+              "cwd": "<TMP>/ws",
+              "returncode": 0,
+              "stdout": "patched 1 occurrence in a.txt",
+              "stderr": "",
+              "started_at": "<TIMESTAMP>",
+              "duration_ms": 1,
+              "timed_out": false,
+              "stdin": "",
+              "sha256": "",
+              "prev_sha256": ""
+            }
+          ],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/ws/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": true,
+      "receipts_count": 1,
+      "receipt_hash_validity": [
+        null
+      ],
+      "repr": "<Response patch: ~14 tok (budget 400), 1 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "read_after_patch": {
+      "dict": {
+        "verb": "read",
+        "payload": {
+          "path": "a.txt",
+          "found": true,
+          "available": true,
+          "refusal": false,
+          "start_line": 1,
+          "end_line": 3,
+          "total_lines": 3,
+          "content": "1: alpha\n2: BETA\n3: gamma"
+        },
+        "token_estimate": 40,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 1200,
+        "truncated": false,
+        "provenance": {
+          "commands": [
+            {
+              "argv": [
+                "read",
+                "a.txt",
+                "--lines=1-3"
+              ],
+              "cwd": "<TMP>/ws",
+              "returncode": 0,
+              "stdout": "read 3 lines (1-3) from a.txt",
+              "stderr": "",
+              "started_at": "<TIMESTAMP>",
+              "duration_ms": 1,
+              "timed_out": false,
+              "stdin": "",
+              "sha256": "",
+              "prev_sha256": ""
+            }
+          ],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/ws/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": true,
+      "receipts_count": 1,
+      "receipt_hash_validity": [
+        null
+      ],
+      "repr": "<Response read: ~40 tok (budget 1200), 1 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "edit": {
+      "dict": {
+        "verb": "edit",
+        "payload": {
+          "path": "a.txt",
+          "patched": true,
+          "occurrences_found": 1
+        },
+        "token_estimate": 14,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 400,
+        "truncated": false,
+        "provenance": {
+          "commands": [
+            {
+              "argv": [
+                "edit",
+                "a.txt"
+              ],
+              "cwd": "<TMP>/ws",
+              "returncode": 0,
+              "stdout": "edited 1 occurrence in a.txt",
+              "stderr": "",
+              "started_at": "<TIMESTAMP>",
+              "duration_ms": 1,
+              "timed_out": false,
+              "stdin": "",
+              "sha256": "",
+              "prev_sha256": ""
+            }
+          ],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/ws/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": true,
+      "receipts_count": 1,
+      "receipt_hash_validity": [
+        null
+      ],
+      "repr": "<Response edit: ~14 tok (budget 400), 1 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "read_after_edit": {
+      "dict": {
+        "verb": "read",
+        "payload": {
+          "path": "a.txt",
+          "found": true,
+          "available": true,
+          "refusal": false,
+          "start_line": 1,
+          "end_line": 3,
+          "total_lines": 3,
+          "content": "1: alpha\n2: BETA\n3: DELTA"
+        },
+        "token_estimate": 40,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 1200,
+        "truncated": false,
+        "provenance": {
+          "commands": [
+            {
+              "argv": [
+                "read",
+                "a.txt",
+                "--lines=1-3"
+              ],
+              "cwd": "<TMP>/ws",
+              "returncode": 0,
+              "stdout": "read 3 lines (1-3) from a.txt",
+              "stderr": "",
+              "started_at": "<TIMESTAMP>",
+              "duration_ms": 1,
+              "timed_out": false,
+              "stdin": "",
+              "sha256": "",
+              "prev_sha256": ""
+            }
+          ],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/ws/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": true,
+      "receipts_count": 1,
+      "receipt_hash_validity": [
+        null
+      ],
+      "repr": "<Response read: ~40 tok (budget 1200), 1 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "write_no_overwrite": {
+      "dict": {
+        "verb": "write",
+        "payload": {
+          "path": "a.txt",
+          "written": false,
+          "error": "file exists and overwrite=False: a.txt"
+        },
+        "token_estimate": 21,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 400,
+        "truncated": false,
+        "provenance": {
+          "commands": [],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/ws/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": false,
+      "receipts_count": 0,
+      "receipt_hash_validity": [],
+      "repr": "<Response write: ~21 tok (budget 400), 0 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "search": {
+      "dict": {
+        "verb": "search",
+        "payload": {
+          "pattern": "DELTA",
+          "found": false,
+          "match_count": 0,
+          "matches": [],
+          "guidance": "no matches in the repo. If the question asks about this feature, the honest answer is UNKNOWN."
+        },
+        "token_estimate": 44,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 1000,
+        "truncated": false,
+        "provenance": {
+          "commands": [
+            {
+              "argv": [
+                "grep",
+                "-rnI",
+                "-E",
+                "--exclude-dir=.git",
+                "--exclude-dir=.venv",
+                "--exclude-dir=venv",
+                "--exclude-dir=target",
+                "--exclude-dir=node_modules",
+                "--exclude-dir=__pycache__",
+                "--exclude-dir=.pytest_cache",
+                "--exclude-dir=.magellan",
+                "--include=*.py",
+                "--include=*.rs",
+                "--include=*.toml",
+                "--include=*.md",
+                "--include=*.json",
+                "--include=*.yaml",
+                "--include=*.yml",
+                "--include=*.sh",
+                "-m",
+                "50",
+                "--",
+                "DELTA",
+                "."
+              ],
+              "cwd": "<TMP>/ws",
+              "returncode": 1,
+              "stdout": "",
+              "stderr": "",
+              "started_at": "<TIMESTAMP>",
+              "duration_ms": "<DURATION>",
+              "timed_out": false,
+              "stdin": "",
+              "sha256": "<SHA256>",
+              "prev_sha256": ""
+            }
+          ],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/ws/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": true,
+      "receipts_count": 1,
+      "receipt_hash_validity": [
+        true
+      ],
+      "repr": "<Response search: ~44 tok (budget 1000), 1 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "exec": {
+      "dict": {
+        "verb": "exec",
+        "payload": {
+          "command": "printf hi",
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "hi",
+          "stderr": ""
+        },
+        "token_estimate": 22,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 400,
+        "truncated": false,
+        "provenance": {
+          "commands": [
+            {
+              "argv": [
+                "bash",
+                "-c",
+                "printf hi"
+              ],
+              "cwd": "<TMP>/ws",
+              "returncode": 0,
+              "stdout": "hi",
+              "stderr": "",
+              "started_at": "<TIMESTAMP>",
+              "duration_ms": "<DURATION>",
+              "timed_out": false,
+              "stdin": "",
+              "sha256": "<SHA256>",
+              "prev_sha256": ""
+            }
+          ],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/ws/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": true,
+      "receipts_count": 1,
+      "receipt_hash_validity": [
+        true
+      ],
+      "repr": "<Response exec: ~22 tok (budget 400), 1 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    },
+    "final_content": "alpha\nBETA\nDELTA\n"
+  }
+}

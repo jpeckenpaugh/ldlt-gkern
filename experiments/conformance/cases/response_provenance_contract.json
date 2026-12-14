@@ -1,0 +1,97 @@
+{
+  "id": "response_provenance_contract",
+  "category": "responses",
+  "description": "Provenance validates timestamp and CommandReceipt entries; Response requires provenance",
+  "pins": [
+    "empty timestamp KernelError message",
+    "non-receipt command KernelError message",
+    "TypeError without provenance",
+    "to_dict shape"
+  ],
+  "input": {
+    "receipt": {
+      "cwd": "/fixture/cwd",
+      "started_at": "2026-01-01T00:00:00+00:00"
+    },
+    "timestamp": "2026-01-02T03:04:05+00:00",
+    "git_head": "deadbeef",
+    "value": 7
+  },
+  "expected": {
+    "errors": {
+      "empty_timestamp": {
+        "type": "KernelError",
+        "message": "Provenance requires a non-empty timestamp."
+      },
+      "non_receipt_command": {
+        "type": "KernelError",
+        "message": "Provenance.commands must be a list of CommandReceipt objects; hand-written provenance is a kernel bug."
+      }
+    },
+    "missing_provenance": {
+      "raised": true,
+      "mentions_provenance": true
+    },
+    "provenance": {
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "status"
+          ],
+          "cwd": "/fixture/cwd",
+          "returncode": 0,
+          "stdout": "clean\n",
+          "stderr": "",
+          "started_at": "<TIMESTAMP>",
+          "duration_ms": 7,
+          "timed_out": false,
+          "stdin": "",
+          "sha256": "114fc530da297bd8460c79046c7f5fdf684ca6697d116a63f79fd967f375f646",
+          "prev_sha256": ""
+        }
+      ],
+      "timestamp": "<TIMESTAMP>",
+      "dbs": {
+        "atheneum": "/fixture/a.db"
+      },
+      "git_head": "deadbeef"
+    },
+    "response_dict": {
+      "verb": "demo",
+      "payload": {
+        "ok": true,
+        "value": 7
+      },
+      "token_estimate": 6,
+      "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+      "budget": 400,
+      "truncated": false,
+      "provenance": {
+        "commands": [
+          {
+            "argv": [
+              "git",
+              "status"
+            ],
+            "cwd": "/fixture/cwd",
+            "returncode": 0,
+            "stdout": "clean\n",
+            "stderr": "",
+            "started_at": "<TIMESTAMP>",
+            "duration_ms": 7,
+            "timed_out": false,
+            "stdin": "",
+            "sha256": "114fc530da297bd8460c79046c7f5fdf684ca6697d116a63f79fd967f375f646",
+            "prev_sha256": ""
+          }
+        ],
+        "timestamp": "<TIMESTAMP>",
+        "dbs": {
+          "atheneum": "/fixture/a.db"
+        },
+        "git_head": "deadbeef"
+      }
+    }
+  }
+}

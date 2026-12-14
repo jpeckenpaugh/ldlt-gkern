@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gkh.local/schemas/experiment-run-manifest-1.0.0.json",
+  "title": "GKH Experiment Run Manifest",
+  "description": "Immutable record of one GKH experiment run. Secret-like keys/values are forbidden; runtime validation is implemented in experiments/tools/run_manifest.py with stdlib only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "experiment_id",
+    "phase",
+    "status",
+    "timestamps",
+    "git",
+    "provenance",
+    "config",
+    "eval",
+    "model",
+    "prompt_config",
+    "outcome",
+    "metrics",
+    "artifacts"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "run_id": { "$ref": "#/$defs/identifier" },
+    "experiment_id": { "$ref": "#/$defs/identifier" },
+    "phase": { "$ref": "#/$defs/identifier" },
+    "track": { "type": "string" },
+    "notes": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["success", "failure", "error", "timeout", "cancelled", "skipped"]
+    },
+    "timestamps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_utc", "end_utc", "created_utc"],
+      "properties": {
+        "start_utc": { "$ref": "#/$defs/utcTimestamp" },
+        "end_utc": { "$ref": "#/$defs/utcTimestamp" },
+        "created_utc": { "$ref": "#/$defs/utcTimestamp" }
+      }
+    },
+    "git": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parent", "submodule"],
+      "properties": {
+        "parent": { "$ref": "#/$defs/gitState" },
+        "submodule": { "$ref": "#/$defs/submoduleState" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["harness_version", "adapter", "runtime", "permission_policy", "sandbox"],
+      "properties": {
+        "harness_version": { "type": "string", "minLength": 1 },
+        "adapter": { "$ref": "#/$defs/component" },
+        "runtime": { "$ref": "#/$defs/component" },
+        "permission_policy": { "type": "object" },
+        "sandbox": { "type": "object" }
+      }
+    },
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "canonical_sha256"],
+      "properties": {
+        "path": { "type": "string" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "canonical_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "eval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_set_id", "sha256"],
+      "properties": {
+        "task_set_id": { "$ref": "#/$defs/identifier" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "path": { "type": ["string", "null"] }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "endpoint_base_url", "decoding_params"],
+      "properties": {
+        "model_id": { "type": "string", "minLength": 1 },
+        "endpoint_base_url": {
+          "type": "string",
+          "description": "HTTP(S) base URL without userinfo/credentials, query, or fragment; empty string means no model endpoint configured."
+        },
+        "decoding_params": { "type": "object" }
+      }
+    },
+    "prompt_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "source"],
+      "properties": {
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "source": { "type": "string", "minLength": 1 },
+        "path": { "type": "string" }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["terminal_diagnostics"],
+      "properties": {
+        "verdict": { "type": ["string", "null"] },
+        "failure_classification": { "type": ["string", "null"] },
+        "terminal_diagnostics": { "type": "object" }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "description": "Metric values (success, honesty, efficiency, reliability, adapter health, security). Keys such as tokens_total/max_tokens are allowed; secret-like keys are rejected by runtime validation."
+    },
+    "artifacts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/artifact" }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "utcTimestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$"
+    },
+    "gitState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["available", "sha", "dirty", "status_count", "error"],
+      "properties": {
+        "available": { "type": "boolean" },
+        "sha": { "type": ["string", "null"] },
+        "dirty": { "type": ["boolean", "null"] },
+        "status_count": { "type": ["integer", "null"], "minimum": 0 },
+        "error": { "type": ["string", "null"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "available": { "const": true } }, "required": ["available"] },
+          "then": {
+            "properties": {
+              "sha": { "$ref": "#/$defs/commit" },
+              "dirty": { "type": "boolean" },
+              "status_count": { "type": "integer", "minimum": 0 },
+              "error": { "type": "null" }
+            }
+          },
+          "else": {
+            "properties": {
+              "sha": { "type": "null" },
+              "dirty": { "type": "null" },
+              "status_count": { "type": "null" },
+              "error": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "submoduleState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "available", "sha", "dirty", "status_count", "error"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "available": { "type": "boolean" },
+        "sha": { "type": ["string", "null"] },
+        "dirty": { "type": ["boolean", "null"] },
+        "status_count": { "type": ["integer", "null"], "minimum": 0 },
+        "error": { "type": ["string", "null"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "available": { "const": true } }, "required": ["available"] },
+          "then": {
+            "properties": {
+              "sha": { "$ref": "#/$defs/commit" },
+              "dirty": { "type": "boolean" },
+              "status_count": { "type": "integer", "minimum": 0 },
+              "error": { "type": "null" }
+            }
+          },
+          "else": {
+            "properties": {
+              "sha": { "type": "null" },
+              "dirty": { "type": "null" },
+              "status_count": { "type": "null" },
+              "error": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "sha256"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "type", "size", "sha256"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\).+$"
+        },
+        "type": { "enum": ["file", "symlink"] },
+        "size": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "target": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "symlink" } }, "required": ["type"] },
+          "then": { "required": ["target"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "file" } }, "required": ["type"] },
+          "then": { "not": { "required": ["target"] } }
+        }
+      ]
+    }
+  }
+}

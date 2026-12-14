@@ -1,0 +1,15 @@
+Phase 0 dev eval validation
+===========================
+OK   - tasks.json canonical JSON formatting
+OK   - config canonical JSON formatting
+OK   - task count in 10-15 range: 14
+OK   - metrics schema covers success, wrong_claim, tokens, wall_time, cost, turns, terminal_diagnostics
+OK   - config task_file_sha256 matches tasks.json
+OK   - .sha256 task hash matches
+OK   - .sha256 config hash matches
+OK   - sealed hash matches expected 0cc34444ceb0e3878729cdaf61fb63784a6b0e8db3a46dfcfaac58f45e8fd003
+OK   - no obvious secret values found in config/tasks
+OK   - unique task IDs: 14
+OK   - categories: {'gcot_behavior_probe': 2, 'grounded_code_edit': 2, 'grounded_repo_lookup': 4, 'js_ts_code_edit': 2, 'negative_probe': 4}
+
+RESULT: PASS (11 checks)

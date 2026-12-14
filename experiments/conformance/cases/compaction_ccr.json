@@ -1,0 +1,122 @@
+{
+  "id": "compaction_ccr",
+  "category": "compaction",
+  "description": "Deterministic observation pruning, CCR content-addressed cache, integrity check, emergency group drop",
+  "pins": [
+    "prune head/tail/error lines + CCR pointer",
+    "CCR sha256 file roundtrip and slice",
+    "CCR integrity refusal on corruption",
+    "emergency compaction tool_call pairing preserved",
+    "GKH_PRUNE_TOKENS disable/build"
+  ],
+  "input": {
+    "text": "line 00 abcdefghijabcdefghij\nline 01 abcdefghijabcdefghij\nline 02 abcdefghijabcdefghij\nline 03 abcdefghijabcdefghij\nline 04 abcdefghijabcdefghij\nline 05 abcdefghijabcdefghij\nline 06 abcdefghijabcdefghij\nline 07 abcdefghijabcdefghij\nline 08 abcdefghijabcdefghij\nline 09 abcdefghijabcdefghij\nline 10 abcdefghijabcdefghij\nline 11 abcdefghijabcdefghij\nFATAL ERROR: assertion failed at kernel.rs:42\nTraceback: RuntimeError: example failure\nline 14 abcdefghijabcdefghij\nline 15 abcdefghijabcdefghij\nline 16 abcdefghijabcdefghij\nline 17 abcdefghijabcdefghij\nline 18 abcdefghijabcdefghij\nline 19 abcdefghijabcdefghij\nline 20 abcdefghijabcdefghij\nline 21 abcdefghijabcdefghij\nline 22 abcdefghijabcdefghij\nline 23 abcdefghijabcdefghij\nline 24 abcdefghijabcdefghij\nerror: exit code 1\nline 26 abcdefghijabcdefghij\nline 27 abcdefghijabcdefghij\nline 28 abcdefghijabcdefghij\nline 29 abcdefghijabcdefghij\nline 30 abcdefghijabcdefghij\nline 31 abcdefghijabcdefghij\nline 32 abcdefghijabcdefghij\nline 33 abcdefghijabcdefghij\nline 34 abcdefghijabcdefghij\nline 35 abcdefghijabcdefghij\nline 36 abcdefghijabcdefghij\nline 37 abcdefghijabcdefghij\nline 38 abcdefghijabcdefghij\nline 39 abcdefghijabcdefghij\n",
+    "threshold_tokens": 40,
+    "slice": {
+      "start": 2,
+      "end": 4
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "system prompt pinned"
+      },
+      {
+        "role": "user",
+        "content": "task statement pinned"
+      },
+      {
+        "role": "assistant",
+        "content": "calling tool",
+        "tool_calls": [
+          {
+            "id": "call_1",
+            "type": "function",
+            "function": {
+              "name": "exec",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_1",
+        "content": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+      },
+      {
+        "role": "assistant",
+        "content": "calling tool again",
+        "tool_calls": [
+          {
+            "id": "call_2",
+            "type": "function",
+            "function": {
+              "name": "exec",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_2",
+        "content": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU"
+      },
+      {
+        "role": "assistant",
+        "content": "latest assistant turn"
+      }
+    ],
+    "target_tokens": 100
+  },
+  "expected": {
+    "estimate_tokens": 294,
+    "pruned": "line 00 abcdefghijabcdefghij\n[... 38 lines (~280 tokens) pruned; 0 error/exit lines kept below ...]\n[... tail ...]\nline 39 abcdefghijabcdefghij\n\n[CCR sha256=18cd5f5d449590b4a75fdd4659c8e8ebecd879982d0618b55610703fdad085a5 lines=40 bytes=1179: full original cached at .gkh/cache/ccr/18cd5f5d449590b4a75fdd4659c8e8ebecd879982d0618b55610703fdad085a5.txt - retrieve exact lines with k.read(path, start, end)]",
+    "receipt": {
+      "sha256": "18cd5f5d449590b4a75fdd4659c8e8ebecd879982d0618b55610703fdad085a5",
+      "lines": 40,
+      "bytes": 1179,
+      "path": "<TMP>/.gkh/cache/ccr/18cd5f5d449590b4a75fdd4659c8e8ebecd879982d0618b55610703fdad085a5.txt"
+    },
+    "roundtrip_equal": true,
+    "sliced": "line 01 abcdefghijabcdefghij\nline 02 abcdefghijabcdefghij\nline 03 abcdefghijabcdefghij",
+    "integrity_error": "CCR entry 18cd5f5d449590b4a75fdd4659c8e8ebecd879982d0618b55610703fdad085a5 does not match its content hash",
+    "compacted": {
+      "tokens_before": 664,
+      "tokens_after": 100,
+      "dropped_groups": 2,
+      "dropped_messages": 4,
+      "ccr_sha256": "cefd4ff555e63347466e3f23b369ba742d2069ee74b46b16455ba426bed47aa5",
+      "messages": [
+        {
+          "role": "system",
+          "content": "system prompt pinned"
+        },
+        {
+          "role": "user",
+          "content": "task statement pinned"
+        },
+        {
+          "role": "user",
+          "content": "[COMPACTED CONTEXT]: 2 earlier turn group(s) (4 messages) were removed under context pressure. Full originals are cached at .gkh/cache/ccr/cefd4ff555e63347466e3f23b369ba742d2069ee74b46b16455ba426bed47aa5.txt (sha256 cefd4ff555e63347466e3f23b369ba742d2069ee74b46b16455ba426bed47aa5); read it with k.read(path, start, end) only if you need them."
+        },
+        {
+          "role": "assistant",
+          "content": "latest assistant turn"
+        }
+      ],
+      "input_not_mutated": true
+    },
+    "events": [
+      {
+        "type": "prune",
+        "sha256": "18cd5f5d449590b4a75fdd4659c8e8ebecd879982d0618b55610703fdad085a5",
+        "original_tokens": 294,
+        "pruned_lines": 38
+      }
+    ],
+    "prune_disabled_returns_none": true,
+    "built_threshold": 40
+  }
+}

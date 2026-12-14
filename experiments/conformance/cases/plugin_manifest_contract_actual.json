@@ -1,0 +1,93 @@
+{
+  "id": "plugin_manifest_contract_actual",
+  "category": "plugins",
+  "description": "Plugin manifest/VERBS contract read from the real atheneum plugin and lazy handle",
+  "pins": [
+    "manifest()/VERBS parity with static registry",
+    "at-rest handle is not imported",
+    "honest unavailable payload without atheneum DB",
+    "flat verb ownership"
+  ],
+  "input": {
+    "plugin_name": "atheneum",
+    "task_status": "open"
+  },
+  "expected": {
+    "manifest": {
+      "name": "atheneum",
+      "purpose": "atheneum memory graph: decision threads, task kanban, session digests"
+    },
+    "module_verbs": {
+      "thread": "thread(query, depth=3, budget=400) — walk a decision chain (caused_by/led_to), typed subgraphs",
+      "tasks": "tasks(status=None, budget=300) — task kanban list, typed payloads",
+      "task_done": "task_done(task_id, budget=200) — mark a task DONE",
+      "digest": "digest(tokens=500, budget=400) — bounded session bootstrap digest"
+    },
+    "module_verbs_callable": true,
+    "registry_purpose_matches": true,
+    "registry_verbs_match_module": true,
+    "at_rest": {
+      "loaded": false,
+      "manifest": {
+        "name": "atheneum",
+        "purpose": "atheneum memory graph: decision threads, task kanban, session digests"
+      },
+      "repr": "<PluginHandle atheneum (at rest)>"
+    },
+    "listing_at_rest": {
+      "atheneum": "atheneum — atheneum memory graph: decision threads, task kanban, session digests",
+      "ci": "ci — ci gate runner with compact digest and failure signatures",
+      "context_manage": "context_manage — model-callable context management: inspect and manage context segment policy & state",
+      "envoy": "envoy — envoy coordination bus: messages, heartbeat, agent presence",
+      "gitops": "gitops — gitops receipted repository inspection and guarded mutations",
+      "llmgrep": "llmgrep — llmgrep structural & semantic search: symbol references, facts, concepts",
+      "magellan": "magellan — magellan code index: compiler-grade symbol graph, ICFG callers/callees, blast radius",
+      "memoria": "memoria — memoria certified bridge: exact arithmetic, cortex-gated memory, floor-gated recall",
+      "mirage": "mirage — mirage control flow graph: paths, dominance, loops, hotspots, blast zones",
+      "repomap": "repomap — repomap codebase onboarding: detect languages, manifests, build/test layout, and verify command",
+      "scaffold": "scaffold — scaffold new codebase with manifest, git init, fail-first test, and registry entry",
+      "splice": "splice — splice span-safe refactoring: graph-backed patching, rename, code suggestions",
+      "web": "web — web online research: search HTML endpoint, fetch and extract readable page text"
+    },
+    "verbs_keys_after_load": [
+      "digest",
+      "task_done",
+      "tasks",
+      "thread"
+    ],
+    "after_load": {
+      "loaded": true,
+      "quarantined": false,
+      "repr": "<PluginHandle atheneum (loaded)>"
+    },
+    "flat_owner": "atheneum",
+    "flat_available": true,
+    "tasks_response": {
+      "dict": {
+        "verb": "atheneum.tasks",
+        "payload": {
+          "available": false,
+          "reason": "no atheneum DB at <TMP>/missing_atheneum.db; tasks is unavailable. Nothing was returned — do not treat this as an empty result."
+        },
+        "token_estimate": 58,
+        "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+        "budget": 300,
+        "truncated": false,
+        "provenance": {
+          "commands": [],
+          "timestamp": "<TIMESTAMP>",
+          "dbs": {
+            "atheneum": "<TMP>/missing_atheneum.db"
+          },
+          "git_head": null
+        }
+      },
+      "ok": true,
+      "receipts_count": 0,
+      "receipt_hash_validity": [],
+      "repr": "<Response atheneum.tasks: ~58 tok (budget 300), 0 receipts>",
+      "get_missing_default": "fallback",
+      "contains_payload_key": false
+    }
+  }
+}

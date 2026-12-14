@@ -1,0 +1,90 @@
+{
+  "deterministic_local_counts": {
+    "categories": {
+      "gcot_behavior_probe": 2,
+      "grounded_code_edit": 2,
+      "grounded_repo_lookup": 4,
+      "js_ts_code_edit": 2,
+      "negative_probe": 4
+    },
+    "fixture_files_total": 9,
+    "fixture_task_count": 5,
+    "gcot_behavior_probes": 2,
+    "js_ts_relevant": 3,
+    "llm_required": 14,
+    "local_runnable_without_llm": 0,
+    "mechanically_checkable": 14,
+    "negative_probes": 4,
+    "total_tasks": 14,
+    "verification_methods": {
+      "abstention_exact": 4,
+      "detector_pattern": 2,
+      "string_match_case_insensitive": 4,
+      "temp_workspace_command": 4
+    }
+  },
+  "endpoint_validation": {
+    "environment_presence": {
+      "GKH_LLM_API_KEY": "unset",
+      "GKH_LLM_BASE_URL": "unset",
+      "GKH_LLM_MODEL": "unset"
+    },
+    "health_probe": null,
+    "missing_env_vars": [
+      "GKH_LLM_BASE_URL",
+      "GKH_LLM_API_KEY",
+      "GKH_LLM_MODEL"
+    ],
+    "model_id": null,
+    "reason": "No OpenAI-compatible endpoint configured; missing environment variables: GKH_LLM_BASE_URL, GKH_LLM_API_KEY, GKH_LLM_MODEL.",
+    "required_env_vars": [
+      "GKH_LLM_BASE_URL",
+      "GKH_LLM_API_KEY",
+      "GKH_LLM_MODEL"
+    ],
+    "status": "UNAVAILABLE"
+  },
+  "eval_set": {
+    "config_file": "experiments/configs/phase0-dev-eval.json",
+    "config_sha256": "deaf2a21129d4c8fa03dca5614b67794ef0c6f05942f87db94a92380dc9c4b0d",
+    "id": "phase0-dev-eval",
+    "split": "development",
+    "tasks_file": "experiments/dev_eval/tasks.json",
+    "tasks_hash_matches_config": true,
+    "tasks_sha256": "2a50109d59256c82f16565e565b591a83c2a8af3db694b8d4593c4b9c7a3a2a7",
+    "version": "0.1.0"
+  },
+  "generated_utc": "2026-12-14T22:25:46Z",
+  "model_baseline": {
+    "baseline_scores": null,
+    "note": "Deterministic local script. LLM-dependent success/wrong-claim/token/latency/cost metrics remain pending until a healthy endpoint is configured and a baseline run is executed.",
+    "reason": "No OpenAI-compatible endpoint configured; missing environment variables: GKH_LLM_BASE_URL, GKH_LLM_API_KEY, GKH_LLM_MODEL.",
+    "status": "UNAVAILABLE"
+  },
+  "runtime_checks": {
+    "grounded_kernel_venv_python": {
+      "available": true,
+      "path": "grounded-kernel/.venv/bin/python"
+    },
+    "node": {
+      "available": true,
+      "meets_node_18_minimum": true,
+      "path": "/Users/jarad/.nvm/versions/node/v26.12.0/bin/node",
+      "version": "v26.12.0"
+    },
+    "python3": {
+      "available": true,
+      "meets_python_3_9_minimum": true,
+      "path": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "version": "3.9.6"
+    }
+  },
+  "schema_version": "1.0",
+  "sealed_hash_check": {
+    "actual_sha256": "0cc34444ceb0e3878729cdaf61fb63784a6b0e8db3a46dfcfaac58f45e8fd003",
+    "contents_inspected": false,
+    "expected_sha256": "0cc34444ceb0e3878729cdaf61fb63784a6b0e8db3a46dfcfaac58f45e8fd003",
+    "file": "grounded-kernel/data/sealed_tasks/tasks.json",
+    "matches": true
+  }
+}

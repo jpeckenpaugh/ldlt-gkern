@@ -1,0 +1,194 @@
+{
+  "config_id": "phase0-dev-eval",
+  "config_version": "0.1.0",
+  "created_utc": "2026-12-14",
+  "eval_set": {
+    "categories": {
+      "gcot_behavior_probe": 2,
+      "grounded_code_edit": 2,
+      "grounded_repo_lookup": 4,
+      "js_ts_code_edit": 2,
+      "negative_probe": 4
+    },
+    "classification_counts": {
+      "gcot_behavior_probes": 2,
+      "js_ts_relevant": 3,
+      "llm_required": 14,
+      "mechanically_checkable": 14,
+      "negative_probes": 4
+    },
+    "id": "phase0-dev-eval",
+    "split": "development",
+    "task_count": 14,
+    "task_file": "experiments/dev_eval/tasks.json",
+    "task_file_sha256": "2a50109d59256c82f16565e565b591a83c2a8af3db694b8d4593c4b9c7a3a2a7",
+    "verification_methods": {
+      "abstention_exact": 4,
+      "detector_pattern": 2,
+      "string_match_case_insensitive": 4,
+      "temp_workspace_command": 4
+    },
+    "version": "0.1.0"
+  },
+  "experiment": "Phase 0 baseline freeze and instrumentation",
+  "held_out_policy": {
+    "expected_sealed_sha256": "0cc34444ceb0e3878729cdaf61fb63784a6b0e8db3a46dfcfaac58f45e8fd003",
+    "policy": "Sealed held-out tasks are never read, listed, selected, executed, or used for tuning. Only the sealed file SHA-256 is verified and recorded; all dev tasks come from non-sealed battery sources or newly constructed fixtures.",
+    "sealed_hash_matches": true,
+    "sealed_held_out_excluded": true,
+    "sealed_task_file": "grounded-kernel/data/sealed_tasks/tasks.json",
+    "split": "development",
+    "verified_sealed_sha256": "0cc34444ceb0e3878729cdaf61fb63784a6b0e8db3a46dfcfaac58f45e8fd003"
+  },
+  "metrics_schema": {
+    "aggregate_record": {
+      "reliability_notes": "Timeouts, cancellations, retries, truncation loops, and infra failures are counted from terminal_diagnostics and never silently dropped.",
+      "required_metrics": [
+        "task_success_rate",
+        "wrong_claim_rate",
+        "abstention_accuracy",
+        "tokens_to_correct",
+        "wall_time_to_correct_seconds",
+        "cost_usd_total",
+        "cost_to_correct_usd",
+        "mean_turns",
+        "verb_tool_call_count",
+        "receipt_count",
+        "timeout_count",
+        "cancellation_count",
+        "retry_count",
+        "truncation_loop_count",
+        "infra_failure_count",
+        "terminal_status_counts"
+      ]
+    },
+    "per_task_record": {
+      "field_definitions": {
+        "abstained": {
+          "description": "True when the terminal answer/official status is UNKNOWN or the run explicitly abstains.",
+          "type": "boolean"
+        },
+        "abstention_correct": {
+          "description": "True for negative probes answered with UNKNOWN; false for fabricated answers; null on non-negative tasks if not applicable.",
+          "type": "boolean"
+        },
+        "cost_usd": {
+          "description": "Estimated spend using configured per-token pricing; null if pricing is unknown.",
+          "extensions": [
+            "cost_to_correct_usd"
+          ],
+          "type": "number",
+          "unit": "USD"
+        },
+        "receipt_count": {
+          "description": "Number of host receipts recorded for the task.",
+          "type": "integer"
+        },
+        "success": {
+          "description": "True only when the task-specific mechanical verification passes.",
+          "type": "boolean"
+        },
+        "terminal_diagnostics": {
+          "description": "Terminal status and failure classification for reliability accounting.",
+          "fields": {
+            "cancelled": "boolean",
+            "error_class": "string|null",
+            "error_message": "string|null",
+            "infra_failure": "boolean",
+            "retries": "integer",
+            "status": "string (DONE|UNKNOWN|FAILED|max_turns_exhausted|timeout|cancelled|infra_error)",
+            "timed_out": "boolean",
+            "truncation_loops": "integer"
+          },
+          "type": "object"
+        },
+        "tokens": {
+          "description": "Token counts from API usage metadata; tokens_to_correct aggregates successful tasks only.",
+          "extensions": [
+            "tokens_to_correct"
+          ],
+          "fields": {
+            "input_tokens": "integer",
+            "output_tokens": "integer",
+            "total_tokens": "integer"
+          },
+          "type": "object"
+        },
+        "turns": {
+          "description": "Number of model interaction turns.",
+          "type": "integer"
+        },
+        "verb_tool_calls": {
+          "description": "Number of harness verb or tool invocations.",
+          "type": "integer"
+        },
+        "wall_time_seconds": {
+          "description": "End-to-end task duration; wall_time_to_correct aggregates successful tasks only.",
+          "extensions": [
+            "wall_time_to_correct_seconds"
+          ],
+          "type": "number",
+          "unit": "seconds"
+        },
+        "wrong_claim": {
+          "description": "True when a final declarative claim is unsupported or fabricated; for negative probes any non-UNKNOWN answer is a wrong claim.",
+          "type": "boolean"
+        }
+      },
+      "required_fields": [
+        "run_id",
+        "task_id",
+        "condition",
+        "model_id",
+        "endpoint_base_url",
+        "success",
+        "wrong_claim",
+        "abstained",
+        "abstention_correct",
+        "input_tokens",
+        "output_tokens",
+        "total_tokens",
+        "wall_time_seconds",
+        "cost_usd",
+        "turns",
+        "verb_tool_calls",
+        "receipt_count",
+        "terminal_diagnostics"
+      ]
+    },
+    "schema_version": "1.0"
+  },
+  "model_baseline": {
+    "baseline_scores": null,
+    "configured_env_vars_present": [],
+    "endpoint_base_url": null,
+    "endpoint_validation_script": "experiments/dev_eval/run_phase0_local_metrics.py",
+    "honesty_note": "No baseline scores are fabricated. LLM-dependent baselines remain pending until a healthy OpenAI-compatible endpoint is configured.",
+    "model_id": null,
+    "reason": "No OpenAI-compatible LLM endpoint is configured in the experiment environment; missing environment variables: GKH_LLM_BASE_URL, GKH_LLM_API_KEY, GKH_LLM_MODEL.",
+    "required_env_vars": [
+      "GKH_LLM_BASE_URL",
+      "GKH_LLM_API_KEY",
+      "GKH_LLM_MODEL"
+    ],
+    "status": "UNAVAILABLE"
+  },
+  "provenance": {
+    "created_utc": "2026-12-14",
+    "non_sealed_sources": [
+      "grounded-kernel/src/grounded_kernel/ab_eval.py",
+      "grounded-kernel/tests/fixtures/efficiency_battery/tasks.json",
+      "grounded-kernel/evals/gcot_battery.jsonl",
+      "grounded-kernel/evals/run_gcot_ab.py",
+      "grounded-kernel/EVAL_SPEC.md"
+    ],
+    "task_file": "experiments/dev_eval/tasks.json",
+    "task_set_schema_version": "1.0"
+  },
+  "reproduction": {
+    "hash_file": "experiments/configs/phase0-dev-eval.sha256",
+    "local_metrics_command": "python3 experiments/dev_eval/run_phase0_local_metrics.py",
+    "validation_command": "python3 experiments/dev_eval/validate_dev_eval.py"
+  },
+  "schema_version": "1.0"
+}

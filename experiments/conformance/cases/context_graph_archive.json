@@ -1,0 +1,269 @@
+{
+  "id": "context_graph_archive",
+  "category": "context_graph",
+  "description": "ContextGraph open/compile/close/archive/recall/inspect with real temp SQLite",
+  "pins": [
+    "tiered compile full vs L0 pruning",
+    "SQLite threads_archive/thread_nodes_archive rows",
+    "recall and inspect from archive",
+    "rejected subthread isolation",
+    "negative lookup errors"
+  ],
+  "input": {
+    "archive_db_name": "archive.db",
+    "session_id": "conf-session",
+    "invariants": [
+      "Never fabricate receipts",
+      "Keep edits inside workspace"
+    ],
+    "thread_id": "t-budget",
+    "thread_title": "Budget compiler investigation",
+    "thread_invariants": [
+      "Tier 0 invariants are non-negotiable"
+    ],
+    "nodes": [
+      {
+        "node_id": "n1",
+        "kind": "symbol",
+        "label": "ContextGraph.compile_context",
+        "payload": {
+          "file": "context_graph.py",
+          "line": 590
+        }
+      },
+      {
+        "node_id": "n2",
+        "kind": "receipt",
+        "label": "pytest tests/test_context_graph.py",
+        "payload": {
+          "exit_code": 0,
+          "stdout": "OK zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+        }
+      },
+      {
+        "node_id": "n3",
+        "kind": "decision",
+        "label": "Use L0 cards when Tier 2 exceeds budget",
+        "payload": {
+          "reason": "deterministic pruning"
+        }
+      },
+      {
+        "node_id": "n4",
+        "kind": "receipt",
+        "label": "audit pass",
+        "payload": {
+          "exit_code": 0,
+          "stdout": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+        }
+      }
+    ],
+    "edge": {
+      "from": "n3",
+      "to": "n1",
+      "relation": "modifies",
+      "weight": 1.0
+    },
+    "full_max_tokens": 4096,
+    "pruned_max_tokens": 100,
+    "summary": "Verified budget pruning and archive round-trip",
+    "rejected_subthread": {
+      "thread_id": "t-rejected",
+      "title": "Rejected alternative",
+      "invariants": [
+        "No silent edits"
+      ],
+      "node_ids": [
+        "r1"
+      ],
+      "nodes": [
+        {
+          "node_id": "r1",
+          "kind": "action",
+          "label": "Edit tests directly",
+          "payload": {
+            "exit_code": 1
+          },
+          "created_at": "2026-01-01T00:00:00+00:00"
+        }
+      ],
+      "edges": []
+    },
+    "reject_reason": "touched protected verification file"
+  },
+  "expected": {
+    "thread_status_before_close": "OPEN",
+    "thread_status_after_open": "ARCHIVED",
+    "edge": {
+      "from_node": "n3",
+      "to_node": "n1",
+      "relation": "modifies",
+      "weight": 1.0
+    },
+    "compiled_full": "[TIER 0: ROOT INVARIANTS]\n- Never fabricate receipts\n- Keep edits inside workspace\n\n[TIER 1: ACTIVE THREAD & MIND-MAP]\nActive Thread: Budget compiler investigation (t-budget)\n  - Invariant: Tier 0 invariants are non-negotiable\n\n[TIER 2: WORKING SET & OBSERVATIONS]\n• [symbol:n1] ContextGraph.compile_context\n  Payload: {\"file\": \"context_graph.py\", \"line\": 590}\n• [receipt:n2] pytest tests/test_context_graph.py\n  Payload: {\"exit_code\": 0, \"stdout\": \"OK zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"}\n• [decision:n3] Use L0 cards when Tier 2 exceeds budget\n  Payload: {\"reason\": \"deterministic pruning\"}\n• [receipt:n4] audit pass\n  Payload: {\"exit_code\": 0, \"stdout\": \"wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\"}",
+    "compiled_pruned": "[TIER 0: ROOT INVARIANTS]\n- Never fabricate receipts\n- Keep edits inside workspace\n\n[TIER 1: ACTIVE THREAD & MIND-MAP]\nActive Thread: Budget compiler investigation (t-budget)\n  - Invariant: Tier 0 invariants are non-negotiable\n\n[TIER 2: WORKING SET & OBSERVATIONS]\n• [symbol:n1] ContextGraph.compile_context\n• [receipt:n2] pytest tests/test_context_graph.py [exit:0]\n• [decision:n3] Use L0 cards when Tier 2 exceeds budget\n• [receipt:n4] audit pass [exit:0]",
+    "exported": {
+      "thread_id": "t-budget",
+      "title": "Budget compiler investigation",
+      "status": "OPEN",
+      "invariants": [
+        "Tier 0 invariants are non-negotiable"
+      ],
+      "node_ids": [
+        "n1",
+        "n2",
+        "n3",
+        "n4"
+      ],
+      "summary": null,
+      "created_at": "<TIMESTAMP>",
+      "closed_at": null,
+      "nodes": [
+        {
+          "node_id": "n1",
+          "kind": "symbol",
+          "label": "ContextGraph.compile_context",
+          "payload": {
+            "file": "context_graph.py",
+            "line": 590
+          },
+          "thread_id": "t-budget",
+          "created_at": "<TIMESTAMP>"
+        },
+        {
+          "node_id": "n2",
+          "kind": "receipt",
+          "label": "pytest tests/test_context_graph.py",
+          "payload": {
+            "exit_code": 0,
+            "stdout": "OK zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+          },
+          "thread_id": "t-budget",
+          "created_at": "<TIMESTAMP>"
+        },
+        {
+          "node_id": "n3",
+          "kind": "decision",
+          "label": "Use L0 cards when Tier 2 exceeds budget",
+          "payload": {
+            "reason": "deterministic pruning"
+          },
+          "thread_id": "t-budget",
+          "created_at": "<TIMESTAMP>"
+        },
+        {
+          "node_id": "n4",
+          "kind": "receipt",
+          "label": "audit pass",
+          "payload": {
+            "exit_code": 0,
+            "stdout": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+          },
+          "thread_id": "t-budget",
+          "created_at": "<TIMESTAMP>"
+        }
+      ],
+      "edges": [
+        {
+          "from_node": "n3",
+          "to_node": "n1",
+          "relation": "modifies",
+          "weight": 1.0
+        }
+      ]
+    },
+    "summary_card": "[Thread:t-budget (ARCHIVED)] Budget compiler investigation -> Verified budget pruning and archive round-trip",
+    "active_after_close": null,
+    "archive_exists": true,
+    "threads_rows": [
+      [
+        "t-budget",
+        "conf-session",
+        "Budget compiler investigation",
+        "ARCHIVED",
+        "Verified budget pruning and archive round-trip",
+        "[\"Tier 0 invariants are non-negotiable\"]",
+        "[\"n1\", \"n2\", \"n3\", \"n4\"]",
+        "<TIMESTAMP>",
+        "<TIMESTAMP>"
+      ]
+    ],
+    "node_rows": [
+      [
+        "n1",
+        "t-budget",
+        "symbol",
+        "ContextGraph.compile_context",
+        "{\"file\": \"context_graph.py\", \"line\": 590}",
+        "<TIMESTAMP>"
+      ],
+      [
+        "n2",
+        "t-budget",
+        "receipt",
+        "pytest tests/test_context_graph.py",
+        "{\"exit_code\": 0, \"stdout\": \"OK zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\"}",
+        "<TIMESTAMP>"
+      ],
+      [
+        "n3",
+        "t-budget",
+        "decision",
+        "Use L0 cards when Tier 2 exceeds budget",
+        "{\"reason\": \"deterministic pruning\"}",
+        "<TIMESTAMP>"
+      ],
+      [
+        "n4",
+        "t-budget",
+        "receipt",
+        "audit pass",
+        "{\"exit_code\": 0, \"stdout\": \"wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\"}",
+        "<TIMESTAMP>"
+      ]
+    ],
+    "recalled": {
+      "thread_id": "t-budget",
+      "title": "Budget compiler investigation",
+      "status": "ARCHIVED",
+      "invariants": [
+        "Tier 0 invariants are non-negotiable"
+      ],
+      "node_ids": [
+        "n1",
+        "n2",
+        "n3",
+        "n4"
+      ],
+      "summary": "Verified budget pruning and archive round-trip",
+      "closed_at": "<TIMESTAMP>",
+      "created_at": "<TIMESTAMP>"
+    },
+    "inspected": {
+      "node_id": "n2",
+      "kind": "receipt",
+      "label": "pytest tests/test_context_graph.py",
+      "payload": {
+        "exit_code": 0,
+        "stdout": "OK zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+      },
+      "thread_id": "t-budget",
+      "created_at": "<TIMESTAMP>"
+    },
+    "rejected_nodes_in_memory": [],
+    "rejected_rows": [
+      [
+        "t-rejected",
+        "REJECTED",
+        "REJECTED: touched protected verification file"
+      ]
+    ],
+    "negative": {
+      "close_unknown": "Thread \"nope\" not found",
+      "recall_unknown": "Thread \"nope\" not found in memory or archive",
+      "inspect_unknown": "Node \"nope\" not found in memory or archive",
+      "duplicate_node": "Node with id \"n1\" already exists",
+      "edge_missing_target": "Target node \"missing\" does not exist"
+    }
+  }
+}

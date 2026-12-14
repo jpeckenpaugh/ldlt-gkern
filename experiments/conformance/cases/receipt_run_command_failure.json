@@ -1,0 +1,39 @@
+{
+  "id": "receipt_run_command_failure",
+  "category": "receipts",
+  "description": "run_command records non-zero exits honestly without raising",
+  "pins": [
+    "returncode=3",
+    "stdout/stderr captured",
+    "timed_out=false"
+  ],
+  "input": {
+    "argv": [
+      "sh",
+      "-c",
+      "printf 'out'; printf 'err' >&2; exit 3"
+    ],
+    "timeout": 10
+  },
+  "expected": {
+    "receipt": {
+      "argv": [
+        "sh",
+        "-c",
+        "printf 'out'; printf 'err' >&2; exit 3"
+      ],
+      "cwd": "<TMP>",
+      "returncode": 3,
+      "stdout": "out",
+      "stderr": "err",
+      "started_at": "<TIMESTAMP>",
+      "duration_ms": "<DURATION>",
+      "timed_out": false,
+      "stdin": "",
+      "sha256": "<SHA256>",
+      "prev_sha256": ""
+    },
+    "hash_sealed": true,
+    "hash_valid": true
+  }
+}

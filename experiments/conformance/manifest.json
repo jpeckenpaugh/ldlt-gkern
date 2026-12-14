@@ -1,0 +1,328 @@
+{
+  "manifest_version": 1,
+  "oracle": {
+    "repository": "grounded-kernel",
+    "package": "grounded-kernel",
+    "version": "0.4.0",
+    "python_requirement": ">=3.11",
+    "entry": "experiments/conformance/runner.py",
+    "source_path": "grounded-kernel/src"
+  },
+  "runner_invocation": "grounded-kernel/.venv/bin/python experiments/conformance/runner.py",
+  "normalization": [
+    "temp directory paths -> <TMP>",
+    "ISO-8601 timestamps (including receipt started_at/provenance timestamp/context graph created_at/closed_at) -> <TIMESTAMP>",
+    "run_command/subprocess receipt duration_ms -> <DURATION> (both direct receipt cases and embedded response provenance commands); in-process unsealed receipts keep deterministic duration_ms=1 pinned",
+    "sealed subprocess receipt sha256/prev_sha256 -> <SHA256> with hash_valid checked against canonical body",
+    "in-process unsealed receipts keep empty sha256/prev_sha256 and are pinned as empty",
+    "git discovery isolated per case with GIT_CEILING_DIRECTORIES=tempdir so ambient parent repos cannot affect _git_head or status",
+    "CLI help/error subprocess uses COLUMNS=80 and LC_ALL=C for stable wrapping/localization",
+    "deterministic fixture-input hashes (seal/hash contract, fixed deterministic receipt in provenance envelope, CCR sha256 of fixed text, fixed ledger digest) remain pinned exactly"
+  ],
+  "case_count": 19,
+  "categories": {
+    "cli": 2,
+    "compaction": 1,
+    "context_graph": 1,
+    "endpoint_llm": 1,
+    "errors": 1,
+    "kernel_verbs": 1,
+    "ledger": 2,
+    "plugins": 2,
+    "receipts": 6,
+    "responses": 2
+  },
+  "cases": [
+    {
+      "id": "cli_parse_and_help",
+      "category": "cli",
+      "file": "cases/cli_parse_and_help.json",
+      "description": "CLI argparse subcommands, target parsing, help, and missing-arg errors via real subprocess",
+      "pins": [
+        "parse_args namespaces",
+        "help subcommand set",
+        "invalid choice rc=2",
+        "run missing --task rc=2"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "cli_status_report",
+      "category": "cli",
+      "file": "cases/cli_status_report.json",
+      "description": "gkh status report parses results.tsv, stop/state signals, and git failure honestly",
+      "pins": [
+        "status exit code 0",
+        "results ledger counts",
+        "stop/state markers",
+        "non-git workspace reports Git Info unavailable"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "compaction_ccr",
+      "category": "compaction",
+      "file": "cases/compaction_ccr.json",
+      "description": "Deterministic observation pruning, CCR content-addressed cache, integrity check, emergency group drop",
+      "pins": [
+        "prune head/tail/error lines + CCR pointer",
+        "CCR sha256 file roundtrip and slice",
+        "CCR integrity refusal on corruption",
+        "emergency compaction tool_call pairing preserved",
+        "GKH_PRUNE_TOKENS disable/build"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "context_graph_archive",
+      "category": "context_graph",
+      "file": "cases/context_graph_archive.json",
+      "description": "ContextGraph open/compile/close/archive/recall/inspect with real temp SQLite",
+      "pins": [
+        "tiered compile full vs L0 pruning",
+        "SQLite threads_archive/thread_nodes_archive rows",
+        "recall and inspect from archive",
+        "rejected subthread isolation",
+        "negative lookup errors"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "error_negative_verbs",
+      "category": "errors",
+      "file": "cases/error_negative_verbs.json",
+      "description": "Unknown verb suggestion, missing plugin, missing file, placeholder/empty/outside-workspace refusals",
+      "pins": [
+        "UnknownVerbError suggestion + valid verb list count",
+        "missing plugin error",
+        "file not found payloads",
+        "workspace escape refusal writes nothing",
+        "empty target/search refusals"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "kernel_file_verbs",
+      "category": "kernel_verbs",
+      "file": "cases/kernel_file_verbs.json",
+      "description": "Real Kernel read/write/patch/edit/search/exec verbs in a temp workspace with receipts",
+      "pins": [
+        "write/read numbered lines",
+        "patch/edit mutate file and return receipts",
+        "overwrite=False refusal",
+        "grep-backed search",
+        "bash-backed exec tail payload",
+        "in-process receipts are unsealed (sha256 empty)"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "ledger_append_verify_journal",
+      "category": "ledger",
+      "file": "cases/ledger_append_verify_journal.json",
+      "description": "Ledger append + verify over real local .gkh/ledger journal with temp path and tamper detection",
+      "pins": [
+        "journal JSONL chain",
+        "receipt store files",
+        "large-payload digest form",
+        "PASS on intact chain",
+        "FAIL hash mismatch after tamper",
+        "local-first behavior without atheneum DB"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "ledger_hash_contract",
+      "category": "ledger",
+      "file": "cases/ledger_hash_contract.json",
+      "description": "Ledger receipt and entry hashing canonical JSON rules",
+      "pins": [
+        "_hash_receipt deterministic for receipt and dict",
+        "sealed receipt hash reuse",
+        "_compute_entry_hash excludes entry_hash/payload_full/receipts"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "llm_endpoint_config",
+      "category": "endpoint_llm",
+      "file": "cases/llm_endpoint_config.json",
+      "description": "LLM env precedence, missing-env error, local endpoint detection, router selection errors, endpoint root URL",
+      "pins": [
+        "explicit > phase > global config precedence",
+        "complete missing env error",
+        "GKH_SERVER_N_CTX override",
+        "GKH_TOOL_CALLING off/on",
+        "router no-endpoint RouteError",
+        "Endpoint route validation/root_url"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "plugin_dynamic_lifecycle",
+      "category": "plugins",
+      "file": "cases/plugin_dynamic_lifecycle.json",
+      "description": "Dynamic Python plugin register_code validation, persistence, execution, quarantine, and re-registration",
+      "pins": [
+        "valid code persisted and callable in-process",
+        "contract violation quarantines and raises at registration",
+        "syntax error rejected before write",
+        "raising verb quarantines handle",
+        "re-register lifts quarantine",
+        "quarantine is advertised in listing"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "plugin_manifest_contract_actual",
+      "category": "plugins",
+      "file": "cases/plugin_manifest_contract_actual.json",
+      "description": "Plugin manifest/VERBS contract read from the real atheneum plugin and lazy handle",
+      "pins": [
+        "manifest()/VERBS parity with static registry",
+        "at-rest handle is not imported",
+        "honest unavailable payload without atheneum DB",
+        "flat verb ownership"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "receipt_run_command_failure",
+      "category": "receipts",
+      "file": "cases/receipt_run_command_failure.json",
+      "description": "run_command records non-zero exits honestly without raising",
+      "pins": [
+        "returncode=3",
+        "stdout/stderr captured",
+        "timed_out=false"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "receipt_run_command_missing_executable",
+      "category": "receipts",
+      "file": "cases/receipt_run_command_missing_executable.json",
+      "description": "Missing executable raises KernelError with PATH guidance and shell-syntax hint",
+      "pins": [
+        "KernelError type",
+        "required CLI not found message",
+        "shell-syntax hint on pipeline argv"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "receipt_run_command_stdin",
+      "category": "receipts",
+      "file": "cases/receipt_run_command_stdin.json",
+      "description": "run_command pipes input_text verbatim to stdin and records it on the receipt",
+      "pins": [
+        "stdin field recorded",
+        "cat round-trips input",
+        "sealed receipt hash valid"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "receipt_run_command_success",
+      "category": "receipts",
+      "file": "cases/receipt_run_command_success.json",
+      "description": "run_command executes a real local subprocess and records stdout/stderr/exit code",
+      "pins": [
+        "stdout/stderr capture",
+        "returncode",
+        "sealed receipt hash valid",
+        "cwd recorded"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "receipt_run_command_timeout",
+      "category": "receipts",
+      "file": "cases/receipt_run_command_timeout.json",
+      "description": "run_command timeout kills process group, returns -1 and appends TIMEOUT marker",
+      "pins": [
+        "timed_out=true",
+        "returncode=-1",
+        "TIMEOUT stderr marker",
+        "hash still sealed"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "receipt_seal_deterministic",
+      "category": "receipts",
+      "file": "cases/receipt_seal_deterministic.json",
+      "description": "CommandReceipt.seal() canonical JSON body and SHA-256 hash chain rule",
+      "pins": [
+        "to_dict keys and defaults",
+        "sort_keys compact JSON hashing",
+        "prev_sha256 chaining"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "response_envelope_budget",
+      "category": "responses",
+      "file": "cases/response_envelope_budget.json",
+      "description": "make_response enforces token budget via list/string truncation with visible marker",
+      "pins": [
+        "truncated flag and truncation_note",
+        "no silent truncation",
+        "untruncated payload under large budget",
+        "Response __str__/repr/slice/get"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    },
+    {
+      "id": "response_provenance_contract",
+      "category": "responses",
+      "file": "cases/response_provenance_contract.json",
+      "description": "Provenance validates timestamp and CommandReceipt entries; Response requires provenance",
+      "pins": [
+        "empty timestamp KernelError message",
+        "non-receipt command KernelError message",
+        "TypeError without provenance",
+        "to_dict shape"
+      ],
+      "has_input": true,
+      "has_expected": true,
+      "skip": null
+    }
+  ]
+}

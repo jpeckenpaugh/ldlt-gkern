@@ -1,0 +1,66 @@
+{
+  "id": "receipt_seal_deterministic",
+  "category": "receipts",
+  "description": "CommandReceipt.seal() canonical JSON body and SHA-256 hash chain rule",
+  "pins": [
+    "to_dict keys and defaults",
+    "sort_keys compact JSON hashing",
+    "prev_sha256 chaining"
+  ],
+  "input": {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/fixture/repo",
+    "returncode": 0,
+    "stdout": " M src/lib.rs\n",
+    "stderr": "",
+    "started_at": "2026-01-02T03:04:05.678901+00:00",
+    "duration_ms": 42,
+    "timed_out": false,
+    "stdin": "payload-input",
+    "prev_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "expected": {
+    "unsealed": {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/fixture/repo",
+      "returncode": 0,
+      "stdout": " M src/lib.rs\n",
+      "stderr": "",
+      "started_at": "<TIMESTAMP>",
+      "duration_ms": 42,
+      "timed_out": false,
+      "stdin": "payload-input",
+      "sha256": "",
+      "prev_sha256": ""
+    },
+    "sealed": {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/fixture/repo",
+      "returncode": 0,
+      "stdout": " M src/lib.rs\n",
+      "stderr": "",
+      "started_at": "<TIMESTAMP>",
+      "duration_ms": 42,
+      "timed_out": false,
+      "stdin": "payload-input",
+      "sha256": "166cf2a2fe346940e5455ea7d2a3bf0ba3f06e2d90b866cd60f7599a2d2133b1",
+      "prev_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "seal_is_deterministic": true,
+    "prev_chain_changes_hash": true,
+    "hash_valid": true,
+    "other_prev_sha256": ""
+  }
+}
