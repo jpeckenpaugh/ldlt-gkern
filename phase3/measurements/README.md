@@ -30,5 +30,38 @@ non-zero only when core host measurements failed or are pending.
 Static scenario inputs live in `cases/` and can be re-run manually with
 `gkh-code-mode-host run --input ...`.
 
+## Sustained-load soak mode (`--soak`)
+
+`measure.py --soak` runs the JavaScript execute (`measure_js_status.json`),
+Python execute (`measure_py_status.json`), and JavaScript extraction
+(`extract_js.txt`) cases sequentially for `N` iterations each (default `20`,
+configurable via `--soak-iterations N`) and writes structured results to
+`soak.json` (or `--soak-out <path>` for CI smoke runs so `soak.json` and
+`latest.json` are not clobbered).
+
+```bash
+/usr/bin/python3 phase3/measurements/measure.py --soak --soak-iterations 20 \
+  --node "$(command -v node)" \
+  --python grounded-kernel/.venv/bin/python \
+  --runtimes-dir phase3/runtimes
+```
+
+What `soak.json` (`gkh-phase3-soak/1.0`) records:
+- per-iteration `wall_ms`, `peak_rss_kb`, `returncode`, `ok`, and `timed_out`;
+- per-case aggregates (`min`/`median`/`p95`/`mean`/`max` wall time, peak RSS
+  stats, `rss_drift_ratio` comparing last-quartile vs. first-quartile median
+  RSS when `ps` sampling is available, `ok_count`, `failure_count`,
+  `timeout_count`);
+- run totals (`total_runs`, `total_ok`, `total_failures`, `total_timeouts`,
+  `memory_high_water_kb`, `rusage_children_maxrss_kb`) and host/platform
+  metadata.
+
+**Methodology & caveats:** Raw `wall_ms` depends on local CPU/OS load and
+should not be compared across different machines. The machine-independent
+stability invariants asserted by soak runs are `total_failures == 0`,
+`total_timeouts == 0`, and bounded memory high-water across iterations.
+`measure.py --soak` exits `0` only when all iterations succeed with zero
+timeouts, `1` on any failure/timeout, and `2` if host/runtimes are pending.
+
 No model/endpoint/cost measurements are produced by this offline task; those
 remain `DEFERRED_NO_ENDPOINT` per `phase3/eval/EVAL_PLAN.md`.

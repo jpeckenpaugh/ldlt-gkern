@@ -1,0 +1,588 @@
+{
+  "cases": {
+    "execute_javascript": {
+      "case_file": "measure_js_status.json",
+      "failure_count": 0,
+      "iterations": 20,
+      "ok_count": 20,
+      "peak_rss_kb": null,
+      "per_iteration": [
+        {
+          "iteration": 1,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 100
+        },
+        {
+          "iteration": 2,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 39
+        },
+        {
+          "iteration": 3,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 39
+        },
+        {
+          "iteration": 4,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 39
+        },
+        {
+          "iteration": 5,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 39
+        },
+        {
+          "iteration": 6,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 39
+        },
+        {
+          "iteration": 7,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 39
+        },
+        {
+          "iteration": 8,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 39
+        },
+        {
+          "iteration": 9,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 38
+        },
+        {
+          "iteration": 10,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 46
+        },
+        {
+          "iteration": 11,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 46
+        },
+        {
+          "iteration": 12,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 39
+        },
+        {
+          "iteration": 13,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 39
+        },
+        {
+          "iteration": 14,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 39
+        },
+        {
+          "iteration": 15,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 39
+        },
+        {
+          "iteration": 16,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 86
+        },
+        {
+          "iteration": 17,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 55
+        },
+        {
+          "iteration": 18,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 45
+        },
+        {
+          "iteration": 19,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 39
+        },
+        {
+          "iteration": 20,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 39
+        }
+      ],
+      "rss_drift_ratio": null,
+      "timeout_count": 0,
+      "wall_ms": {
+        "max": 100.0,
+        "mean": 46.15,
+        "median": 39.0,
+        "min": 38.0,
+        "n": 20,
+        "p95": 86.0
+      }
+    },
+    "execute_python": {
+      "case_file": "measure_py_status.json",
+      "failure_count": 0,
+      "iterations": 20,
+      "ok_count": 20,
+      "peak_rss_kb": null,
+      "per_iteration": [
+        {
+          "iteration": 1,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 69
+        },
+        {
+          "iteration": 2,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 32
+        },
+        {
+          "iteration": 3,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 4,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 5,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 32
+        },
+        {
+          "iteration": 6,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 37
+        },
+        {
+          "iteration": 7,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 32
+        },
+        {
+          "iteration": 8,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 9,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 32
+        },
+        {
+          "iteration": 10,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 11,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 12,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 32
+        },
+        {
+          "iteration": 13,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 39
+        },
+        {
+          "iteration": 14,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 32
+        },
+        {
+          "iteration": 15,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 16,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 39
+        },
+        {
+          "iteration": 17,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 18,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 39
+        },
+        {
+          "iteration": 19,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 20,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 33
+        }
+      ],
+      "rss_drift_ratio": null,
+      "timeout_count": 0,
+      "wall_ms": {
+        "max": 69.0,
+        "mean": 34.8,
+        "median": 32.0,
+        "min": 31.0,
+        "n": 20,
+        "p95": 39.0
+      }
+    },
+    "extract_javascript": {
+      "case_file": "extract_js.txt",
+      "failure_count": 0,
+      "iterations": 20,
+      "ok_count": 20,
+      "peak_rss_kb": null,
+      "per_iteration": [
+        {
+          "iteration": 1,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 32
+        },
+        {
+          "iteration": 2,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 3,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 32
+        },
+        {
+          "iteration": 4,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 33
+        },
+        {
+          "iteration": 5,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 32
+        },
+        {
+          "iteration": 6,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 7,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 8,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 9,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 10,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 32
+        },
+        {
+          "iteration": 11,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 32
+        },
+        {
+          "iteration": 12,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 30
+        },
+        {
+          "iteration": 13,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 14,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 15,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 16,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 17,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 18,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        },
+        {
+          "iteration": 19,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 30
+        },
+        {
+          "iteration": 20,
+          "ok": true,
+          "peak_rss_kb": null,
+          "returncode": 0,
+          "timed_out": false,
+          "wall_ms": 31
+        }
+      ],
+      "rss_drift_ratio": null,
+      "timeout_count": 0,
+      "wall_ms": {
+        "max": 33.0,
+        "mean": 31.25,
+        "median": 31.0,
+        "min": 30.0,
+        "n": 20,
+        "p95": 32.0
+      }
+    }
+  },
+  "environment": {
+    "cpu_count": 10,
+    "host": "/Users/jarad/git/ldlt-gkern/phase3/host-rs/target/debug/gkh-code-mode-host",
+    "host_version": {
+      "argv": [
+        "/Users/jarad/git/ldlt-gkern/phase3/host-rs/target/debug/gkh-code-mode-host",
+        "--version"
+      ],
+      "first_line": "gkh-code-mode-host 0.1.0 (gkh-codemode/1.0)",
+      "returncode": 0
+    },
+    "machine": "arm64",
+    "node": "/Users/jarad/.nvm/versions/node/v26.12.0/bin/node",
+    "node_version": {
+      "argv": [
+        "/Users/jarad/.nvm/versions/node/v26.12.0/bin/node",
+        "--version"
+      ],
+      "first_line": "v26.12.0",
+      "returncode": 0
+    },
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "/Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python",
+    "python_version": {
+      "argv": [
+        "/Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python",
+        "--version"
+      ],
+      "first_line": "Python 3.15.0",
+      "returncode": 0
+    },
+    "runtimes_dir": "/Users/jarad/git/ldlt-gkern/phase3/runtimes"
+  },
+  "generated_at": "2026-12-15T10:21:45Z",
+  "iterations": 20,
+  "note": "No LLM/network calls. Raw wall_ms varies by hardware; stability invariants are total_failures == 0, total_timeouts == 0, and bounded memory high-water / RSS drift across iterations.",
+  "pending_fields": [],
+  "schema_version": "gkh-phase3-soak/1.0",
+  "status": "COMPLETE",
+  "totals": {
+    "memory_high_water_kb": 52880,
+    "rusage_children_maxrss_kb": 52880,
+    "total_failures": 0,
+    "total_ok": 60,
+    "total_runs": 60,
+    "total_timeouts": 0
+  }
+}

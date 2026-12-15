@@ -140,3 +140,111 @@ jobs:
 
       - name: Smoke-test Docker image
         run: ./scripts/ci/container-smoke.sh --image ldlt-gkern:ci --no-build
+
+  hardening:
+    name: hardening (fuzz, sidecar faults, soak smoke)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            ca-certificates \
+            git \
+            libsqlite3-dev \
+            pkg-config \
+            python3
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.1"
+          enable-cache: true
+          cache-dependency-glob: |
+            uv.lock
+            grounded-kernel/uv.lock
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up Node 26.12
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26.12.0"
+
+      - name: Set up Rust 1.99.1
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.99.1
+          components: rustfmt, clippy
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            phase1/host-rs -> target
+            phase2/core-rs -> target
+            phase3/host-rs -> target
+          cache-on-failure: false
+
+      - name: Sync oracle Python environment
+        run: |
+          set -euxo pipefail
+          uv sync --project grounded-kernel --locked
+
+      - name: Fetch Cargo dependencies for offline component builds
+        run: |
+          set -euxo pipefail
+          (cd phase1/host-rs && cargo fetch --locked)
+          (cd phase2/core-rs && cargo fetch --locked)
+          (cd phase3/host-rs && cargo fetch --locked)
+
+      - name: Run Phase 2 seeded property fuzz tests
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          (cd phase2/core-rs && GKH_FUZZ_SEED=20261215 GKH_FUZZ_CASES=512 \
+            cargo test --locked --offline --test fuzz_contracts -- --nocapture) \
+            2>&1 | tee artifacts/fuzz_contracts.log
+
+      - name: Run Phase 1 sidecar fault-injection tests
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          (cd phase1/host-rs && cargo test --locked --offline --test sidecar_faults -- --nocapture) \
+            2>&1 | tee artifacts/sidecar_faults.log
+
+      - name: Run Phase 3 soak smoke
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          python3 phase3/measurements/measure.py --build --soak \
+            --soak-iterations 5 \
+            --soak-out artifacts/soak-smoke.json \
+            --node node \
+            --python grounded-kernel/.venv/bin/python \
+            --runtimes-dir phase3/runtimes \
+            2>&1 | tee artifacts/soak-smoke.log
+
+      - name: Upload hardening artifacts
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-hardening-artifacts
+          path: |
+            artifacts/fuzz_contracts.log
+            artifacts/sidecar_faults.log
+            artifacts/soak-smoke.json
+            artifacts/soak-smoke.log
+          if-no-files-found: ignore
+          retention-days: 14

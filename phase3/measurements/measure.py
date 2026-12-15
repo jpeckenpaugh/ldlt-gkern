@@ -13,7 +13,10 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import math
 import os
+import platform
+import resource
 import shutil
 import statistics
 import subprocess
@@ -29,6 +32,7 @@ EVAL_DIR = os.path.join(PHASE3, "eval")
 CASES = os.path.join(HERE, "cases")
 OUT_JSON = os.path.join(HERE, "latest.json")
 OUT_MD = os.path.join(HERE, "latest.md")
+SOAK_OUT_JSON = os.path.join(HERE, "soak.json")
 CONFORMANCE_REPORT = os.path.join(PHASE3, "conformance", "reports", "last_run.json")
 PROMPT_PARITY = os.path.join(EVAL_DIR, "prompt_parity.json")
 
@@ -125,12 +129,160 @@ def _stats(samples: List[float]) -> Optional[Dict[str, Any]]:
     if not samples:
         return None
     ordered = sorted(samples)
+    p95_idx = min(len(ordered) - 1, max(0, math.ceil(0.95 * len(ordered)) - 1))
     return {
         "n": len(samples),
         "min": ordered[0],
         "median": statistics.median(ordered),
+        "p95": ordered[p95_idx],
         "mean": sum(ordered) / len(ordered),
         "max": ordered[-1],
+    }
+
+
+def _children_maxrss_kb() -> Optional[int]:
+    try:
+        raw = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+    except OSError:
+        return None
+    if raw <= 0:
+        return None
+    # macOS reports ru_maxrss in bytes; Linux reports kilobytes.
+    if sys.platform == "darwin":
+        return int(raw // 1024)
+    return int(raw)
+
+
+def _rss_drift_ratio(samples: List[int]) -> Optional[float]:
+    if len(samples) < 4:
+        return None
+    q = max(1, len(samples) // 4)
+    first_med = statistics.median(samples[:q])
+    last_med = statistics.median(samples[-q:])
+    if first_med <= 0:
+        return None
+    return round(float(last_med) / float(first_med), 4)
+
+
+def _run_soak(host: str, node: str, python: str, runtimes: str,
+              iterations: int, workdir: str) -> Dict[str, Any]:
+    """Run sustained-load soak across JS execute, Python execute, and JS extract."""
+    environment = {
+        "host": host,
+        "host_version": _version([host, "--version"], REPO),
+        "node_version": _version([node, "--version"], REPO),
+        "python_version": _version([python, "--version"], REPO),
+        "platform": platform.platform(),
+        "machine": platform.machine(),
+        "cpu_count": os.cpu_count(),
+    }
+    cases_out: Dict[str, Any] = {}
+    total_runs = 0
+    total_ok = 0
+    total_failures = 0
+    total_timeouts = 0
+    high_water_kb: Optional[int] = None
+
+    for name, kind, case_file in (
+        ("execute_javascript", "execute", "measure_js_status.json"),
+        ("execute_python", "execute", "measure_py_status.json"),
+        ("extract_javascript", "extract", "extract_js.txt"),
+    ):
+        records: List[Dict[str, Any]] = []
+        walls: List[float] = []
+        rss_samples: List[int] = []
+        ok_count = 0
+        failure_count = 0
+        timeout_count = 0
+        case_path = os.path.join(CASES, case_file)
+
+        for idx in range(1, iterations + 1):
+            total_runs += 1
+            if kind == "execute":
+                result_path = os.path.join(workdir, "soak_%s_%d.json" % (name, idx))
+                if os.path.exists(result_path):
+                    os.unlink(result_path)
+                out = _run_sampled(
+                    [host, "run", "--input", case_path, "--output", result_path,
+                     "--node", node, "--python", python, "--runtimes-dir", runtimes],
+                    workdir, 60)
+                ok = out["returncode"] == 0 and not out["timed_out"] and os.path.exists(result_path)
+                if ok:
+                    try:
+                        doc = json.load(open(result_path, encoding="utf-8"))
+                        ok = doc.get("status") == "ok"
+                    except (OSError, ValueError):
+                        ok = False
+                if os.path.exists(result_path):
+                    try:
+                        os.unlink(result_path)
+                    except OSError:
+                        pass
+            else:
+                out = _run_sampled(
+                    [host, "extract", "--language", "javascript", "--input", case_path],
+                    workdir, 30)
+                ok = out["returncode"] == 0 and not out["timed_out"]
+                if ok:
+                    try:
+                        doc = json.loads(out["stdout"])
+                        ok = bool(doc.get("method"))
+                    except ValueError:
+                        ok = False
+
+            timed_out = bool(out["timed_out"])
+            if timed_out:
+                timeout_count += 1
+                total_timeouts += 1
+            if ok:
+                ok_count += 1
+                total_ok += 1
+                walls.append(float(out["wall_ms"]))
+            else:
+                failure_count += 1
+                total_failures += 1
+
+            peak_kb = out["peak_rss_kb"]
+            if isinstance(peak_kb, int) and peak_kb > 0:
+                rss_samples.append(peak_kb)
+                high_water_kb = peak_kb if high_water_kb is None else max(high_water_kb, peak_kb)
+
+            records.append({
+                "iteration": idx,
+                "ok": ok,
+                "timed_out": timed_out,
+                "returncode": out["returncode"],
+                "wall_ms": out["wall_ms"],
+                "peak_rss_kb": peak_kb,
+            })
+
+        cases_out[name] = {
+            "case_file": case_file,
+            "iterations": iterations,
+            "ok_count": ok_count,
+            "failure_count": failure_count,
+            "timeout_count": timeout_count,
+            "wall_ms": _stats(walls),
+            "peak_rss_kb": _stats([float(v) for v in rss_samples]),
+            "rss_drift_ratio": _rss_drift_ratio(rss_samples),
+            "per_iteration": records,
+        }
+
+    children_hwm = _children_maxrss_kb()
+    if children_hwm is not None:
+        high_water_kb = children_hwm if high_water_kb is None else max(high_water_kb, children_hwm)
+
+    return {
+        "environment": environment,
+        "cases": cases_out,
+        "totals": {
+            "total_runs": total_runs,
+            "total_ok": total_ok,
+            "total_failures": total_failures,
+            "total_timeouts": total_timeouts,
+            "memory_high_water_kb": high_water_kb,
+            "rusage_children_maxrss_kb": children_hwm,
+        },
     }
 
 
@@ -435,6 +587,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--runtimes-dir", default=None)
     parser.add_argument("--repeats", type=int, default=5)
     parser.add_argument("--build", action="store_true")
+    parser.add_argument("--soak", action="store_true",
+                        help="Run sustained-load soak mode and write soak.json")
+    parser.add_argument("--soak-iterations", type=int, default=20,
+                        help="Iterations per case in --soak mode (default: 20)")
+    parser.add_argument("--soak-out", default=SOAK_OUT_JSON,
+                        help="Output JSON path for --soak mode")
     args = parser.parse_args(argv)
     repo = os.path.abspath(args.repo_root)
     host_dir = os.path.join(repo, "phase3", "host-rs")
@@ -466,6 +624,59 @@ def main(argv: Optional[List[str]] = None) -> int:
             and os.path.exists(os.path.join(runtimes, "js_runner.js"))
             and os.path.exists(os.path.join(runtimes, "python_runner.py"))):
         pending.append("runtimes")
+    if args.soak:
+        soak_iters = max(1, args.soak_iterations)
+        soak_out = os.path.abspath(args.soak_out)
+        soak_report: Dict[str, Any] = {
+            "schema_version": "gkh-phase3-soak/1.0",
+            "generated_at": _utc(),
+            "status": "PENDING" if pending else "COMPLETE",
+            "pending_fields": list(pending),
+            "iterations": soak_iters,
+            "environment": {
+                "host": host if os.path.exists(host) else None,
+                "node": node,
+                "python": python,
+                "runtimes_dir": runtimes,
+            },
+            "cases": None,
+            "totals": None,
+            "note": (
+                "No LLM/network calls. Raw wall_ms varies by hardware; "
+                "stability invariants are total_failures == 0, total_timeouts == 0, "
+                "and bounded memory high-water / RSS drift across iterations."
+            ),
+        }
+        work = tempfile.mkdtemp(prefix="phase3-soak-", dir=HERE)
+        try:
+            if not pending:
+                measured = _run_soak(host, node, python, runtimes, soak_iters, work)
+                soak_report["environment"].update(measured["environment"])
+                soak_report["cases"] = measured["cases"]
+                soak_report["totals"] = measured["totals"]
+                if (measured["totals"]["total_failures"] > 0
+                        or measured["totals"]["total_timeouts"] > 0):
+                    soak_report["status"] = "FAILED"
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
+        os.makedirs(os.path.dirname(soak_out) or ".", exist_ok=True)
+        with open(soak_out, "w", encoding="utf-8") as fh:
+            json.dump(soak_report, fh, indent=2, sort_keys=True)
+            fh.write("\n")
+        print("soak: %s (iterations=%d) -> %s" % (
+            soak_report["status"], soak_iters, soak_out))
+        if soak_report.get("totals"):
+            t = soak_report["totals"]
+            print("soak totals: ok=%d/%d failures=%d timeouts=%d hwm_kb=%s" % (
+                t["total_ok"], t["total_runs"], t["total_failures"],
+                t["total_timeouts"], t["memory_high_water_kb"]))
+        if pending:
+            print("pending: %s" % ", ".join(pending), file=sys.stderr)
+            return 2
+        if soak_report["status"] != "COMPLETE":
+            return 1
+        return 0
+
     prompts_doc = _prompt_measurements()
     report: Dict[str, Any] = {
         "schema_version": "gkh-phase3-measurements/1.0",
