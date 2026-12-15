@@ -16,7 +16,11 @@ concurrency:
 jobs:
   test:
     name: test (Python 3.13, Node 26.12, Rust 1.99.1)
-    runs-on: ubuntu-latest
+    # The parity/conformance fixtures pin the reference macOS/Linux behavior
+    # of the local oracle. Run the full canonical suite on the same macOS
+    # platform used for local parity verification; the container job separately
+    # builds and smoke-tests the reproducible Ubuntu image.
+    runs-on: macos-latest
     timeout-minutes: 60
     steps:
       - name: Checkout repository with submodules
@@ -24,7 +28,8 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install system packages
+      - name: Install system packages (Linux only)
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
@@ -106,6 +111,7 @@ jobs:
 
       - name: Upload test logs and reports
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: ci-test-artifacts

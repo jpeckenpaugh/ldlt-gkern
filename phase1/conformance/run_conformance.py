@@ -725,7 +725,11 @@ class Runner:
 
     def setup_fixtures(self):
         self.ws = {}
-        ws_clean = self.tmp_root / "ws_clean_workspace"
+        # The tiny-budget floor case requires a canonical workspace path that
+        # exceeds the 80-code-point string-shrink threshold on every host.
+        # macOS temp roots already do; short Linux/CI roots need an explicit
+        # long component so the fixture is platform-independent.
+        ws_clean = self.tmp_root / "ws_clean_workspace_deliberately_long_path_for_truncation_floor"
         self.make_clean_repo(ws_clean)
         self.ws["ws_clean"] = ws_clean
 
