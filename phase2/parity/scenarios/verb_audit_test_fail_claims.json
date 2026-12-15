@@ -1,0 +1,35 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "verb_audit_test_fail_claims",
+  "description": "C27 audit test re-execution FAIL and claim failure diagnostics",
+  "session": {},
+  "fixture": {
+    "workspace_files": {
+      "pyproject.toml": "[project]\nname = \"demo\"\n",
+      "app.py": "x = 1\n"
+    },
+    "bin_files": {
+      "uv": "#!/bin/sh\nprintf 'FAIL: test_a\\n'\nprintf '1 failed\\n'\nexit 1\n"
+    }
+  },
+  "operations": [
+    {
+      "op": "verb_audit_deliverables",
+      "args": {
+        "path": ".",
+        "claims": [
+          {
+            "command": "printf ok",
+            "expected_substring": "ok"
+          },
+          {
+            "command": "printf actual",
+            "expected_substring": "missing"
+          }
+        ],
+        "scan_scope": "repo",
+        "budget": 1200
+      }
+    }
+  ]
+}

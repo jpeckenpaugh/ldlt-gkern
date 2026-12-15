@@ -1,0 +1,40 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "plugin_repomap_map_repo",
+  "description": "C32 repomap map_repo full payload, language shares, manifests and git receipts",
+  "session": {},
+  "fixture": {
+    "workspace_files": {
+      "pyproject.toml": "[project]\nname = \"demo\"\nversion = \"0.0.0\"\n",
+      "src/app.py": "def add(a, b):\n    return a + b\n",
+      "src/util.py": "def mul(a, b):\n    return a * b\n",
+      "tests/test_app.py": "from app import add\nassert add(1, 2) == 3\n",
+      "README.md": "# Demo\n",
+      "ship.sh": "#!/bin/sh\necho ship\n",
+      "conductor/tracks/t1/metadata.json": "{\"status\":\"READY\"}"
+    },
+    "git": {
+      "init": true,
+      "branch": "main",
+      "commit_message": "initial fixture",
+      "user_name": "GKH Parity",
+      "user_email": "parity@example.invalid",
+      "author_date": "2026-01-01T00:00:00+00:00",
+      "committer_date": "2026-01-01T00:00:00+00:00",
+      "commit_all": true
+    }
+  },
+  "operations": [
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "repomap",
+        "verb": "map_repo",
+        "args": {
+          "path": "."
+        },
+        "budget": 800
+      }
+    }
+  ]
+}

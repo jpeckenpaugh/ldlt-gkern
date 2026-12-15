@@ -1,0 +1,35 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "verb_status_contract",
+  "description": "C23 status full and budget-truncated payload contract with deterministic git head",
+  "session": {},
+  "fixture": {
+    "workspace_files": {
+      "README.md": "# demo\n"
+    },
+    "git": {
+      "init": true,
+      "branch": "main",
+      "commit_message": "initial fixture",
+      "user_name": "GKH Parity",
+      "user_email": "parity@example.invalid",
+      "author_date": "2026-01-01T00:00:00+00:00",
+      "committer_date": "2026-01-01T00:00:00+00:00",
+      "commit_all": true
+    }
+  },
+  "operations": [
+    {
+      "op": "verb_status",
+      "args": {
+        "budget": 400
+      }
+    },
+    {
+      "op": "verb_status",
+      "args": {
+        "budget": 5000
+      }
+    }
+  ]
+}

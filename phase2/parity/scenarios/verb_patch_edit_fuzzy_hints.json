@@ -1,0 +1,63 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "verb_patch_edit_fuzzy_hints",
+  "description": "C20 edit whitespace-tolerant matching, aliases, patch occurrences and hints",
+  "session": {},
+  "fixture": {
+    "workspace_files": {
+      "f.py": "def alpha():\n    return 1\n\ndef beta():\n    x = 2\n    return x\n",
+      "g.py": "def a():\n    return x\n\ndef b():\n    return x\n"
+    }
+  },
+  "operations": [
+    {
+      "op": "verb_edit",
+      "args": {
+        "path": "f.py",
+        "search": "def beta():\n  x = 2\n  return x",
+        "replace": "def beta():\n    x = 3\n    return x"
+      }
+    },
+    {
+      "op": "verb_edit",
+      "args": {
+        "path": "f.py",
+        "search": "return x\nnot present",
+        "replace": "x"
+      }
+    },
+    {
+      "op": "verb_edit",
+      "args": {
+        "path": "f.py",
+        "target": "x = 3",
+        "replacement": "x = 4"
+      }
+    },
+    {
+      "op": "verb_edit",
+      "args": {
+        "path": "f.py",
+        "search": "x = 4",
+        "replace": "",
+        "replacement": "x = 5"
+      }
+    },
+    {
+      "op": "verb_patch",
+      "args": {
+        "path": "g.py",
+        "target": "    return x",
+        "replacement": "    return y"
+      }
+    },
+    {
+      "op": "verb_patch",
+      "args": {
+        "path": "f.py",
+        "target": "return x\nreturn zzz",
+        "replacement": "x"
+      }
+    }
+  ]
+}

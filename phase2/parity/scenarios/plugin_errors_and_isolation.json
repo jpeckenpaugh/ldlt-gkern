@@ -1,0 +1,42 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "plugin_errors_and_isolation",
+  "description": "C34 plugin honest unavailable outputs, sealed receipts and clean listing",
+  "session": {},
+  "fixture": {
+    "workspace_files": {
+      "a.txt": "x\n"
+    }
+  },
+  "operations": [
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "gitops",
+        "verb": "git_log",
+        "args": {
+          "path": ".",
+          "limit": 2
+        },
+        "budget": 400
+      }
+    },
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "repomap",
+        "verb": "map_repo",
+        "args": {
+          "path": "does-not-exist"
+        },
+        "budget": 800
+      }
+    },
+    {
+      "op": "verb_status",
+      "args": {
+        "budget": 5000
+      }
+    }
+  ]
+}

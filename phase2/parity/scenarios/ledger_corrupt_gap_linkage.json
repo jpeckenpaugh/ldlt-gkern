@@ -1,0 +1,61 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "ledger_corrupt_gap_linkage",
+  "description": "C15 crafted corrupt, sequence-gap, broken-linkage and hash-mismatch journals",
+  "session": {},
+  "fixture": {},
+  "operations": [
+    {
+      "op": "verb_write",
+      "args": {
+        "path": ".gkh/ledger/corrupt_session.jsonl",
+        "content": "{not-json\n"
+      }
+    },
+    {
+      "op": "ledger_verify",
+      "args": {
+        "session_id": "corrupt_session"
+      }
+    },
+    {
+      "op": "verb_write",
+      "args": {
+        "path": ".gkh/ledger/gap_session.jsonl",
+        "content": "{\"session_id\": \"gap_session\", \"sequence\": 0, \"timestamp\": \"2026-01-01T00:00:00+00:00\", \"kind\": \"claim\", \"verdict\": null, \"payload\": {\"msg\": \"zero\"}, \"receipt_hashes\": [], \"prev_hash\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"entry_hash\": \"ea46c96a3d83d4908ff8b1d26c8af22f79a6af95f038873622b1a215dc996b01\"}\n{\"session_id\": \"gap_session\", \"sequence\": 2, \"timestamp\": \"2026-01-01T00:00:01+00:00\", \"kind\": \"claim\", \"verdict\": null, \"payload\": {\"msg\": \"two\"}, \"receipt_hashes\": [], \"prev_hash\": \"ea46c96a3d83d4908ff8b1d26c8af22f79a6af95f038873622b1a215dc996b01\", \"entry_hash\": \"f51e97a06b2d599cbb4f1b159c6d54197fbc476d1ecf67957ba40daf64dba44a\"}\n"
+      }
+    },
+    {
+      "op": "ledger_verify",
+      "args": {
+        "session_id": "gap_session"
+      }
+    },
+    {
+      "op": "verb_write",
+      "args": {
+        "path": ".gkh/ledger/link_session.jsonl",
+        "content": "{\"session_id\": \"link_session\", \"sequence\": 0, \"timestamp\": \"2026-01-01T00:00:00+00:00\", \"kind\": \"claim\", \"verdict\": null, \"payload\": {\"msg\": \"zero\"}, \"receipt_hashes\": [], \"prev_hash\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"entry_hash\": \"ac307b8ff2e882c582ae7db5d0a42bdefa3adf3cb5c491522de47eb0f153df5d\"}\n{\"session_id\": \"link_session\", \"sequence\": 1, \"timestamp\": \"2026-01-01T00:00:01+00:00\", \"kind\": \"claim\", \"verdict\": null, \"payload\": {\"msg\": \"one\"}, \"receipt_hashes\": [], \"prev_hash\": \"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\", \"entry_hash\": \"8fd7f1449886415a3ba8e21b5afb2e40ec7517bcef78b27c879412d22fe51850\"}\n"
+      }
+    },
+    {
+      "op": "ledger_verify",
+      "args": {
+        "session_id": "link_session"
+      }
+    },
+    {
+      "op": "verb_write",
+      "args": {
+        "path": ".gkh/ledger/hash_session.jsonl",
+        "content": "{\"session_id\": \"hash_session\", \"sequence\": 0, \"timestamp\": \"2026-01-01T00:00:00+00:00\", \"kind\": \"claim\", \"verdict\": null, \"payload\": {\"msg\": \"zero\"}, \"receipt_hashes\": [], \"prev_hash\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"entry_hash\": \"75f721603166e825b4fb6b77796653200f71ffba21ac8fbfc3727a32b9eb201e\"}\n{\"session_id\": \"hash_session\", \"sequence\": 1, \"timestamp\": \"2026-01-01T00:00:01+00:00\", \"kind\": \"claim\", \"verdict\": null, \"payload\": {\"msg\": \"tampered\"}, \"receipt_hashes\": [], \"prev_hash\": \"75f721603166e825b4fb6b77796653200f71ffba21ac8fbfc3727a32b9eb201e\", \"entry_hash\": \"0000000000000000000000000000000000000000000000000000000000000000\"}\n"
+      }
+    },
+    {
+      "op": "ledger_verify",
+      "args": {
+        "session_id": "hash_session"
+      }
+    }
+  ]
+}

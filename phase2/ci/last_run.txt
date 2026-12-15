@@ -1,0 +1,404 @@
+Phase 2 CI gates (offline); repo root: /Users/jarad/git/ldlt-gkern
+
+=== GATE: fmt ===
+--- PASS: fmt
+
+=== GATE: clippy ===
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.21s
+--- PASS: clippy
+
+=== GATE: test ===
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running unittests src/lib.rs (target/debug/deps/gkh_core_rs-0648e776afca50d3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/gkh_core_rs-c968b3750e3802fb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/audit.rs (target/debug/deps/audit-a904bac581ff4b4a)
+
+running 9 tests
+test audit_diff_scope_git_changed_files ... ok
+test audit_pyproject_failed_tests_and_failure_string ... ok
+test audit_repo_scope_banned_hits_and_inconclusive_no_build ... ok
+test audit_validation_errors_and_python_repr ... ok
+test audit_cargo_branch_uses_stub_and_result_line ... ok
+test audit_pytest_missing_and_nested_and_no_sources ... ok
+test audit_rust_patterns_and_exemptions ... ok
+test audit_pyproject_stub_uv_env_scrub_and_claims ... ok
+test audit_propagates_missing_cargo_as_inconclusive ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+
+     Running tests/context_graph.rs (target/debug/deps/context_graph-51034f192c77505c)
+
+running 8 tests
+test sqlite_ffi_links_system_library ... ok
+test node_and_thread_cards_and_errors ... ok
+test compiled_after_close_matches_oracle_strings ... ok
+test merge_subthread_cross_links_and_export_filtering ... ok
+test empty_compile_and_tier_math_boundaries ... ok
+test export_no_archive_file_and_missing_table_recall ... ok
+test fixture_compile_export_archive_rows_and_recall ... ok
+test archive_rejected_isolates_and_recall_inspect_restore ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/kernel_verbs.rs (target/debug/deps/kernel_verbs-82b426456a01bba0)
+
+running 11 tests
+test status_contract_and_verb_names_order ... ok
+test search_args_hits_excludes_guidance_and_saturation ... ok
+test context_wrappers_and_ledger_wrappers ... ok
+test exec_timeout_kills_process_group ... ok
+test plugin_manifest_wrapper_loads_real_gitops_and_shuts_down ... ok
+test read_write_patch_edit_success_receipts_and_aliases ... ok
+test exec_string_array_nonzero_tail_timeout_and_env_isolation ... ok
+test read_hot_cache_saturation_and_exemptions ... ok
+test read_hot_cache_lru_max_eight ... ok
+test patch_edit_fuzzy_hints_aliases_and_occurrences ... ok
+test write_patch_edit_containment_and_errors ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.38s
+
+     Running tests/ledger.rs (target/debug/deps/ledger-02b6a5b89e95aa51)
+
+running 5 tests
+test hash_vectors_and_exclusions ... ok
+test append_absent_db_is_local_first_with_journal_and_receipt_store ... ok
+test tamper_corrupt_gap_linkage_and_hash_failures ... ok
+test digest_boundary_16000_vs_16001_and_chain_verify ... ok
+test atheneum_stub_fetch_verify_store_and_error_branches ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/plugin_bridge.rs (target/debug/deps/plugin_bridge-596ebe9e6257b2de)
+
+running 14 tests
+test plugin_host_and_in_scope_plugins_have_no_direct_spawn_and_no_copies ... ok
+test quarantine_response_builder_matches_contract_payload ... ok
+test executable_denial_quarantines_real_plugin_and_listing_shows_reason ... ok
+test registry_listing_is_at_rest_and_matches_real_sidecar_registry ... ok
+test ci_pass_and_fail_digest_logs_isolated_home_and_env ... ok
+test manifest_loads_real_modules_and_unknown_verb_errors_are_exact ... ok
+test broker_policy_denials_and_spawn_failure_propagate_as_callback_errors ... ok
+test crash_malformed_and_oversized_frames_quarantine_and_report_protocol_reasons ... ok
+test repomap_map_repo_scans_workspace_and_records_three_git_receipts ... ok
+test sidecar_clean_shutdown_and_drop_reap_process ... ok
+test cwd_escape_symlink_and_invalid_cwd_quarantine_with_exact_messages ... ok
+test gitops_invokes_real_repo_with_sealed_receipts_budget_and_provenance ... ok
+test real_sidecar_killed_mid_invoke_quarantines_without_restart ... ok
+test sidecar_timeout_quarantines_with_protocol_error_and_kills_process ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.27s
+
+     Running tests/receipts.rs (target/debug/deps/receipts-d56362ac604d15c7)
+
+running 9 tests
+test parse_tool_json_scans_for_first_valid_value ... ok
+test python_helpers_repr_str_truthiness_sha ... ok
+test json_encoders_match_python_fixtures ... ok
+test receipt_seal_vectors_and_key_order ... ok
+test run_command_other_os_error_returns_unsealed_receipt ... ok
+test run_command_missing_executable_and_cwd ... ok
+test run_command_stdin_and_env_replacement ... ok
+test run_command_success_and_nonzero ... ok
+test run_command_timeout_marker_and_process_group_kill ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.03s
+
+     Running tests/responses.rs (target/debug/deps/responses-184907a61c26d84d)
+
+running 8 tests
+test response_ok_uses_python_truthiness ... ok
+test estimate_method_constant_is_exact ... ok
+test provenance_validation_and_ordering ... ok
+test enforce_budget_tiny_budget_marker_floor ... ok
+test enforce_budget_tie_keeps_first_list_and_string_shrink_skips_note ... ok
+test enforce_budget_existing_note_and_truncated_key_order ... ok
+test enforce_budget_budget_40_exact_payload_and_key_order ... ok
+test make_response_budgeted_and_untruncated ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/scenario.rs (target/debug/deps/scenario-6c718df4bdd79836)
+
+running 6 tests
+test scenario_validation_rejects_bad_shapes ... ok
+test cli_version_exact ... ok
+test scenario_timeout_operation_returns_error_result_not_harness_error ... ok
+test run_scenario_full_fixture_snapshots_and_cli_output ... ok
+test scenario_git_fixture_is_deterministic_and_errors_are_per_op ... ok
+test cli_stdout_default_and_harness_errors_exit_two ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.81s
+
+   Doc-tests gkh_core_rs
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+--- PASS: test
+
+=== GATE: build ===
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+    Finished `release` profile [optimized] target(s) in 0.02s
+version: gkh-core-rs 0.1.0 (gkh-phase2/1.0)
+/Users/jarad/git/ldlt-gkern/phase2/core-rs/target/debug/gkh-core-rs:
+	/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 406.0.0)
+	/usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)
+--- PASS: build
+
+=== GATE: audit_deps ===
+metadata source: cargo metadata --manifest-path /Users/jarad/git/ldlt-gkern/phase2/core-rs/Cargo.toml --locked --offline --format-version 1 --filter-platform aarch64-apple-darwin
+root package: gkh-core-rs 0.1.0 (source=None)
+root license field: None (workspace package exempt from third-party license allowlist)
+third-party crates audited: 33
+license OK: bitflags 2.13.2: MIT OR Apache-2.0
+license OK: block-buffer 0.10.4: MIT OR Apache-2.0
+license OK: cfg-if 1.0.5: MIT OR Apache-2.0
+license OK: cpufeatures 0.2.17: MIT OR Apache-2.0
+license OK: crypto-common 0.1.7: MIT OR Apache-2.0
+license OK: digest 0.10.7: MIT OR Apache-2.0
+license OK: equivalent 1.0.3: Apache-2.0 OR MIT
+license OK: errno 0.3.15: MIT OR Apache-2.0
+license OK: fastrand 2.5.0: Apache-2.0 OR MIT
+license OK: foldhash 0.2.0: Zlib
+license OK: generic-array 0.14.7: MIT
+license OK: getrandom 0.4.4: MIT OR Apache-2.0
+license OK: hashbrown 0.17.2: MIT OR Apache-2.0
+license OK: hex 0.4.3: MIT OR Apache-2.0
+license OK: indexmap 2.15.0: Apache-2.0 OR MIT
+license OK: itoa 1.0.19: MIT OR Apache-2.0
+license OK: libc 0.2.191: MIT OR Apache-2.0
+license OK: memchr 2.8.4: Unlicense OR MIT
+license OK: once_cell 1.21.4: MIT OR Apache-2.0
+license OK: proc-macro2 1.0.107: MIT OR Apache-2.0
+license OK: quote 1.0.47: MIT OR Apache-2.0
+license OK: rustix 1.1.6: Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+license OK: serde 1.0.230: MIT OR Apache-2.0
+license OK: serde_core 1.0.230: MIT OR Apache-2.0
+license OK: serde_derive 1.0.230: MIT OR Apache-2.0
+license OK: serde_json 1.0.157: MIT OR Apache-2.0
+license OK: sha2 0.10.9: MIT OR Apache-2.0
+license OK: syn 3.0.10: MIT OR Apache-2.0
+license OK: tempfile 3.27.0: MIT OR Apache-2.0
+license OK: typenum 1.20.1: MIT OR Apache-2.0
+license OK: unicode-ident 1.0.27: (MIT OR Apache-2.0) AND Unicode-3.0
+license OK: version_check 0.9.5: MIT/Apache-2.0
+license OK: zmij 1.0.23: MIT
+AUDIT DEPS PASS
+--- PASS: audit_deps
+
+=== GATE: audit_unsafe ===
+bridge.rs: 1 unsafe occurrence(s) (documented libc::kill)
+receipts.rs: 1 unsafe occurrence(s) (documented libc::kill)
+sqlite.rs: 24 unsafe occurrence(s) (SQLite FFI)
+total unsafe occurrences: 26
+AUDIT UNSAFE PASS
+--- PASS: audit_unsafe
+
+=== GATE: audit_boundary ===
+plugin_host.py imports real grounded_kernel plugins package
+in-scope real plugin AST clean: plugins/gitops.py
+in-scope real plugin AST clean: plugins/repomap.py
+in-scope real plugin AST clean: plugins/ci.py
+AUDIT BOUNDARY PASS
+--- PASS: audit_boundary
+
+=== GATE: oracle_clean ===
+submodule HEAD: d147e8fc9b4e7b81fe915636bb87f88753635bd8
+PASS cli_parse_and_help [cli]
+PASS cli_status_report [cli]
+PASS compaction_ccr [compaction]
+PASS context_graph_archive [context_graph]
+PASS error_negative_verbs [errors]
+PASS kernel_file_verbs [kernel_verbs]
+PASS ledger_append_verify_journal [ledger]
+PASS ledger_hash_contract [ledger]
+PASS llm_endpoint_config [endpoint_llm]
+PASS plugin_dynamic_lifecycle [plugins]
+PASS plugin_manifest_contract_actual [plugins]
+PASS receipt_run_command_failure [receipts]
+PASS receipt_run_command_missing_executable [receipts]
+PASS receipt_run_command_stdin [receipts]
+PASS receipt_run_command_success [receipts]
+PASS receipt_run_command_timeout [receipts]
+PASS receipt_seal_deterministic [receipts]
+PASS response_envelope_budget [responses]
+PASS response_provenance_contract [responses]
+SUMMARY total=19 passed=19 failed=0 skipped=0
+--- PASS: oracle_clean
+
+=== GATE: python_regression ===
+................
+----------------------------------------------------------------------
+Ran 16 tests in 1.069s
+
+OK
+--- PASS: python_regression
+
+=== GATE: bridge_tests ===
+test_ci_pass_and_fail_digest_logs_and_receipts (test_plugins.CiTests) ... ok
+test_ci_registry_verify_cmd_from_isolated_home (test_plugins.CiTests) ... ok
+test_cwd_outside_workspace_quarantines_with_kernel_error (test_plugins.GitOpsTests) ... ok
+test_git_status_diff_log_clean_dirty_and_receipts (test_plugins.GitOpsTests) ... ok
+test_host_exec_error_message_propagates_as_kernel_error (test_plugins.GitOpsTests) ... ok
+test_invalid_cwd_denied_honestly (test_plugins.GitOpsTests) ... ok
+test_non_allowlisted_executable_denied_and_quarantined (test_plugins.GitOpsTests) ... ok
+test_unicode_payload_is_ascii_on_wire_and_roundtrips (test_plugins.GitOpsTests) ... ok
+test_map_repo_nonexistent_path (test_plugins.RepomapTests) ... ok
+test_map_repo_real_project (test_plugins.RepomapTests) ... ok
+test_broker_timeout_returns_timed_out_receipt_not_quarantine (test_protocol.ProtocolTests) ... ok
+test_invalid_invoke_params (test_protocol.ProtocolTests) ... ok
+test_kill_mid_invoke_reaps_process (test_protocol.ProtocolTests) ... ok
+test_list_plugins_matches_real_registry (test_protocol.ProtocolTests) ... ok
+test_malformed_frames_and_invalid_params (test_protocol.ProtocolTests) ... ok
+test_manifest_matches_real_plugin_modules (test_protocol.ProtocolTests) ... ok
+test_nested_message_while_awaiting_callback_exits_nonzero (test_protocol.ProtocolTests) ... ok
+test_oversized_frame_is_rejected (test_protocol.ProtocolTests) ... ok
+test_shutdown_replies_ok_and_exits_zero (test_protocol.ProtocolTests) ... ok
+test_unknown_plugin_error_exact (test_protocol.ProtocolTests) ... ok
+test_unknown_verb_error_exact_and_does_not_quarantine (test_protocol.ProtocolTests) ... ok
+test_in_scope_real_plugins_route_commands_only_through_ctx_run (test_static_audit.StaticAuditTests) ... ok
+test_no_copied_plugin_sources_under_bridge (test_static_audit.StaticAuditTests) ... ok
+test_plugin_host_has_no_direct_process_execution (test_static_audit.StaticAuditTests) ... ok
+test_plugin_host_imports_real_grounded_kernel_package (test_static_audit.StaticAuditTests) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.928s
+
+OK
+--- PASS: bridge_tests
+
+=== GATE: docs_schemas ===
+schema parses: scenario.schema.json
+schema parses: result.schema.json
+schema parses: plugin-bridge.schema.json
+scenarios validated: 34 valid=34 invalid=0
+--- PASS: docs_schemas
+
+=== GATE: oracle_selfcheck ===
+PASS context_archive_rejected_recall_inspect exit=0 ops=6 op_errors=0 seals=0 seal_invalid=0
+PASS context_compile_full_vs_pruned exit=0 ops=12 op_errors=0 seals=0 seal_invalid=0
+PASS context_kernel_wrappers exit=0 ops=8 op_errors=1 seals=0 seal_invalid=0
+PASS context_merge_export_roundtrip exit=0 ops=13 op_errors=0 seals=0 seal_invalid=0
+PASS context_negative_errors exit=0 ops=10 op_errors=8 seals=0 seal_invalid=0
+PASS full_vertical_slice_mixed exit=0 ops=21 op_errors=0 seals=12 seal_invalid=0
+PASS ledger_append_verify_local_first_digest exit=0 ops=4 op_errors=0 seals=0 seal_invalid=0
+PASS ledger_corrupt_gap_linkage exit=0 ops=8 op_errors=0 seals=0 seal_invalid=0
+PASS ledger_hash_contract exit=0 ops=4 op_errors=0 seals=0 seal_invalid=0
+PASS ledger_tamper_verify exit=0 ops=5 op_errors=0 seals=0 seal_invalid=0
+PASS plugin_ci_pass_fail_logs exit=0 ops=2 op_errors=0 seals=2 seal_invalid=0
+PASS plugin_errors_and_isolation exit=0 ops=3 op_errors=0 seals=1 seal_invalid=0
+PASS plugin_gitops_negative_budget_errors exit=0 ops=4 op_errors=2 seals=2 seal_invalid=0
+PASS plugin_gitops_parity exit=0 ops=8 op_errors=0 seals=7 seal_invalid=0
+PASS plugin_listing_manifest_parity exit=0 ops=7 op_errors=1 seals=0 seal_invalid=0
+PASS plugin_repomap_map_repo exit=0 ops=1 op_errors=0 seals=3 seal_invalid=0
+PASS receipts_run_missing_exec exit=0 ops=3 op_errors=3 seals=0 seal_invalid=0
+PASS receipts_run_success_stdin_exit exit=0 ops=4 op_errors=0 seals=4 seal_invalid=0
+PASS receipts_run_timeout exit=0 ops=1 op_errors=0 seals=1 seal_invalid=0
+PASS receipts_seal_chain exit=0 ops=3 op_errors=0 seals=3 seal_invalid=0
+PASS responses_budget_truncation exit=0 ops=6 op_errors=0 seals=0 seal_invalid=0
+PASS responses_provenance_validation exit=0 ops=5 op_errors=3 seals=0 seal_invalid=0
+PASS verb_audit_banned_fail_and_diff_scope exit=0 ops=5 op_errors=0 seals=6 seal_invalid=0
+PASS verb_audit_inconclusive_and_validation exit=0 ops=2 op_errors=1 seals=1 seal_invalid=0
+PASS verb_audit_pass_claims exit=0 ops=1 op_errors=0 seals=2 seal_invalid=0
+PASS verb_audit_test_fail_claims exit=0 ops=1 op_errors=0 seals=3 seal_invalid=0
+PASS verb_exec_string_array_timeout_tail exit=0 ops=7 op_errors=1 seals=6 seal_invalid=0
+PASS verb_patch_edit_fuzzy_hints exit=0 ops=6 op_errors=0 seals=0 seal_invalid=0
+PASS verb_read_budget_truncation exit=0 ops=3 op_errors=0 seals=0 seal_invalid=0
+PASS verb_read_cache_saturation_negative exit=0 ops=34 op_errors=0 seals=0 seal_invalid=0
+PASS verb_read_write_patch_edit_success exit=0 ops=7 op_errors=1 seals=0 seal_invalid=0
+PASS verb_search_hits_misses_saturation exit=0 ops=7 op_errors=0 seals=6 seal_invalid=0
+PASS verb_status_contract exit=0 ops=2 op_errors=0 seals=0 seal_invalid=0
+PASS verb_write_patch_edit_negative_containment exit=0 ops=16 op_errors=0 seals=0 seal_invalid=0
+SUMMARY total=34 passed=34 failed=0
+--- PASS: oracle_selfcheck
+
+=== GATE: parity_tests ===
+test_canonical_escaping_matches_python_contract (test_normalizer.CanonicalAndSealTests) ... ok
+test_compute_entry_hash_exclusions (test_normalizer.CanonicalAndSealTests) ... ok
+test_recompute_seal_known_hash_and_tamper (test_normalizer.CanonicalAndSealTests) ... ok
+test_int_vs_float_and_bool_vs_int_are_distinct (test_normalizer.ComparisonTests) ... ok
+test_list_length_mismatch (test_normalizer.ComparisonTests) ... ok
+test_mismatch_diagnostics_paths_and_previews (test_normalizer.ComparisonTests) ... ok
+test_object_order_ignored_array_order_significant (test_normalizer.ComparisonTests) ... ok
+test_sqlite_rows_comparison_detects_divergence (test_normalizer.ComparisonTests) ... ok
+test_two_oracle_runs_normalize_identically (test_normalizer.DeterminismTests) ... ok
+test_normalize_os_error_and_corrupt_json_error (test_normalizer.NormalizationTests) ... ok
+test_normalize_placeholders_and_receipts (test_normalizer.NormalizationTests) ... ok
+test_receipt_seal_unsealed_preserved_and_sealed_normalized (test_normalizer.NormalizationTests) ... ok
+test_empty_sha_with_nonempty_prev_is_detected (test_normalizer.RealOracleSealTests) ... ok
+test_ledger_diagnostics_pass_and_digest (test_normalizer.RealOracleSealTests) ... ok
+test_real_oracle_results_match_raw_result_schema (test_normalizer.RealOracleSealTests) ... ok
+test_real_oracle_results_validate_seals (test_normalizer.RealOracleSealTests) ... ok
+test_receipt_seal_prev_arg_validated_with_scenario (test_normalizer.RealOracleSealTests) ... ok
+test_tampered_receipt_hash_validity_is_detected (test_normalizer.RealOracleSealTests) ... ok
+test_tampered_receipt_seal_output_is_detected (test_normalizer.RealOracleSealTests) ... ok
+test_tampered_seal_is_detected (test_normalizer.RealOracleSealTests) ... ok
+test_invalid_scenario_exits_2 (test_scenarios.OracleRunnerHarnessTests) ... ok
+test_missing_rust_binary_is_honest_harness_error_exit_2 (test_scenarios.RunParityHarnessTests) ... ok
+test_all_scenarios_validate_against_schema (test_scenarios.ScenarioSchemaTests) ... ok
+test_non_stretch_cases_present (test_scenarios.ScenarioSchemaTests) ... ok
+test_schemas_parse_and_schema_check_rejects_bad_ops (test_scenarios.ScenarioSchemaTests) ... ok
+test_side_tmp_parents_are_distinct_and_equal_length (test_scenarios.SideTmpRootTests) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 1.032s
+
+OK
+--- PASS: parity_tests
+
+=== GATE: parity_harness ===
+PASS context_archive_rejected_recall_inspect exit=(0,0) checked_hashes=0
+PASS context_compile_full_vs_pruned exit=(0,0) checked_hashes=0
+PASS context_kernel_wrappers exit=(0,0) checked_hashes=0
+PASS context_merge_export_roundtrip exit=(0,0) checked_hashes=0
+PASS context_negative_errors exit=(0,0) checked_hashes=0
+PASS full_vertical_slice_mixed exit=(0,0) checked_hashes=24
+PASS ledger_append_verify_local_first_digest exit=(0,0) checked_hashes=0
+PASS ledger_corrupt_gap_linkage exit=(0,0) checked_hashes=0
+PASS ledger_hash_contract exit=(0,0) checked_hashes=0
+PASS ledger_tamper_verify exit=(0,0) checked_hashes=0
+PASS plugin_ci_pass_fail_logs exit=(0,0) checked_hashes=4
+PASS plugin_errors_and_isolation exit=(0,0) checked_hashes=2
+PASS plugin_gitops_negative_budget_errors exit=(0,0) checked_hashes=4
+PASS plugin_gitops_parity exit=(0,0) checked_hashes=14
+PASS plugin_listing_manifest_parity exit=(0,0) checked_hashes=0
+PASS plugin_repomap_map_repo exit=(0,0) checked_hashes=6
+PASS receipts_run_missing_exec exit=(0,0) checked_hashes=0
+PASS receipts_run_success_stdin_exit exit=(0,0) checked_hashes=8
+PASS receipts_run_timeout exit=(0,0) checked_hashes=2
+PASS receipts_seal_chain exit=(0,0) checked_hashes=6
+PASS responses_budget_truncation exit=(0,0) checked_hashes=0
+PASS responses_provenance_validation exit=(0,0) checked_hashes=0
+PASS verb_audit_banned_fail_and_diff_scope exit=(0,0) checked_hashes=12
+PASS verb_audit_inconclusive_and_validation exit=(0,0) checked_hashes=2
+PASS verb_audit_pass_claims exit=(0,0) checked_hashes=4
+PASS verb_audit_test_fail_claims exit=(0,0) checked_hashes=6
+PASS verb_exec_string_array_timeout_tail exit=(0,0) checked_hashes=12
+PASS verb_patch_edit_fuzzy_hints exit=(0,0) checked_hashes=0
+PASS verb_read_budget_truncation exit=(0,0) checked_hashes=0
+PASS verb_read_cache_saturation_negative exit=(0,0) checked_hashes=0
+PASS verb_read_write_patch_edit_success exit=(0,0) checked_hashes=0
+PASS verb_search_hits_misses_saturation exit=(0,0) checked_hashes=12
+PASS verb_status_contract exit=(0,0) checked_hashes=0
+PASS verb_write_patch_edit_negative_containment exit=(0,0) checked_hashes=0
+SUMMARY total=34 passed=34 failed=0 harness_errors=0
+--- PASS: parity_harness
+
+=== GATE: submodule_after ===
+submodule clean: d147e8fc9b4e7b81fe915636bb87f88753635bd8
+--- PASS: submodule_after
+
+CI SUMMARY total=15 passed=15 failed=0
+ALL PHASE 2 CI GATES PASSED

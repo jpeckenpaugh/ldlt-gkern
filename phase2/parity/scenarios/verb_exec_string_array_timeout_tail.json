@@ -1,0 +1,63 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "verb_exec_string_array_timeout_tail",
+  "description": "C21 exec shell/argv, nonzero exit, timeout, tail elision, missing exe and budget",
+  "session": {},
+  "fixture": {},
+  "operations": [
+    {
+      "op": "verb_exec",
+      "args": {
+        "cmd": "printf hi"
+      }
+    },
+    {
+      "op": "verb_exec",
+      "args": {
+        "cmd": [
+          "printf",
+          "%s",
+          "a b"
+        ]
+      }
+    },
+    {
+      "op": "verb_exec",
+      "args": {
+        "cmd": "printf out; printf err >&2; exit 3"
+      }
+    },
+    {
+      "op": "verb_exec",
+      "args": {
+        "cmd": [
+          "sh",
+          "-c",
+          "sleep 5"
+        ],
+        "timeout": 1
+      }
+    },
+    {
+      "op": "verb_exec",
+      "args": {
+        "cmd": "printf '%02050d' 0"
+      }
+    },
+    {
+      "op": "verb_exec",
+      "args": {
+        "cmd": [
+          "gkh-no-such-exec"
+        ]
+      }
+    },
+    {
+      "op": "verb_exec",
+      "args": {
+        "cmd": "printf hi",
+        "budget": 1
+      }
+    }
+  ]
+}

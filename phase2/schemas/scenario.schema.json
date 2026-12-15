@@ -1,0 +1,749 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gkh.local/phase2/schemas/scenario.schema.json",
+  "title": "GKH Phase 2 parity scenario",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "description", "session", "fixture", "operations"],
+  "properties": {
+    "schema_version": {"const": "gkh-scenario/1.0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+    "description": {"type": "string", "minLength": 1},
+    "session": {"$ref": "#/$defs/session"},
+    "fixture": {"$ref": "#/$defs/fixture"},
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/operation"}
+    }
+  },
+  "$defs": {
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "workspace_name": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+$", "default": "ws"},
+        "session_id": {"type": "string", "minLength": 1},
+        "atheneum_db_rel": {"type": "string", "minLength": 1, "default": "missing_atheneum.db"}
+      }
+    },
+    "fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "workspace_files": {
+          "type": "object",
+          "additionalProperties": {"type": "string"},
+          "description": "UTF-8 text files created under <TMP>/<workspace_name>; parent dirs are created; mode 0644."
+        },
+        "workspace_binary_hex": {
+          "type": "object",
+          "additionalProperties": {"type": "string", "pattern": "^([0-9a-fA-F]{2})*$"},
+          "description": "Raw bytes created under the workspace."
+        },
+        "workspace_executables": {
+          "type": "object",
+          "additionalProperties": {"type": "string"},
+          "description": "UTF-8 text files created under the workspace with mode 0755."
+        },
+        "workspace_dirs": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Empty directories to create under the workspace."
+        },
+        "symlinks": {
+          "type": "object",
+          "additionalProperties": {"type": "string"},
+          "description": "Workspace-relative link path -> raw link target string (may be relative or absolute)."
+        },
+        "home_files": {
+          "type": "object",
+          "additionalProperties": {"type": "string"},
+          "description": "UTF-8 files created under <TMP>/home (for example .gkh/registry.json)."
+        },
+        "bin_files": {
+          "type": "object",
+          "additionalProperties": {"type": "string"},
+          "description": "Executable (0755) scripts created under <TMP>/bin, which is prepended to PATH."
+        },
+        "temp_files": {
+          "type": "object",
+          "additionalProperties": {"type": "string"},
+          "description": "UTF-8 files created under <TMP> outside the workspace (outside-workspace probes)."
+        },
+        "git": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "init": {"type": "boolean"},
+            "branch": {"type": "string", "default": "main"},
+            "commit_message": {"type": "string", "default": "initial fixture"},
+            "user_name": {"type": "string", "default": "GKH Parity"},
+            "user_email": {"type": "string", "default": "parity@example.invalid"},
+            "author_date": {"type": "string", "default": "2026-01-01T00:00:00+00:00"},
+            "committer_date": {"type": "string", "default": "2026-01-01T00:00:00+00:00"},
+            "commit_all": {"type": "boolean", "default": true}
+          }
+        }
+      }
+    },
+    "receiptInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["argv", "cwd", "returncode", "stdout", "stderr", "started_at", "duration_ms"],
+      "properties": {
+        "argv": {"type": "array", "items": {"type": "string"}},
+        "cwd": {"type": "string"},
+        "returncode": {"type": "integer"},
+        "stdout": {"type": "string"},
+        "stderr": {"type": "string"},
+        "started_at": {"type": "string"},
+        "duration_ms": {"type": "integer", "minimum": 0},
+        "timed_out": {"type": "boolean", "default": false},
+        "stdin": {"type": "string", "default": ""},
+        "sha256": {"type": "string", "default": ""},
+        "prev_sha256": {"type": "string", "default": ""}
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command", "expected_substring"],
+      "properties": {
+        "command": {"type": "string"},
+        "expected_substring": {"type": "string"}
+      }
+    },
+    "emptyArgs": {"type": "object", "additionalProperties": false},
+    "operation": {
+      "oneOf": [
+        {"$ref": "#/$defs/op_context_set_root_invariants"},
+        {"$ref": "#/$defs/op_context_open_thread"},
+        {"$ref": "#/$defs/op_context_add_node"},
+        {"$ref": "#/$defs/op_context_add_edge"},
+        {"$ref": "#/$defs/op_context_inspect_node"},
+        {"$ref": "#/$defs/op_context_compile"},
+        {"$ref": "#/$defs/op_context_close_thread"},
+        {"$ref": "#/$defs/op_context_recall_thread"},
+        {"$ref": "#/$defs/op_context_export_subthread"},
+        {"$ref": "#/$defs/op_context_merge_subthread"},
+        {"$ref": "#/$defs/op_context_archive_rejected"},
+        {"$ref": "#/$defs/op_verb_status"},
+        {"$ref": "#/$defs/op_verb_read"},
+        {"$ref": "#/$defs/op_verb_write"},
+        {"$ref": "#/$defs/op_verb_patch"},
+        {"$ref": "#/$defs/op_verb_edit"},
+        {"$ref": "#/$defs/op_verb_exec"},
+        {"$ref": "#/$defs/op_verb_search"},
+        {"$ref": "#/$defs/op_verb_audit_deliverables"},
+        {"$ref": "#/$defs/op_verb_open_thread"},
+        {"$ref": "#/$defs/op_verb_close_thread"},
+        {"$ref": "#/$defs/op_verb_recall_thread"},
+        {"$ref": "#/$defs/op_verb_inspect_node"},
+        {"$ref": "#/$defs/op_verb_compile_context"},
+        {"$ref": "#/$defs/op_verb_list_plugins"},
+        {"$ref": "#/$defs/op_plugin_manifest"},
+        {"$ref": "#/$defs/op_plugin_invoke"},
+        {"$ref": "#/$defs/op_response_make"},
+        {"$ref": "#/$defs/op_provenance_create"},
+        {"$ref": "#/$defs/op_receipt_seal"},
+        {"$ref": "#/$defs/op_receipt_run"},
+        {"$ref": "#/$defs/op_ledger_append"},
+        {"$ref": "#/$defs/op_ledger_verify"},
+        {"$ref": "#/$defs/op_ledger_hash_receipt"},
+        {"$ref": "#/$defs/op_ledger_hash_entry"}
+      ]
+    },
+    "_opBase": {
+      "type": "object",
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"type": "string"}
+      }
+    },
+    "op_context_set_root_invariants": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "context_set_root_invariants"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["invariants"],
+          "properties": {"invariants": {"type": "array", "items": {"type": "string"}}}
+        }
+      }
+    },
+    "op_context_open_thread": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "context_open_thread"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["thread_id", "title"],
+          "properties": {
+            "thread_id": {"type": "string"},
+            "title": {"type": "string"},
+            "invariants": {"type": "array", "items": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "op_context_add_node": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "context_add_node"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["node_id", "kind", "label"],
+          "properties": {
+            "node_id": {"type": "string"},
+            "kind": {"type": "string"},
+            "label": {"type": "string"},
+            "payload": {"type": "object"},
+            "thread_id": {"type": ["string", "null"]}
+          }
+        }
+      }
+    },
+    "op_context_add_edge": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "context_add_edge"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["from_node", "to_node", "relation"],
+          "properties": {
+            "from_node": {"type": "string"},
+            "to_node": {"type": "string"},
+            "relation": {"type": "string"},
+            "weight": {"type": "number"}
+          }
+        }
+      }
+    },
+    "op_context_inspect_node": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "context_inspect_node"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["node_id"],
+          "properties": {
+            "node_id": {"type": "string"},
+            "archive_db": {"type": ["string", "null"]}
+          }
+        }
+      }
+    },
+    "op_context_compile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "context_compile"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "properties": {"max_tokens": {"type": "integer"}}
+        }
+      }
+    },
+    "op_context_close_thread": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "context_close_thread"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["thread_id", "summary"],
+          "properties": {
+            "thread_id": {"type": "string"},
+            "summary": {"type": "string"},
+            "archive_db": {"type": ["string", "null"]}
+          }
+        }
+      }
+    },
+    "op_context_recall_thread": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "context_recall_thread"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["thread_id"],
+          "properties": {
+            "thread_id": {"type": "string"},
+            "archive_db": {"type": ["string", "null"]}
+          }
+        }
+      }
+    },
+    "op_context_export_subthread": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "context_export_subthread"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["thread_id"],
+          "properties": {"thread_id": {"type": "string"}}
+        }
+      }
+    },
+    "op_context_merge_subthread": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "context_merge_subthread"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["subthread"],
+          "properties": {
+            "subthread": {"type": "object"},
+            "parent_thread_id": {"type": ["string", "null"]}
+          }
+        }
+      }
+    },
+    "op_context_archive_rejected": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "context_archive_rejected"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["subthread", "reason"],
+          "properties": {
+            "subthread": {"type": "object"},
+            "reason": {"type": "string"},
+            "archive_db": {"type": ["string", "null"]}
+          }
+        }
+      }
+    },
+    "op_verb_status": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "verb_status"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "properties": {"budget": {"type": "integer"}}
+        }
+      }
+    },
+    "op_verb_read": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "verb_read"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["path"],
+          "properties": {
+            "path": {"type": "string"},
+            "start": {"type": ["integer", "null"]},
+            "end": {"type": ["integer", "null"]},
+            "start_line": {"type": ["integer", "null"]},
+            "end_line": {"type": ["integer", "null"]},
+            "budget": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "op_verb_write": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "verb_write"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["path", "content"],
+          "properties": {
+            "path": {"type": "string"},
+            "content": {"type": "string"},
+            "overwrite": {"type": "boolean"},
+            "budget": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "op_verb_patch": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "verb_patch"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["path", "target", "replacement"],
+          "properties": {
+            "path": {"type": "string"},
+            "target": {"type": "string"},
+            "replacement": {"type": "string"},
+            "budget": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "op_verb_edit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "verb_edit"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["path"],
+          "properties": {
+            "path": {"type": "string"},
+            "search": {"type": "string"},
+            "replace": {"type": "string"},
+            "target": {"type": "string"},
+            "replacement": {"type": "string"},
+            "budget": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "op_verb_exec": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "verb_exec"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["cmd"],
+          "properties": {
+            "cmd": {
+              "oneOf": [
+                {"type": "string"},
+                {"type": "array", "items": {"type": "string"}, "minItems": 1}
+              ]
+            },
+            "timeout": {"type": "integer"},
+            "budget": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "op_verb_search": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "verb_search"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["pattern"],
+          "properties": {
+            "pattern": {"type": "string"},
+            "path": {"type": "string"},
+            "include_tests": {"type": "boolean"},
+            "context_lines": {"type": "integer"},
+            "budget": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "op_verb_audit_deliverables": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "verb_audit_deliverables"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["path"],
+          "properties": {
+            "path": {"type": "string"},
+            "claims": {"type": ["array", "null"], "items": {"$ref": "#/$defs/claim"}},
+            "budget": {"type": "integer"},
+            "scan_scope": {"type": "string", "enum": ["diff", "repo"]}
+          }
+        }
+      }
+    },
+    "op_verb_open_thread": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "verb_open_thread"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["thread_id", "title"],
+          "properties": {
+            "thread_id": {"type": "string"},
+            "title": {"type": "string"},
+            "invariants": {"type": "array", "items": {"type": "string"}},
+            "budget": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "op_verb_close_thread": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "verb_close_thread"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["thread_id", "summary"],
+          "properties": {
+            "thread_id": {"type": "string"},
+            "summary": {"type": "string"},
+            "archive_db_path": {"type": ["string", "null"]},
+            "budget": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "op_verb_recall_thread": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "verb_recall_thread"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["thread_id"],
+          "properties": {
+            "thread_id": {"type": "string"},
+            "archive_db_path": {"type": ["string", "null"]},
+            "budget": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "op_verb_inspect_node": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "verb_inspect_node"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["node_id"],
+          "properties": {
+            "node_id": {"type": "string"},
+            "archive_db_path": {"type": ["string", "null"]},
+            "budget": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "op_verb_compile_context": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "verb_compile_context"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "max_tokens": {"type": "integer"},
+            "budget": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "op_verb_list_plugins": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "verb_list_plugins"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "properties": {"budget": {"type": "integer"}}
+        }
+      }
+    },
+    "op_plugin_manifest": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "plugin_manifest"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["plugin"],
+          "properties": {"plugin": {"type": "string"}}
+        }
+      }
+    },
+    "op_plugin_invoke": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "plugin_invoke"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["plugin", "verb"],
+          "properties": {
+            "plugin": {"type": "string"},
+            "verb": {"type": "string"},
+            "args": {"type": "object"},
+            "budget": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "op_response_make": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "response_make"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["verb", "payload", "budget"],
+          "properties": {
+            "verb": {"type": "string"},
+            "payload": {"type": "object"},
+            "budget": {"type": "integer"},
+            "receipts": {"type": "array", "items": {"$ref": "#/$defs/receiptInput"}},
+            "dbs": {"type": "object"},
+            "git_head": {"type": ["string", "null"]}
+          }
+        }
+      }
+    },
+    "op_provenance_create": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "provenance_create"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["timestamp", "commands", "dbs", "git_head"],
+          "properties": {
+            "timestamp": {"type": "string"},
+            "commands": {"type": "array"},
+            "dbs": {"type": "object"},
+            "git_head": {"type": ["string", "null"]}
+          }
+        }
+      }
+    },
+    "op_receipt_seal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "receipt_seal"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["receipt"],
+          "properties": {
+            "receipt": {"$ref": "#/$defs/receiptInput"},
+            "prev_sha256": {"type": "string"}
+          }
+        }
+      }
+    },
+    "op_receipt_run": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "receipt_run"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["argv"],
+          "properties": {
+            "argv": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+            "cwd": {"type": "string"},
+            "timeout": {"type": "integer"},
+            "input_text": {"type": ["string", "null"]},
+            "env": {"type": "object", "additionalProperties": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "op_ledger_append": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "ledger_append"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["session_id", "kind", "payload"],
+          "properties": {
+            "session_id": {"type": "string"},
+            "kind": {"type": "string"},
+            "verdict": {"type": ["string", "null"]},
+            "payload": {"type": "object"},
+            "receipts": {"type": "array", "items": {"$ref": "#/$defs/receiptInput"}},
+            "budget": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "op_ledger_verify": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "ledger_verify"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["session_id"],
+          "properties": {
+            "session_id": {"type": "string"},
+            "budget": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "op_ledger_hash_receipt": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "ledger_hash_receipt"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["receipt"],
+          "properties": {"receipt": {"type": "object"}}
+        }
+      }
+    },
+    "op_ledger_hash_entry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "args"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"const": "ledger_hash_entry"},
+        "args": {
+          "type": "object", "additionalProperties": false,
+          "required": ["entry"],
+          "properties": {"entry": {"type": "object"}}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "verb_audit_pass_claims",
+  "description": "C25 audit PASS: banned scan clean, uv test re-execution, claim re-execution",
+  "session": {},
+  "fixture": {
+    "workspace_files": {
+      "pyproject.toml": "[project]\nname = \"demo\"\nversion = \"0.0.0\"\n",
+      "app.py": "def add(a, b):\n    return a + b\n",
+      "tests/test_app.py": "from app import add\nassert add(1, 2) == 3\n"
+    },
+    "bin_files": {
+      "uv": "#!/bin/sh\nprintf 'audit=%s llm=%s\\n' \"${GKH_IN_AUDIT-unset}\" \"${GKH_LLM_MODEL-unset}\"\nprintf '1 passed\\n'\nexit 0\n"
+    }
+  },
+  "operations": [
+    {
+      "op": "verb_audit_deliverables",
+      "args": {
+        "path": ".",
+        "claims": [
+          {
+            "command": "printf gkh-claim-ok",
+            "expected_substring": "gkh-claim-ok"
+          }
+        ],
+        "scan_scope": "repo",
+        "budget": 1200
+      }
+    }
+  ]
+}

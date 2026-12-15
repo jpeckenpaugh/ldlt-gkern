@@ -1,0 +1,45 @@
+{
+  "schema_version": "gkh-oracle-conformance-receipt/1.0",
+  "generated_at": "2026-12-15T01:13:23.224378+00:00",
+  "expected_submodule_head": "d147e8fc9b4e7b81fe915636bb87f88753635bd8",
+  "before": {
+    "submodule": {
+      "head": "d147e8fc9b4e7b81fe915636bb87f88753635bd8",
+      "head_matches_expected": true,
+      "status_porcelain": "",
+      "clean": true
+    },
+    "conformance": {
+      "command": [
+        "/Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python",
+        "experiments/conformance/runner.py"
+      ],
+      "exit_code": 0,
+      "summary_line": "SUMMARY total=19 passed=19 failed=0 skipped=0",
+      "passed_19_of_19": true,
+      "stdout": "PASS cli_parse_and_help [cli]\nPASS cli_status_report [cli]\nPASS compaction_ccr [compaction]\nPASS context_graph_archive [context_graph]\nPASS error_negative_verbs [errors]\nPASS kernel_file_verbs [kernel_verbs]\nPASS ledger_append_verify_journal [ledger]\nPASS ledger_hash_contract [ledger]\nPASS llm_endpoint_config [endpoint_llm]\nPASS plugin_dynamic_lifecycle [plugins]\nPASS plugin_manifest_contract_actual [plugins]\nPASS receipt_run_command_failure [receipts]\nPASS receipt_run_command_missing_executable [receipts]\nPASS receipt_run_command_stdin [receipts]\nPASS receipt_run_command_success [receipts]\nPASS receipt_run_command_timeout [receipts]\nPASS receipt_seal_deterministic [receipts]\nPASS response_envelope_budget [responses]\nPASS response_provenance_contract [responses]\nSUMMARY total=19 passed=19 failed=0 skipped=0\n",
+      "stderr": "",
+      "elapsed_ms": 1475.181
+    }
+  },
+  "after": {
+    "submodule": {
+      "head": "d147e8fc9b4e7b81fe915636bb87f88753635bd8",
+      "head_matches_expected": true,
+      "status_porcelain": "",
+      "clean": true
+    },
+    "conformance": {
+      "command": [
+        "/Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python",
+        "experiments/conformance/runner.py"
+      ],
+      "exit_code": 0,
+      "summary_line": "SUMMARY total=19 passed=19 failed=0 skipped=0",
+      "passed_19_of_19": true,
+      "stdout": "PASS cli_parse_and_help [cli]\nPASS cli_status_report [cli]\nPASS compaction_ccr [compaction]\nPASS context_graph_archive [context_graph]\nPASS error_negative_verbs [errors]\nPASS kernel_file_verbs [kernel_verbs]\nPASS ledger_append_verify_journal [ledger]\nPASS ledger_hash_contract [ledger]\nPASS llm_endpoint_config [endpoint_llm]\nPASS plugin_dynamic_lifecycle [plugins]\nPASS plugin_manifest_contract_actual [plugins]\nPASS receipt_run_command_failure [receipts]\nPASS receipt_run_command_missing_executable [receipts]\nPASS receipt_run_command_stdin [receipts]\nPASS receipt_run_command_success [receipts]\nPASS receipt_run_command_timeout [receipts]\nPASS receipt_seal_deterministic [receipts]\nPASS response_envelope_budget [responses]\nPASS response_provenance_contract [responses]\nSUMMARY total=19 passed=19 failed=0 skipped=0\n",
+      "stderr": "",
+      "elapsed_ms": 1392.403
+    }
+  }
+}

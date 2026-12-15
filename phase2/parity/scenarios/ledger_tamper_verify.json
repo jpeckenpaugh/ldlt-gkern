@@ -1,0 +1,55 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "ledger_tamper_verify",
+  "description": "C14 append, verify, patch journal tamper and verify FAIL",
+  "session": {},
+  "fixture": {},
+  "operations": [
+    {
+      "op": "ledger_append",
+      "args": {
+        "session_id": "tamper",
+        "kind": "claim",
+        "verdict": null,
+        "payload": {
+          "msg": "tamper-me",
+          "seq": 1
+        },
+        "receipts": []
+      }
+    },
+    {
+      "op": "ledger_append",
+      "args": {
+        "session_id": "tamper",
+        "kind": "claim",
+        "verdict": null,
+        "payload": {
+          "msg": "second",
+          "seq": 2
+        },
+        "receipts": []
+      }
+    },
+    {
+      "op": "ledger_verify",
+      "args": {
+        "session_id": "tamper"
+      }
+    },
+    {
+      "op": "verb_patch",
+      "args": {
+        "path": ".gkh/ledger/tamper.jsonl",
+        "target": "\"msg\": \"second\"",
+        "replacement": "\"msg\": \"tampered\""
+      }
+    },
+    {
+      "op": "ledger_verify",
+      "args": {
+        "session_id": "tamper"
+      }
+    }
+  ]
+}

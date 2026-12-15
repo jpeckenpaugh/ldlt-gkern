@@ -1,0 +1,1147 @@
+{
+  "schema_version": "gkh-phase2-measurements/1.0",
+  "generated_at": "2026-12-15T01:13:23.226120+00:00",
+  "environment": {
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "system": "Darwin",
+    "kernel_release": "27.0.0",
+    "arch": "arm64",
+    "cpu_model": "Apple M4",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python_system": "Python 3.9.6",
+    "python_oracle": "Python 3.15.0",
+    "python_oracle_executable": "/Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python",
+    "sqlite_version_oracle": "3.53.1",
+    "sqlite_version_system_python": "3.54.0"
+  },
+  "oracle_integrity": {
+    "expected_submodule_head": "d147e8fc9b4e7b81fe915636bb87f88753635bd8",
+    "before": {
+      "submodule": {
+        "head": "d147e8fc9b4e7b81fe915636bb87f88753635bd8",
+        "head_matches_expected": true,
+        "status_porcelain": "",
+        "clean": true
+      },
+      "conformance": {
+        "command": [
+          "/Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python",
+          "experiments/conformance/runner.py"
+        ],
+        "exit_code": 0,
+        "summary_line": "SUMMARY total=19 passed=19 failed=0 skipped=0",
+        "passed_19_of_19": true,
+        "stdout": "PASS cli_parse_and_help [cli]\nPASS cli_status_report [cli]\nPASS compaction_ccr [compaction]\nPASS context_graph_archive [context_graph]\nPASS error_negative_verbs [errors]\nPASS kernel_file_verbs [kernel_verbs]\nPASS ledger_append_verify_journal [ledger]\nPASS ledger_hash_contract [ledger]\nPASS llm_endpoint_config [endpoint_llm]\nPASS plugin_dynamic_lifecycle [plugins]\nPASS plugin_manifest_contract_actual [plugins]\nPASS receipt_run_command_failure [receipts]\nPASS receipt_run_command_missing_executable [receipts]\nPASS receipt_run_command_stdin [receipts]\nPASS receipt_run_command_success [receipts]\nPASS receipt_run_command_timeout [receipts]\nPASS receipt_seal_deterministic [receipts]\nPASS response_envelope_budget [responses]\nPASS response_provenance_contract [responses]\nSUMMARY total=19 passed=19 failed=0 skipped=0\n",
+        "stderr": "",
+        "elapsed_ms": 1475.181
+      }
+    },
+    "after": {
+      "submodule": {
+        "head": "d147e8fc9b4e7b81fe915636bb87f88753635bd8",
+        "head_matches_expected": true,
+        "status_porcelain": "",
+        "clean": true
+      },
+      "conformance": {
+        "command": [
+          "/Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python",
+          "experiments/conformance/runner.py"
+        ],
+        "exit_code": 0,
+        "summary_line": "SUMMARY total=19 passed=19 failed=0 skipped=0",
+        "passed_19_of_19": true,
+        "stdout": "PASS cli_parse_and_help [cli]\nPASS cli_status_report [cli]\nPASS compaction_ccr [compaction]\nPASS context_graph_archive [context_graph]\nPASS error_negative_verbs [errors]\nPASS kernel_file_verbs [kernel_verbs]\nPASS ledger_append_verify_journal [ledger]\nPASS ledger_hash_contract [ledger]\nPASS llm_endpoint_config [endpoint_llm]\nPASS plugin_dynamic_lifecycle [plugins]\nPASS plugin_manifest_contract_actual [plugins]\nPASS receipt_run_command_failure [receipts]\nPASS receipt_run_command_missing_executable [receipts]\nPASS receipt_run_command_stdin [receipts]\nPASS receipt_run_command_success [receipts]\nPASS receipt_run_command_timeout [receipts]\nPASS receipt_seal_deterministic [receipts]\nPASS response_envelope_budget [responses]\nPASS response_provenance_contract [responses]\nSUMMARY total=19 passed=19 failed=0 skipped=0\n",
+        "stderr": "",
+        "elapsed_ms": 1392.403
+      }
+    },
+    "receipt_path": "phase2/measurements/oracle_receipt.json"
+  },
+  "runtime": {
+    "startup": {
+      "binary": "/Users/jarad/git/ldlt-gkern/phase2/core-rs/target/debug/gkh-core-rs",
+      "binary_present": true,
+      "empty_scenario": "empty_status.json",
+      "spawn_baseline_true_ms": {
+        "runs_ms": [
+          4.447,
+          3.116,
+          2.495,
+          2.893,
+          3.031
+        ],
+        "median_ms": 3.031,
+        "min_ms": 2.495,
+        "max_ms": 4.447
+      },
+      "spawn_baseline_oracle_python_ms": {
+        "runs_ms": [
+          15.512,
+          16.587,
+          14.722,
+          14.377,
+          16.605
+        ],
+        "median_ms": 15.512,
+        "min_ms": 14.377,
+        "max_ms": 16.605
+      },
+      "oracle": {
+        "runs_ms": [
+          93.035,
+          85.742,
+          85.782,
+          83.83,
+          84.175
+        ],
+        "median_ms": 85.742,
+        "min_ms": 83.83,
+        "max_ms": 93.035,
+        "median_minus_python_startup_ms": 70.23,
+        "median_minus_spawn_baseline_ms": 82.711
+      },
+      "rust": {
+        "runs_ms": [
+          30.388,
+          25.074,
+          26.187,
+          26.821,
+          23.47
+        ],
+        "median_ms": 26.187,
+        "min_ms": 23.47,
+        "max_ms": 30.388,
+        "median_minus_spawn_baseline_ms": 23.156
+      },
+      "rust_version_startup": {
+        "runs_ms": [
+          5.519,
+          2.816,
+          2.778,
+          2.919,
+          2.646
+        ],
+        "median_ms": 2.816,
+        "min_ms": 2.646,
+        "max_ms": 5.519
+      }
+    },
+    "memory": {
+      "representative_scenario": "full_vertical_slice_mixed",
+      "scenario_file": "phase2/parity/scenarios/full_vertical_slice_mixed.json",
+      "oracle": {
+        "command": [
+          "/Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python",
+          "/Users/jarad/git/ldlt-gkern/phase2/parity/oracle_runner.py",
+          "--input",
+          "/Users/jarad/git/ldlt-gkern/phase2/parity/scenarios/full_vertical_slice_mixed.json",
+          "--output",
+          "/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-measurements-oq4yh6um/mixed_oracle.json"
+        ],
+        "exit_code": 0,
+        "elapsed_ms": 290.216,
+        "peak_rss_bytes": 37765120,
+        "peak_rss_mb": 36.016,
+        "time_stderr_tail": [
+          "                   0  messages sent",
+          "                   0  messages received",
+          "                   0  signals received",
+          "                  65  voluntary context switches",
+          "                 527  involuntary context switches",
+          "           878169044  instructions retired",
+          "           386373921  cycles elapsed",
+          "            23986704  peak memory footprint"
+        ]
+      },
+      "rust": {
+        "command": [
+          "/Users/jarad/git/ldlt-gkern/phase2/core-rs/target/debug/gkh-core-rs",
+          "run-scenario",
+          "--input",
+          "/Users/jarad/git/ldlt-gkern/phase2/parity/scenarios/full_vertical_slice_mixed.json",
+          "--output",
+          "/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-measurements-oq4yh6um/mixed_rust.json"
+        ],
+        "exit_code": 0,
+        "elapsed_ms": 291.999,
+        "peak_rss_bytes": 34652160,
+        "peak_rss_mb": 33.047,
+        "time_stderr_tail": [
+          "                   0  messages sent",
+          "                   0  messages received",
+          "                   0  signals received",
+          "                 111  voluntary context switches",
+          "                 570  involuntary context switches",
+          "           211400662  instructions retired",
+          "            91602695  cycles elapsed",
+          "             3277280  peak memory footprint"
+        ]
+      },
+      "sidecar_eval_reference": {
+        "source": "phase2/bridge/eval_measurements.json",
+        "note": "measured by bridge EVAL subagent using real plugin_host via test host (no Rust core process)",
+        "rss_mb": {
+          "sidecar_median_sampled": 32.67,
+          "sidecar_max_sampled": 32.67,
+          "rust_core": null,
+          "note": "ps -o rss= sampled after each of 50 warm invokes; Rust core RSS not measured here (core-rs owned by another implementer)."
+        },
+        "cold_start_ms": 48.103,
+        "warm_invoke_git_log_ms": {
+          "runs": [
+            10.982,
+            9.528,
+            9.764,
+            9.036,
+            9.004,
+            9.611,
+            9.729,
+            9.941,
+            9.402,
+            9.591,
+            9.935,
+            9.732,
+            9.185,
+            9.684,
+            9.412,
+            9.186,
+            8.536,
+            8.89,
+            9.188,
+            9.979,
+            9.227,
+            9.79,
+            8.919,
+            10.263,
+            9.379,
+            11.031,
+            10.408,
+            9.575,
+            9.731,
+            11.915,
+            10.467,
+            12.821,
+            11.425,
+            9.173,
+            8.623,
+            11.036,
+            14.577,
+            9.295,
+            9.534,
+            8.999,
+            9.127,
+            9.171,
+            10.469,
+            10.949,
+            12.484,
+            10.499,
+            9.625,
+            9.504,
+            9.465,
+            9.907
+          ],
+          "median": 9.618,
+          "min": 8.536,
+          "max": 14.577,
+          "p95": 11.915,
+          "per_call_avg": 9.954,
+          "total_50": 497.702,
+          "receipt_duration_avg": 8.74,
+          "receipt_duration_total": 437,
+          "per_call_excluding_command_duration_avg": 1.214
+        },
+        "payload_bytes": {
+          "manifest_gitops_req": 401,
+          "manifest_gitops_resp": 559,
+          "invoke_git_log_req": 487,
+          "host_exec_req": 287,
+          "host_exec_resp": 461,
+          "invoke_git_log_resp": 707,
+          "invoke_ci_req": 505,
+          "invoke_ci_resp": 938
+        },
+        "rust_core_peak_rss_mb_measured_here": 33.047
+      }
+    },
+    "sidecar_eval_reference": {
+      "source": "phase2/bridge/eval_measurements.json",
+      "note": "measured by bridge EVAL subagent using real plugin_host via test host (no Rust core process)",
+      "rss_mb": {
+        "sidecar_median_sampled": 32.67,
+        "sidecar_max_sampled": 32.67,
+        "rust_core": null,
+        "note": "ps -o rss= sampled after each of 50 warm invokes; Rust core RSS not measured here (core-rs owned by another implementer)."
+      },
+      "cold_start_ms": 48.103,
+      "warm_invoke_git_log_ms": {
+        "runs": [
+          10.982,
+          9.528,
+          9.764,
+          9.036,
+          9.004,
+          9.611,
+          9.729,
+          9.941,
+          9.402,
+          9.591,
+          9.935,
+          9.732,
+          9.185,
+          9.684,
+          9.412,
+          9.186,
+          8.536,
+          8.89,
+          9.188,
+          9.979,
+          9.227,
+          9.79,
+          8.919,
+          10.263,
+          9.379,
+          11.031,
+          10.408,
+          9.575,
+          9.731,
+          11.915,
+          10.467,
+          12.821,
+          11.425,
+          9.173,
+          8.623,
+          11.036,
+          14.577,
+          9.295,
+          9.534,
+          8.999,
+          9.127,
+          9.171,
+          10.469,
+          10.949,
+          12.484,
+          10.499,
+          9.625,
+          9.504,
+          9.465,
+          9.907
+        ],
+        "median": 9.618,
+        "min": 8.536,
+        "max": 14.577,
+        "p95": 11.915,
+        "per_call_avg": 9.954,
+        "total_50": 497.702,
+        "receipt_duration_avg": 8.74,
+        "receipt_duration_total": 437,
+        "per_call_excluding_command_duration_avg": 1.214
+      },
+      "payload_bytes": {
+        "manifest_gitops_req": 401,
+        "manifest_gitops_resp": 559,
+        "invoke_git_log_req": 487,
+        "host_exec_req": 287,
+        "host_exec_resp": 461,
+        "invoke_git_log_resp": 707,
+        "invoke_ci_req": 505,
+        "invoke_ci_resp": 938
+      },
+      "rust_core_peak_rss_mb_measured_here": 33.047
+    },
+    "sidecar_rust_measurement": {
+      "status": "measured",
+      "cold_manifest_scenario": {
+        "command": [
+          "/Users/jarad/git/ldlt-gkern/phase2/core-rs/target/debug/gkh-core-rs",
+          "run-scenario",
+          "--input",
+          "/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-measurements-oq4yh6um/sidecar_cold.json",
+          "--output",
+          "/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-measurements-oq4yh6um/sidecar_cold_out.json"
+        ],
+        "exit_code": 0,
+        "wall_ms": 123.974,
+        "error": null
+      },
+      "warm_50_git_log_scenario": {
+        "command": [
+          "/Users/jarad/git/ldlt-gkern/phase2/core-rs/target/debug/gkh-core-rs",
+          "run-scenario",
+          "--input",
+          "/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-measurements-oq4yh6um/sidecar_warm50.json",
+          "--output",
+          "/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-measurements-oq4yh6um/sidecar_warm50_out.json"
+        ],
+        "exit_code": 0,
+        "wall_ms": 709.013,
+        "per_call_ms": 14.18,
+        "error": null,
+        "first_response_payload": {
+          "response_payload_bytes": 158,
+          "response_str_bytes": 168
+        }
+      }
+    },
+    "tokens": {
+      "source": "oracle output for plugin_listing_manifest_parity (actual)",
+      "list_plugins_budget_5000": {
+        "token_estimate": 345,
+        "count": 13,
+        "listing_default_json_bytes": 1356,
+        "listing_default_json_tokens_len_div_4": 339,
+        "payload_default_json_tokens_len_div_4": 345
+      },
+      "status_budget_5000_plugins_field_tokens": 339,
+      "per_plugin_manifest_and_verbs_tokens": {
+        "gitops": {
+          "manifest_tokens_len_div_4": 23,
+          "verbs_tokens_len_div_4": 88,
+          "verb_count": 4
+        },
+        "repomap": {
+          "manifest_tokens_len_div_4": 32,
+          "verbs_tokens_len_div_4": 69,
+          "verb_count": 2
+        },
+        "ci": {
+          "manifest_tokens_len_div_4": 21,
+          "verbs_tokens_len_div_4": 25,
+          "verb_count": 1
+        }
+      },
+      "selected_three_discovery_subset_tokens": {
+        "plugins": [
+          "gitops",
+          "repomap",
+          "ci"
+        ],
+        "listing_tokens_len_div_4": 72
+      },
+      "state_listing_note": "status/list_plugins use the at-rest registry and do not spawn the sidecar"
+    },
+    "cargo_tests": {
+      "status": "measured",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "passed": 70,
+      "failed": 0,
+      "result_lines": [
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s",
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.41s",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s",
+        "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.25s",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.03s",
+        "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.77s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ],
+      "elapsed_ms": 7705.16,
+      "stderr_tail": "   Running tests/kernel_verbs.rs (target/debug/deps/kernel_verbs-82b426456a01bba0)\n     Running tests/ledger.rs (target/debug/deps/ledger-02b6a5b89e95aa51)\n     Running tests/plugin_bridge.rs (target/debug/deps/plugin_bridge-596ebe9e6257b2de)\n     Running tests/receipts.rs (target/debug/deps/receipts-d56362ac604d15c7)\n     Running tests/responses.rs (target/debug/deps/responses-184907a61c26d84d)\n     Running tests/scenario.rs (target/debug/deps/scenario-6c718df4bdd79836)\n   Doc-tests gkh_core_rs",
+      "error": null
+    }
+  },
+  "parity": {
+    "source": "phase2/parity/reports/oracle_selfcheck.json",
+    "scenario_files": 34,
+    "oracle_selfcheck_passed": 34,
+    "operations_executed_oracle": 229,
+    "operations_returning_expected_errors": 21,
+    "scenarios_with_expected_error_ops": 9,
+    "sealed_receipts_verified_by_normalizer": 59,
+    "ledger_diagnostic_scenarios": 4,
+    "normalized_diff_points_per_side": 6553,
+    "accepted_deviation_placeholders_triggered": {
+      "<TMP>": 439,
+      "<TIMESTAMP>": 333,
+      "<DURATION>": 59,
+      "<SHA256>": 60,
+      "<EPOCH_MS>": 9,
+      "<ENTRY_HASH>": 22,
+      "<JSON_ERROR>": 2,
+      "<OS_ERROR>": 4
+    },
+    "differential_last_run": {
+      "source": "phase2/parity/reports/last_run.json",
+      "generated_at": "2026-12-15T01:11:55.160277+00:00",
+      "summary": {
+        "total": 34,
+        "passed": 34,
+        "failed": 0,
+        "harness_errors": 0
+      }
+    },
+    "note": "Differential divergences found+fixed across Rust implementers are not instrumented centrally; last_run summary is reported when present."
+  },
+  "code_metrics": [
+    {
+      "module": "json",
+      "oracle_source_files": [],
+      "oracle_extra_source_files": [],
+      "oracle_note": "Python stdlib json (no dedicated oracle module); canonical/default/pretty call sites in receipts.py, responses.py, ledger.py",
+      "oracle_loc": null,
+      "oracle_extra_loc": null,
+      "rust_files": [
+        "phase2/core-rs/src/json.rs"
+      ],
+      "rust_files_present": [
+        true
+      ],
+      "rust_loc": 321,
+      "rust_missing_files": [],
+      "loc_ratio_rust_over_oracle": null,
+      "oracle_public_api": {
+        "public_functions": 0,
+        "classes": 0
+      },
+      "rust_public_api": {
+        "public_functions": 11,
+        "public_items": 11
+      },
+      "rust_unsafe": {
+        "unsafe_occurrences": 0,
+        "unsafe_keyword_lines": 0,
+        "ffi_functions": 0
+      },
+      "parity_cases_touching": [
+        "C01",
+        "C05",
+        "C12",
+        "C13",
+        "C15",
+        "C17",
+        "C23",
+        "C24"
+      ],
+      "parity_case_count": 8,
+      "rust_tests_total": true,
+      "elapsed_hours": null,
+      "oracle_reading_iterations": null,
+      "effort_note": "elapsed implementer hours/oracle-reading iterations were not instrumented by the harness owner",
+      "divergences_found_during_port": null,
+      "divergence_note": "central divergence log lives in differential last_run report when available; individual implementer iteration notes were not supplied"
+    },
+    {
+      "module": "receipts",
+      "oracle_source_files": [
+        "grounded-kernel/src/grounded_kernel/receipts.py"
+      ],
+      "oracle_extra_source_files": [],
+      "oracle_note": null,
+      "oracle_loc": 207,
+      "oracle_extra_loc": null,
+      "rust_files": [
+        "phase2/core-rs/src/receipts.rs"
+      ],
+      "rust_files_present": [
+        true
+      ],
+      "rust_loc": 492,
+      "rust_missing_files": [],
+      "loc_ratio_rust_over_oracle": 2.377,
+      "oracle_public_api": {
+        "public_functions": 4,
+        "classes": 1
+      },
+      "rust_public_api": {
+        "public_functions": 11,
+        "public_items": 12
+      },
+      "rust_unsafe": {
+        "unsafe_occurrences": 1,
+        "unsafe_keyword_lines": 1,
+        "ffi_functions": 0
+      },
+      "parity_cases_touching": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C17",
+        "C25",
+        "C27"
+      ],
+      "parity_case_count": 7,
+      "rust_tests_total": true,
+      "elapsed_hours": null,
+      "oracle_reading_iterations": null,
+      "effort_note": "elapsed implementer hours/oracle-reading iterations were not instrumented by the harness owner",
+      "divergences_found_during_port": null,
+      "divergence_note": "central divergence log lives in differential last_run report when available; individual implementer iteration notes were not supplied"
+    },
+    {
+      "module": "responses",
+      "oracle_source_files": [
+        "grounded-kernel/src/grounded_kernel/responses.py"
+      ],
+      "oracle_extra_source_files": [],
+      "oracle_note": null,
+      "oracle_loc": 215,
+      "oracle_extra_loc": null,
+      "rust_files": [
+        "phase2/core-rs/src/responses.rs"
+      ],
+      "rust_files_present": [
+        true
+      ],
+      "rust_loc": 398,
+      "rust_missing_files": [],
+      "loc_ratio_rust_over_oracle": 1.851,
+      "oracle_public_api": {
+        "public_functions": 7,
+        "classes": 2
+      },
+      "rust_public_api": {
+        "public_functions": 20,
+        "public_items": 23
+      },
+      "rust_unsafe": {
+        "unsafe_occurrences": 0,
+        "unsafe_keyword_lines": 0,
+        "ffi_functions": 0
+      },
+      "parity_cases_touching": [
+        "C05",
+        "C06",
+        "C23",
+        "C24",
+        "C30",
+        "C31"
+      ],
+      "parity_case_count": 6,
+      "rust_tests_total": true,
+      "elapsed_hours": null,
+      "oracle_reading_iterations": null,
+      "effort_note": "elapsed implementer hours/oracle-reading iterations were not instrumented by the harness owner",
+      "divergences_found_during_port": null,
+      "divergence_note": "central divergence log lives in differential last_run report when available; individual implementer iteration notes were not supplied"
+    },
+    {
+      "module": "context_graph_sqlite",
+      "oracle_source_files": [
+        "grounded-kernel/src/grounded_kernel/context_graph.py"
+      ],
+      "oracle_extra_source_files": [],
+      "oracle_note": null,
+      "oracle_loc": 639,
+      "oracle_extra_loc": null,
+      "rust_files": [
+        "phase2/core-rs/src/context_graph.rs",
+        "phase2/core-rs/src/sqlite.rs"
+      ],
+      "rust_files_present": [
+        true,
+        true
+      ],
+      "rust_loc": 1503,
+      "rust_missing_files": [],
+      "loc_ratio_rust_over_oracle": 2.352,
+      "oracle_public_api": {
+        "public_functions": 20,
+        "classes": 8
+      },
+      "rust_public_api": {
+        "public_functions": 51,
+        "public_items": 61
+      },
+      "rust_unsafe": {
+        "unsafe_occurrences": 24,
+        "unsafe_keyword_lines": 24,
+        "ffi_functions": 16
+      },
+      "parity_cases_touching": [
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C35"
+      ],
+      "parity_case_count": 6,
+      "rust_tests_total": true,
+      "elapsed_hours": null,
+      "oracle_reading_iterations": null,
+      "effort_note": "elapsed implementer hours/oracle-reading iterations were not instrumented by the harness owner",
+      "divergences_found_during_port": null,
+      "divergence_note": "central divergence log lives in differential last_run report when available; individual implementer iteration notes were not supplied"
+    },
+    {
+      "module": "ledger",
+      "oracle_source_files": [
+        "grounded-kernel/src/grounded_kernel/ledger.py"
+      ],
+      "oracle_extra_source_files": [],
+      "oracle_note": null,
+      "oracle_loc": 409,
+      "oracle_extra_loc": null,
+      "rust_files": [
+        "phase2/core-rs/src/ledger.rs"
+      ],
+      "rust_files_present": [
+        true
+      ],
+      "rust_loc": 666,
+      "rust_missing_files": [],
+      "loc_ratio_rust_over_oracle": 1.628,
+      "oracle_public_api": {
+        "public_functions": 3,
+        "classes": 1
+      },
+      "rust_public_api": {
+        "public_functions": 8,
+        "public_items": 11
+      },
+      "rust_unsafe": {
+        "unsafe_occurrences": 0,
+        "unsafe_keyword_lines": 0,
+        "ffi_functions": 0
+      },
+      "parity_cases_touching": [
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C35"
+      ],
+      "parity_case_count": 5,
+      "rust_tests_total": true,
+      "elapsed_hours": null,
+      "oracle_reading_iterations": null,
+      "effort_note": "elapsed implementer hours/oracle-reading iterations were not instrumented by the harness owner",
+      "divergences_found_during_port": null,
+      "divergence_note": "central divergence log lives in differential last_run report when available; individual implementer iteration notes were not supplied"
+    },
+    {
+      "module": "kernel_verbs",
+      "oracle_source_files": [
+        "grounded-kernel/src/grounded_kernel/kernel.py"
+      ],
+      "oracle_extra_source_files": [],
+      "oracle_note": null,
+      "oracle_loc": 3125,
+      "oracle_extra_loc": null,
+      "rust_files": [
+        "phase2/core-rs/src/kernel.rs"
+      ],
+      "rust_files_present": [
+        true
+      ],
+      "rust_loc": 1411,
+      "rust_missing_files": [],
+      "loc_ratio_rust_over_oracle": 0.452,
+      "oracle_public_api": {
+        "public_functions": 82,
+        "classes": 1
+      },
+      "rust_public_api": {
+        "public_functions": 27,
+        "public_items": 30
+      },
+      "rust_unsafe": {
+        "unsafe_occurrences": 0,
+        "unsafe_keyword_lines": 0,
+        "ffi_functions": 0
+      },
+      "parity_cases_touching": [
+        "C11",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C27",
+        "C35"
+      ],
+      "parity_case_count": 11,
+      "rust_tests_total": true,
+      "elapsed_hours": null,
+      "oracle_reading_iterations": null,
+      "effort_note": "elapsed implementer hours/oracle-reading iterations were not instrumented by the harness owner",
+      "divergences_found_during_port": null,
+      "divergence_note": "central divergence log lives in differential last_run report when available; individual implementer iteration notes were not supplied",
+      "oracle_slice": {
+        "full_file_loc": 3125,
+        "slice_functions_found": 21,
+        "slice_loc_union": 768,
+        "slice_names": [
+          "_archive_db",
+          "_dbs",
+          "_resolve_write_target",
+          "_run",
+          "audit_deliverables",
+          "close_thread",
+          "compile_context",
+          "connect",
+          "edit",
+          "exec",
+          "inspect_node",
+          "ledger_append",
+          "ledger_verify",
+          "list_plugins",
+          "open_thread",
+          "patch",
+          "read",
+          "recall_thread",
+          "search",
+          "status",
+          "write"
+        ]
+      }
+    },
+    {
+      "module": "audit",
+      "oracle_source_files": [
+        "grounded-kernel/src/grounded_kernel/audit.py"
+      ],
+      "oracle_extra_source_files": [],
+      "oracle_note": null,
+      "oracle_loc": 540,
+      "oracle_extra_loc": null,
+      "rust_files": [
+        "phase2/core-rs/src/audit.rs"
+      ],
+      "rust_files_present": [
+        true
+      ],
+      "rust_loc": 979,
+      "rust_missing_files": [],
+      "loc_ratio_rust_over_oracle": 1.813,
+      "oracle_public_api": {
+        "public_functions": 1,
+        "classes": 0
+      },
+      "rust_public_api": {
+        "public_functions": 2,
+        "public_items": 2
+      },
+      "rust_unsafe": {
+        "unsafe_occurrences": 0,
+        "unsafe_keyword_lines": 0,
+        "ffi_functions": 0
+      },
+      "parity_cases_touching": [
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C35"
+      ],
+      "parity_case_count": 5,
+      "rust_tests_total": true,
+      "elapsed_hours": null,
+      "oracle_reading_iterations": null,
+      "effort_note": "elapsed implementer hours/oracle-reading iterations were not instrumented by the harness owner",
+      "divergences_found_during_port": null,
+      "divergence_note": "central divergence log lives in differential last_run report when available; individual implementer iteration notes were not supplied"
+    },
+    {
+      "module": "scenario_snapshot",
+      "oracle_source_files": [],
+      "oracle_extra_source_files": [
+        "phase2/parity/oracle_runner.py"
+      ],
+      "oracle_note": "No built-in oracle scenario runner; Python reference is phase2/parity/oracle_runner.py implementing PARITY_CONTRACT \u00a73/\u00a74/\u00a76",
+      "oracle_loc": null,
+      "oracle_extra_loc": 978,
+      "rust_files": [
+        "phase2/core-rs/src/scenario.rs",
+        "phase2/core-rs/src/main.rs"
+      ],
+      "rust_files_present": [
+        true,
+        true
+      ],
+      "rust_loc": 2196,
+      "rust_missing_files": [],
+      "loc_ratio_rust_over_oracle": null,
+      "oracle_public_api": {
+        "public_functions": 25,
+        "classes": 2
+      },
+      "rust_public_api": {
+        "public_functions": 5,
+        "public_items": 6
+      },
+      "rust_unsafe": {
+        "unsafe_occurrences": 0,
+        "unsafe_keyword_lines": 0,
+        "ffi_functions": 0
+      },
+      "parity_cases_touching": [
+        "all 34 scenarios"
+      ],
+      "parity_case_count": 1,
+      "rust_tests_total": true,
+      "elapsed_hours": null,
+      "oracle_reading_iterations": null,
+      "effort_note": "elapsed implementer hours/oracle-reading iterations were not instrumented by the harness owner",
+      "divergences_found_during_port": null,
+      "divergence_note": "central divergence log lives in differential last_run report when available; individual implementer iteration notes were not supplied"
+    },
+    {
+      "module": "plugins",
+      "oracle_source_files": [
+        "grounded-kernel/src/grounded_kernel/plugins/__init__.py"
+      ],
+      "oracle_extra_source_files": [],
+      "oracle_note": "Registry/PluginManager/PluginHandle in plugins/__init__.py; in-scope real modules plugins/{gitops,repomap,ci}.py remain unmodified oracle code",
+      "oracle_loc": 558,
+      "oracle_extra_loc": null,
+      "rust_files": [
+        "phase2/core-rs/src/plugins.rs"
+      ],
+      "rust_files_present": [
+        true
+      ],
+      "rust_loc": 966,
+      "rust_missing_files": [],
+      "loc_ratio_rust_over_oracle": 1.731,
+      "oracle_public_api": {
+        "public_functions": 17,
+        "classes": 3
+      },
+      "rust_public_api": {
+        "public_functions": 28,
+        "public_items": 33
+      },
+      "rust_unsafe": {
+        "unsafe_occurrences": 0,
+        "unsafe_keyword_lines": 0,
+        "ffi_functions": 0
+      },
+      "parity_cases_touching": [
+        "C29",
+        "C30",
+        "C31",
+        "C32",
+        "C33",
+        "C34",
+        "C35"
+      ],
+      "parity_case_count": 7,
+      "rust_tests_total": true,
+      "elapsed_hours": null,
+      "oracle_reading_iterations": null,
+      "effort_note": "elapsed implementer hours/oracle-reading iterations were not instrumented by the harness owner",
+      "divergences_found_during_port": null,
+      "divergence_note": "central divergence log lives in differential last_run report when available; individual implementer iteration notes were not supplied"
+    },
+    {
+      "module": "bridge",
+      "oracle_source_files": [],
+      "oracle_extra_source_files": [],
+      "oracle_note": "New boundary protocol (BRIDGE_PROTOCOL.md); wraps oracle PluginContext/PluginHandle semantics; no existing Python file is ported 1:1",
+      "oracle_loc": null,
+      "oracle_extra_loc": null,
+      "rust_files": [
+        "phase2/core-rs/src/bridge.rs"
+      ],
+      "rust_files_present": [
+        true
+      ],
+      "rust_loc": 1073,
+      "rust_missing_files": [],
+      "loc_ratio_rust_over_oracle": null,
+      "oracle_public_api": {
+        "public_functions": 0,
+        "classes": 0
+      },
+      "rust_public_api": {
+        "public_functions": 19,
+        "public_items": 31
+      },
+      "rust_unsafe": {
+        "unsafe_occurrences": 1,
+        "unsafe_keyword_lines": 1,
+        "ffi_functions": 0
+      },
+      "parity_cases_touching": [
+        "C29",
+        "C30",
+        "C31",
+        "C32",
+        "C33",
+        "C34",
+        "C35"
+      ],
+      "parity_case_count": 7,
+      "rust_tests_total": true,
+      "elapsed_hours": null,
+      "oracle_reading_iterations": null,
+      "effort_note": "elapsed implementer hours/oracle-reading iterations were not instrumented by the harness owner",
+      "divergences_found_during_port": null,
+      "divergence_note": "central divergence log lives in differential last_run report when available; individual implementer iteration notes were not supplied"
+    },
+    {
+      "module": "plugin_host.py",
+      "oracle_source_files": [],
+      "oracle_extra_source_files": [
+        "phase2/bridge/plugin_host.py"
+      ],
+      "oracle_note": "New persistent Python sidecar wrapping real unmodified oracle plugin modules via grounded-kernel/src",
+      "oracle_loc": null,
+      "oracle_extra_loc": 745,
+      "rust_files": [],
+      "rust_files_present": [],
+      "rust_loc": null,
+      "rust_missing_files": [],
+      "loc_ratio_rust_over_oracle": null,
+      "oracle_public_api": {
+        "public_functions": 5,
+        "classes": 5
+      },
+      "rust_public_api": {
+        "public_functions": 0,
+        "public_items": 0
+      },
+      "rust_unsafe": {
+        "unsafe_occurrences": 0,
+        "unsafe_keyword_lines": 0,
+        "ffi_functions": 0
+      },
+      "parity_cases_touching": [
+        "C29",
+        "C30",
+        "C31",
+        "C32",
+        "C33",
+        "C34",
+        "C35"
+      ],
+      "parity_case_count": 7,
+      "rust_tests_total": true,
+      "elapsed_hours": null,
+      "oracle_reading_iterations": null,
+      "effort_note": "elapsed implementer hours/oracle-reading iterations were not instrumented by the harness owner",
+      "divergences_found_during_port": null,
+      "divergence_note": "central divergence log lives in differential last_run report when available; individual implementer iteration notes were not supplied"
+    }
+  ],
+  "code_metrics_summary": {
+    "oracle_total_loc": 27155,
+    "rust_total_loc": 10110,
+    "rust_sources_present": "True",
+    "rust_src_file_count": 14,
+    "rust_test_files": [
+      "phase2/core-rs/tests/audit.rs",
+      "phase2/core-rs/tests/context_graph.rs",
+      "phase2/core-rs/tests/kernel_verbs.rs",
+      "phase2/core-rs/tests/ledger.rs",
+      "phase2/core-rs/tests/plugin_bridge.rs",
+      "phase2/core-rs/tests/receipts.rs",
+      "phase2/core-rs/tests/responses.rs",
+      "phase2/core-rs/tests/scenario.rs"
+    ],
+    "rust_test_fn_counts_by_file": {
+      "audit.rs": 9,
+      "context_graph.rs": 8,
+      "kernel_verbs.rs": 11,
+      "ledger.rs": 5,
+      "plugin_bridge.rs": 14,
+      "receipts.rs": 9,
+      "responses.rs": 8,
+      "scenario.rs": 6
+    },
+    "rust_inline_test_fn_count": 0,
+    "unsafe_audit_errors": [],
+    "unsafe_audit_report": [
+      "bridge.rs: 1 unsafe occurrence(s) (documented libc::kill)",
+      "receipts.rs: 1 unsafe occurrence(s) (documented libc::kill)",
+      "sqlite.rs: 24 unsafe occurrence(s) (SQLite FFI)",
+      "total unsafe occurrences: 26"
+    ],
+    "missing_rust_files": []
+  },
+  "remaining_work": {
+    "oracle_python_files_total": 73,
+    "oracle_python_loc_total": 27155,
+    "kernel_verb_count_total": 65,
+    "in_scope_core_verb_count": 16,
+    "in_scope_plugin_verb_count": 5,
+    "remaining_verb_count_est": 44,
+    "remaining_verbs_est": [
+      "build_tool",
+      "context",
+      "investigate",
+      "impact",
+      "navigate",
+      "serve",
+      "guided_serve",
+      "math",
+      "review_changes",
+      "verify",
+      "recall",
+      "recall_lineage",
+      "mistakes",
+      "recall_tasks",
+      "recall_wiki",
+      "recall_recent",
+      "recall_fact",
+      "rerun",
+      "audit_security",
+      "audit_wiring",
+      "learn_skill",
+      "verify_skill",
+      "list_skills",
+      "get_skill",
+      "run_skill",
+      "audit_pair",
+      "adversarial_review",
+      "record_review",
+      "record_cheat",
+      "digest_failures",
+      "propose_edits",
+      "recall_rules",
+      "rule_outcome",
+      "settle_interventions",
+      "spawn",
+      "register_plugin",
+      "register_plugin_code",
+      "load_persisted_plugins",
+      "evolve_skill",
+      "evolve_plugin",
+      "compose_plugin",
+      "dream",
+      "scaffold",
+      "git_commit"
+    ],
+    "confidence": "medium-low: LOC per verb varies widely (some verbs wrap large plugins/daemons)",
+    "methodology_note": "Extrapolation based on actual oracle package file/LOC counts and VERBS registry size; not a schedule commitment. Dynamic plugin compilation, live atheneum/magellan/mirage/memoria/web/envoy/llmgrep services, LLM endpoints/router, daemon HTTP, CLI formatting, guards/hooks/worktrees and MechanicalTaskLedger remain out-of-slice per README \u00a75 gaps.",
+    "top_risks": [
+      "G-03 dynamic plugin code execution/sandboxing is a new security design, not a port.",
+      "G-07 live external CLI/service integrations require host services and fixtures not in the slice.",
+      "G-09 Python float exponent formatting and wider Unicode/whitespace edge cases may surface in out-of-slice verbs."
+    ]
+  },
+  "failure_modes": [
+    "missing executable (C04 receipts_run_missing_exec, C21 verb_exec missing exe)",
+    "timeout/process-group kill + TIMEOUT marker (C03, C21)",
+    "corrupt/tampered/sequence-gap/linkage ledger journals (C13-C15)",
+    "audit FAIL / INCONCLUSIVE / claim failure / banned-pattern hits (C25-C28, C35)",
+    "plugin unknown plugin/verb errors and budget truncation (C29, C31)",
+    "plugin honest unavailable on non-git / missing repo path (C34)",
+    "context negative errors and rejected-thread isolation (C08, C10)",
+    "read saturation/cache/LRU and containment/symlink refusals (C18, C19)",
+    "bridge policy denials/quarantine/lifecycle are asserted in Rust bridge tests (G-11/D-04), not parity scenarios"
+  ],
+  "notes": [
+    "All feasible Rust measurements were collected with phase2/core-rs/target/debug/gkh-core-rs; any remaining pending fields carry an explicit reason in the JSON.",
+    "C16 (ledger_atheneum_stub) is a documented Phase 2 stretch case (README gap G-07) and is intentionally not in phase2/parity/scenarios; see phase2/parity/stretch/README.md.",
+    "Oracle scenarios are differential-pinned; C24's literal three same-span reads trigger hot-cache/saturation semantics in the oracle (documented in report notes), and C21 op7 has no shrinkable field at budget 1 so the oracle returns truncated=false.",
+    "C28 invalid scan_scope/claims validation cannot be a valid scenario because scenario.schema.json restricts scan_scope to diff/repo and claims to typed objects; covered by Rust unit tests per CASES.",
+    "Full grounded-kernel Python unittest suite contains host/fixture-dependent tests (e.g. missing local magellan DB) that fail independently of Phase 2; CI runs verified standalone relevant modules plus 19/19 conformance."
+  ]
+}

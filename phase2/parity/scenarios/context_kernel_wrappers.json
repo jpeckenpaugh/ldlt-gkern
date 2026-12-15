@@ -1,0 +1,70 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "context_kernel_wrappers",
+  "description": "C11 Kernel thread wrappers and default archive path",
+  "session": {},
+  "fixture": {},
+  "operations": [
+    {
+      "op": "verb_open_thread",
+      "args": {
+        "thread_id": "t1",
+        "title": "Kernel wrapper thread",
+        "invariants": [
+          "i1"
+        ],
+        "budget": 400
+      }
+    },
+    {
+      "op": "context_add_node",
+      "args": {
+        "node_id": "n1",
+        "kind": "receipt",
+        "label": "audit node",
+        "payload": {
+          "exit_code": 0,
+          "blob": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        }
+      }
+    },
+    {
+      "op": "verb_compile_context",
+      "args": {
+        "max_tokens": 4096,
+        "budget": 400
+      }
+    },
+    {
+      "op": "verb_close_thread",
+      "args": {
+        "thread_id": "t1",
+        "summary": "done"
+      }
+    },
+    {
+      "op": "verb_recall_thread",
+      "args": {
+        "thread_id": "t1"
+      }
+    },
+    {
+      "op": "verb_recall_thread",
+      "args": {
+        "thread_id": "nope"
+      }
+    },
+    {
+      "op": "verb_inspect_node",
+      "args": {
+        "node_id": "n1"
+      }
+    },
+    {
+      "op": "verb_inspect_node",
+      "args": {
+        "node_id": "nope"
+      }
+    }
+  ]
+}

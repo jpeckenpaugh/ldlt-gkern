@@ -1,0 +1,194 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "full_vertical_slice_mixed",
+  "description": "C35 end-to-end mixed vertical slice across verbs, context, ledger, plugins and audit",
+  "session": {},
+  "fixture": {
+    "workspace_files": {
+      "pyproject.toml": "[project]\nname = \"demo\"\nversion = \"0.0.0\"\n",
+      "src/app.py": "def add(a, b):\n    return a + b\n",
+      "tests/test_app.py": "from app import add\nassert add(1, 2) == 3\n",
+      "README.md": "# Demo\n"
+    },
+    "bin_files": {
+      "uv": "#!/bin/sh\nprintf 'audit=%s\\n' \"${GKH_IN_AUDIT-unset}\"\nprintf '1 passed\\n'\nexit 0\n"
+    },
+    "git": {
+      "init": true,
+      "branch": "main",
+      "commit_message": "initial fixture",
+      "user_name": "GKH Parity",
+      "user_email": "parity@example.invalid",
+      "author_date": "2026-01-01T00:00:00+00:00",
+      "committer_date": "2026-01-01T00:00:00+00:00",
+      "commit_all": true
+    }
+  },
+  "operations": [
+    {
+      "op": "verb_read",
+      "args": {
+        "path": "src/app.py"
+      }
+    },
+    {
+      "op": "verb_write",
+      "args": {
+        "path": "notes.txt",
+        "content": "note\n"
+      }
+    },
+    {
+      "op": "verb_patch",
+      "args": {
+        "path": "src/app.py",
+        "target": "return a + b",
+        "replacement": "return a + b + 0"
+      }
+    },
+    {
+      "op": "verb_edit",
+      "args": {
+        "path": "notes.txt",
+        "search": "note",
+        "replace": "NOTE"
+      }
+    },
+    {
+      "op": "verb_exec",
+      "args": {
+        "cmd": "printf hi"
+      }
+    },
+    {
+      "op": "verb_search",
+      "args": {
+        "pattern": "NOTE"
+      }
+    },
+    {
+      "op": "verb_status",
+      "args": {
+        "budget": 5000
+      }
+    },
+    {
+      "op": "context_set_root_invariants",
+      "args": {
+        "invariants": [
+          "keep receipts"
+        ]
+      }
+    },
+    {
+      "op": "verb_open_thread",
+      "args": {
+        "thread_id": "t1",
+        "title": "Mixed vertical slice"
+      }
+    },
+    {
+      "op": "context_add_node",
+      "args": {
+        "node_id": "n1",
+        "kind": "receipt",
+        "label": "n1",
+        "payload": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "op": "context_compile",
+      "args": {
+        "max_tokens": 288
+      }
+    },
+    {
+      "op": "verb_close_thread",
+      "args": {
+        "thread_id": "t1",
+        "summary": "done"
+      }
+    },
+    {
+      "op": "context_recall_thread",
+      "args": {
+        "thread_id": "t1"
+      }
+    },
+    {
+      "op": "verb_compile_context",
+      "args": {
+        "max_tokens": 288
+      }
+    },
+    {
+      "op": "ledger_append",
+      "args": {
+        "session_id": "ws-session",
+        "kind": "verdict",
+        "verdict": "PASS",
+        "payload": {
+          "task": "mixed",
+          "n": 1
+        },
+        "receipts": []
+      }
+    },
+    {
+      "op": "ledger_verify",
+      "args": {
+        "session_id": "ws-session"
+      }
+    },
+    {
+      "op": "plugin_manifest",
+      "args": {
+        "plugin": "repomap"
+      }
+    },
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "repomap",
+        "verb": "map_repo",
+        "args": {
+          "path": "."
+        }
+      }
+    },
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "gitops",
+        "verb": "git_status",
+        "args": {}
+      }
+    },
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "ci",
+        "verb": "ci",
+        "args": {
+          "verify_cmd": "printf 'Ran 1 test in 0.001s\\nOK\\n'"
+        }
+      }
+    },
+    {
+      "op": "verb_audit_deliverables",
+      "args": {
+        "path": ".",
+        "claims": [
+          {
+            "command": "test -f notes.txt && printf present",
+            "expected_substring": "present"
+          }
+        ],
+        "scan_scope": "diff",
+        "budget": 1200
+      }
+    }
+  ]
+}

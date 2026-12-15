@@ -1,0 +1,164 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "context_merge_export_roundtrip",
+  "description": "C09 context export, subthread merge cross-link, status fallback and compile",
+  "session": {},
+  "fixture": {},
+  "operations": [
+    {
+      "op": "context_set_root_invariants",
+      "args": {
+        "invariants": [
+          "inv1"
+        ]
+      }
+    },
+    {
+      "op": "context_open_thread",
+      "args": {
+        "thread_id": "t-parent",
+        "title": "Parent"
+      }
+    },
+    {
+      "op": "context_add_node",
+      "args": {
+        "node_id": "p1",
+        "kind": "decision",
+        "label": "parent lead"
+      }
+    },
+    {
+      "op": "context_open_thread",
+      "args": {
+        "thread_id": "t-child",
+        "title": "Child",
+        "invariants": [
+          "child inv"
+        ]
+      }
+    },
+    {
+      "op": "context_add_node",
+      "args": {
+        "node_id": "c1",
+        "kind": "action",
+        "label": "child lead",
+        "payload": {
+          "k": 1
+        }
+      }
+    },
+    {
+      "op": "context_add_node",
+      "args": {
+        "node_id": "c2",
+        "kind": "receipt",
+        "label": "child check",
+        "payload": {
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "op": "context_add_edge",
+      "args": {
+        "from_node": "c1",
+        "to_node": "c2",
+        "relation": "verifies",
+        "weight": 2.0
+      }
+    },
+    {
+      "op": "context_export_subthread",
+      "args": {
+        "thread_id": "t-parent"
+      }
+    },
+    {
+      "op": "context_export_subthread",
+      "args": {
+        "thread_id": "t-child"
+      }
+    },
+    {
+      "op": "context_merge_subthread",
+      "args": {
+        "subthread": {
+          "thread_id": "t-merged",
+          "title": "Merged sub",
+          "status": "RESOLVED",
+          "invariants": [
+            "merged inv"
+          ],
+          "node_ids": [
+            "m1",
+            "m2"
+          ],
+          "nodes": [
+            {
+              "node_id": "m1",
+              "kind": "decision",
+              "label": "merged decision",
+              "payload": {
+                "a": 1
+              },
+              "created_at": "2026-01-02T00:00:00+00:00"
+            },
+            {
+              "node_id": "m2",
+              "kind": "receipt",
+              "label": "merged receipt",
+              "payload": {
+                "exit_code": 0
+              },
+              "created_at": "2026-01-02T00:00:01+00:00"
+            }
+          ],
+          "edges": [
+            {
+              "from_node": "m1",
+              "to_node": "m2",
+              "relation": "subtask_of",
+              "weight": 1.0
+            }
+          ],
+          "summary": "merged summary",
+          "created_at": "2026-01-02T00:00:00+00:00",
+          "closed_at": "2026-01-02T00:01:00+00:00"
+        },
+        "parent_thread_id": "t-parent"
+      }
+    },
+    {
+      "op": "context_export_subthread",
+      "args": {
+        "thread_id": "t-merged"
+      }
+    },
+    {
+      "op": "context_merge_subthread",
+      "args": {
+        "subthread": {
+          "thread_id": "t-status-fallback",
+          "title": "Fallback sub",
+          "status": "BOGUS",
+          "invariants": [],
+          "node_ids": [],
+          "nodes": [],
+          "edges": [],
+          "summary": "fallback summary",
+          "created_at": "2026-01-02T00:02:00+00:00",
+          "closed_at": "2026-01-02T00:03:00+00:00"
+        },
+        "parent_thread_id": null
+      }
+    },
+    {
+      "op": "context_compile",
+      "args": {
+        "max_tokens": 4096
+      }
+    }
+  ]
+}

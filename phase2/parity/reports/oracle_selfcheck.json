@@ -1,0 +1,1002 @@
+{
+  "schema_version": "gkh-oracle-selfcheck/1.0",
+  "generated_at": "2026-12-15T01:15:32.363094+00:00",
+  "oracle_python": "/Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python",
+  "oracle_runner": "/Users/jarad/git/ldlt-gkern/phase2/parity/oracle_runner.py",
+  "scenario_dir": "/Users/jarad/git/ldlt-gkern/phase2/parity/scenarios",
+  "summary": {
+    "total": 34,
+    "passed": 34,
+    "failed": 0
+  },
+  "scenarios": [
+    {
+      "id": "context_archive_rejected_recall_inspect",
+      "file": "phase2/parity/scenarios/context_archive_rejected_recall_inspect.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 6,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "0260ded991fc7156c3c053f2d9125a203408f35b7664bec338b5d50bc00d620d",
+      "normalized_bytes": 2367,
+      "diff_points": 100,
+      "normalized_placeholders": {
+        "<TMP>": 2,
+        "<TIMESTAMP>": 11
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "context_compile_full_vs_pruned",
+      "file": "phase2/parity/scenarios/context_compile_full_vs_pruned.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 12,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "22bdce0036e89b9565e64a809ad61a7f22f2e2eb10f66bf742b278af58291b42",
+      "normalized_bytes": 12151,
+      "diff_points": 184,
+      "normalized_placeholders": {
+        "<TMP>": 2,
+        "<TIMESTAMP>": 16
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "context_kernel_wrappers",
+      "file": "phase2/parity/scenarios/context_kernel_wrappers.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 8,
+      "operation_errors": 1,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "61b4cd61120f1e6d94c4a2ffcc8f5afe8e75e775ee4b3872ac3480cd85d59a1a",
+      "normalized_bytes": 9992,
+      "diff_points": 169,
+      "normalized_placeholders": {
+        "<TMP>": 10,
+        "<TIMESTAMP>": 12
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "context_merge_export_roundtrip",
+      "file": "phase2/parity/scenarios/context_merge_export_roundtrip.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 13,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "7761f74239259f7ac964f6fc0452051319c6eb3dcdb0a34d9a24408edbddb0be",
+      "normalized_bytes": 4113,
+      "diff_points": 164,
+      "normalized_placeholders": {
+        "<TMP>": 2,
+        "<TIMESTAMP>": 18
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "context_negative_errors",
+      "file": "phase2/parity/scenarios/context_negative_errors.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 10,
+      "operation_errors": 8,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "aa0c7103c626c52263e91b51b949e8c7e88c80257592e9db5a4c36974c2b4bac",
+      "normalized_bytes": 1827,
+      "diff_points": 61,
+      "normalized_placeholders": {
+        "<TMP>": 2,
+        "<TIMESTAMP>": 1
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "full_vertical_slice_mixed",
+      "file": "phase2/parity/scenarios/full_vertical_slice_mixed.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 21,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 12,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {
+          "ws-session.jsonl": {
+            "entries": 1,
+            "sequence_ok": true,
+            "linkage_ok": true,
+            "hash_ok": true,
+            "digest_ok": null,
+            "digest_checked": 0,
+            "chain_ok": true
+          }
+        },
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "0a6d43b9e7ec7c638102fefc24e621506838e2d567e5dcd9afe61b60d977e356",
+      "normalized_bytes": 29912,
+      "diff_points": 778,
+      "normalized_placeholders": {
+        "<TMP>": 55,
+        "<TIMESTAMP>": 39,
+        "<DURATION>": 12,
+        "<SHA256>": 12,
+        "<EPOCH_MS>": 3,
+        "<ENTRY_HASH>": 2
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "ledger_append_verify_local_first_digest",
+      "file": "phase2/parity/scenarios/ledger_append_verify_local_first_digest.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 4,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {
+          "conf_session.jsonl": {
+            "entries": 2,
+            "sequence_ok": true,
+            "linkage_ok": true,
+            "hash_ok": true,
+            "digest_ok": true,
+            "digest_checked": 1,
+            "chain_ok": true
+          }
+        },
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "d6c59cbce00bfc6bab837a4e45115546046335d32c89594475c080d5ba7640e7",
+      "normalized_bytes": 24463,
+      "diff_points": 120,
+      "normalized_placeholders": {
+        "<TMP>": 13,
+        "<TIMESTAMP>": 8,
+        "<ENTRY_HASH>": 4
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "ledger_corrupt_gap_linkage",
+      "file": "phase2/parity/scenarios/ledger_corrupt_gap_linkage.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 8,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {
+          "corrupt_session.jsonl": {
+            "entries": 1,
+            "sequence_ok": false,
+            "linkage_ok": false,
+            "hash_ok": false,
+            "digest_ok": null,
+            "digest_checked": 0,
+            "chain_ok": false
+          },
+          "gap_session.jsonl": {
+            "entries": 2,
+            "sequence_ok": false,
+            "linkage_ok": true,
+            "hash_ok": true,
+            "digest_ok": null,
+            "digest_checked": 0,
+            "chain_ok": false
+          },
+          "hash_session.jsonl": {
+            "entries": 2,
+            "sequence_ok": true,
+            "linkage_ok": true,
+            "hash_ok": false,
+            "digest_ok": null,
+            "digest_checked": 0,
+            "chain_ok": false
+          },
+          "link_session.jsonl": {
+            "entries": 2,
+            "sequence_ok": true,
+            "linkage_ok": false,
+            "hash_ok": true,
+            "digest_ok": null,
+            "digest_checked": 0,
+            "chain_ok": false
+          }
+        },
+        "all_chain_ok": false
+      },
+      "normalized_sha256": "d9c7526e816e78a997549b12a2749dbc852e6bf48342e8bd24ad169cfe8fe5c1",
+      "normalized_bytes": 8722,
+      "diff_points": 262,
+      "normalized_placeholders": {
+        "<TMP>": 16,
+        "<TIMESTAMP>": 18,
+        "<JSON_ERROR>": 2,
+        "<ENTRY_HASH>": 12
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "ledger_hash_contract",
+      "file": "phase2/parity/scenarios/ledger_hash_contract.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 4,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "26e358096d06564e92d79e146aed30d386f9fbdb905533c94b261e29ed1b1e61",
+      "normalized_bytes": 822,
+      "diff_points": 25,
+      "normalized_placeholders": {
+        "<TMP>": 2
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "ledger_tamper_verify",
+      "file": "phase2/parity/scenarios/ledger_tamper_verify.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 5,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {
+          "tamper.jsonl": {
+            "entries": 2,
+            "sequence_ok": true,
+            "linkage_ok": true,
+            "hash_ok": false,
+            "digest_ok": null,
+            "digest_checked": 0,
+            "chain_ok": false
+          }
+        },
+        "all_chain_ok": false
+      },
+      "normalized_sha256": "65998cec1f379131d30e92dfc41b6917b8ac43c3e17c858b39b481a9d43bcbae",
+      "normalized_bytes": 4749,
+      "diff_points": 130,
+      "normalized_placeholders": {
+        "<TMP>": 12,
+        "<TIMESTAMP>": 8,
+        "<ENTRY_HASH>": 4
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "plugin_ci_pass_fail_logs",
+      "file": "phase2/parity/scenarios/plugin_ci_pass_fail_logs.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 2,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 2,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "f8c0356d03f79bd7640533493b0be066fb709e36480a370b69a78013a8614d28",
+      "normalized_bytes": 3987,
+      "diff_points": 92,
+      "normalized_placeholders": {
+        "<TMP>": 14,
+        "<EPOCH_MS>": 6,
+        "<TIMESTAMP>": 4,
+        "<DURATION>": 2,
+        "<SHA256>": 2
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "plugin_errors_and_isolation",
+      "file": "phase2/parity/scenarios/plugin_errors_and_isolation.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 3,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 1,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "e2b82669417f08e14bca72200b8c24029e49d10f314162e977bf66435ad7aa59",
+      "normalized_bytes": 8288,
+      "diff_points": 160,
+      "normalized_placeholders": {
+        "<TMP>": 16,
+        "<TIMESTAMP>": 4,
+        "<DURATION>": 1,
+        "<SHA256>": 1
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "plugin_gitops_negative_budget_errors",
+      "file": "phase2/parity/scenarios/plugin_gitops_negative_budget_errors.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 4,
+      "operation_errors": 2,
+      "seal_validation": {
+        "checked_hashes": 2,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "5ee5ebe3e4dea6bd2c7237c29443e13b6f97242aebd8d8ea38e460e77fb152b0",
+      "normalized_bytes": 3978,
+      "diff_points": 88,
+      "normalized_placeholders": {
+        "<TMP>": 10,
+        "<TIMESTAMP>": 4,
+        "<DURATION>": 2,
+        "<SHA256>": 2
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "plugin_gitops_parity",
+      "file": "phase2/parity/scenarios/plugin_gitops_parity.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 8,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 7,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "34918338965ffbd7200739d77118276293961a82833e805c10c5d9b20c3f4ce4",
+      "normalized_bytes": 8420,
+      "diff_points": 270,
+      "normalized_placeholders": {
+        "<TMP>": 32,
+        "<TIMESTAMP>": 16,
+        "<DURATION>": 7,
+        "<SHA256>": 7
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "plugin_listing_manifest_parity",
+      "file": "phase2/parity/scenarios/plugin_listing_manifest_parity.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 7,
+      "operation_errors": 1,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "52000aacd8c7fb9ffadb91e6e8e8ae8862989de63d499c811d2e7d62e3461dc7",
+      "normalized_bytes": 18533,
+      "diff_points": 283,
+      "normalized_placeholders": {
+        "<TMP>": 13,
+        "<TIMESTAMP>": 3
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "plugin_repomap_map_repo",
+      "file": "phase2/parity/scenarios/plugin_repomap_map_repo.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 1,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 3,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "82d7dce37d8895d4a862dc4e56b3b8d2671125d59ff58895b224e0502ab418c8",
+      "normalized_bytes": 3914,
+      "diff_points": 106,
+      "normalized_placeholders": {
+        "<TMP>": 11,
+        "<TIMESTAMP>": 4,
+        "<DURATION>": 3,
+        "<SHA256>": 3
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "receipts_run_missing_exec",
+      "file": "phase2/parity/scenarios/receipts_run_missing_exec.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 3,
+      "operation_errors": 3,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "d829862ea564224ee004a0c1fc5acad5821a32ad4cae0c0e9274253067695842",
+      "normalized_bytes": 1230,
+      "diff_points": 24,
+      "normalized_placeholders": {
+        "<TMP>": 2,
+        "<OS_ERROR>": 3
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "receipts_run_success_stdin_exit",
+      "file": "phase2/parity/scenarios/receipts_run_success_stdin_exit.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 4,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 4,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "ab4bf1410afe0132609c65a671ce1410adbaecf7077e5a07f32f30fcbf26d360",
+      "normalized_bytes": 1781,
+      "diff_points": 81,
+      "normalized_placeholders": {
+        "<TMP>": 6,
+        "<TIMESTAMP>": 4,
+        "<DURATION>": 4,
+        "<SHA256>": 4
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "receipts_run_timeout",
+      "file": "phase2/parity/scenarios/receipts_run_timeout.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 1,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 1,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "7c0c1e18743ece1bf592bd3a8c91a0d86523e7ac47818486a2b03e0e991db5cb",
+      "normalized_bytes": 743,
+      "diff_points": 27,
+      "normalized_placeholders": {
+        "<TMP>": 3,
+        "<TIMESTAMP>": 1,
+        "<DURATION>": 1,
+        "<SHA256>": 1
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "receipts_seal_chain",
+      "file": "phase2/parity/scenarios/receipts_seal_chain.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 3,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 3,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "c4bde17065c79f1b8f98e9705add0099c31bf88e6e46d9469f3bdc36d993069d",
+      "normalized_bytes": 2450,
+      "diff_points": 105,
+      "normalized_placeholders": {
+        "<TMP>": 2,
+        "<TIMESTAMP>": 6,
+        "<DURATION>": 3,
+        "<SHA256>": 4
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "responses_budget_truncation",
+      "file": "phase2/parity/scenarios/responses_budget_truncation.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 6,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "3e42b1f865d53600c58465758fe34e7ef30c0983d1dcda3a028d43fde2558884",
+      "normalized_bytes": 9538,
+      "diff_points": 146,
+      "normalized_placeholders": {
+        "<TMP>": 8,
+        "<TIMESTAMP>": 7
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "responses_provenance_validation",
+      "file": "phase2/parity/scenarios/responses_provenance_validation.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 5,
+      "operation_errors": 3,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "97f8f5aeb7221c3d389615a993a52b7d248a9ba9c417ba01707172c2fe2bad6b",
+      "normalized_bytes": 1397,
+      "diff_points": 47,
+      "normalized_placeholders": {
+        "<TMP>": 2,
+        "<TIMESTAMP>": 2
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "verb_audit_banned_fail_and_diff_scope",
+      "file": "phase2/parity/scenarios/verb_audit_banned_fail_and_diff_scope.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 5,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 6,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "e2837e0015b220321a123c3a00136c407e7fb6e2e37408ee5bd789fd535ba8d7",
+      "normalized_bytes": 11993,
+      "diff_points": 269,
+      "normalized_placeholders": {
+        "<TMP>": 27,
+        "<TIMESTAMP>": 13,
+        "<DURATION>": 6,
+        "<SHA256>": 6
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "verb_audit_inconclusive_and_validation",
+      "file": "phase2/parity/scenarios/verb_audit_inconclusive_and_validation.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 2,
+      "operation_errors": 1,
+      "seal_validation": {
+        "checked_hashes": 1,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "ec597b9466d766522c40f0bfcee6f28a9af8d445ecc7010e1854073d176ca1ce",
+      "normalized_bytes": 3157,
+      "diff_points": 58,
+      "normalized_placeholders": {
+        "<TMP>": 9,
+        "<TIMESTAMP>": 2,
+        "<DURATION>": 1,
+        "<SHA256>": 1
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "verb_audit_pass_claims",
+      "file": "phase2/parity/scenarios/verb_audit_pass_claims.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 1,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 2,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "5b15de22674fac263cdb4d498fcf408813492dfc18dd2921ed780784f5533da3",
+      "normalized_bytes": 4302,
+      "diff_points": 91,
+      "normalized_placeholders": {
+        "<TMP>": 7,
+        "<TIMESTAMP>": 3,
+        "<DURATION>": 2,
+        "<SHA256>": 2
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "verb_audit_test_fail_claims",
+      "file": "phase2/parity/scenarios/verb_audit_test_fail_claims.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 1,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 3,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "0eae7c2a7dd066abfa0072f326abbc42c6489d498e66dab521473f1e1dd35785",
+      "normalized_bytes": 5381,
+      "diff_points": 114,
+      "normalized_placeholders": {
+        "<TMP>": 8,
+        "<TIMESTAMP>": 4,
+        "<DURATION>": 3,
+        "<SHA256>": 3
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "verb_exec_string_array_timeout_tail",
+      "file": "phase2/parity/scenarios/verb_exec_string_array_timeout_tail.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 7,
+      "operation_errors": 1,
+      "seal_validation": {
+        "checked_hashes": 6,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "3a98160c3858339894075b66983e9016d755d42220d52ff0fc3fbdca5c8a70f8",
+      "normalized_bytes": 10905,
+      "diff_points": 214,
+      "normalized_placeholders": {
+        "<TMP>": 14,
+        "<TIMESTAMP>": 12,
+        "<DURATION>": 6,
+        "<SHA256>": 6,
+        "<OS_ERROR>": 1
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "verb_patch_edit_fuzzy_hints",
+      "file": "phase2/parity/scenarios/verb_patch_edit_fuzzy_hints.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 6,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "1f3757215cb933cd96144ac9d130fe3e0c6e788858e7bb324a6c15ecee191852",
+      "normalized_bytes": 5326,
+      "diff_points": 167,
+      "normalized_placeholders": {
+        "<TMP>": 12,
+        "<TIMESTAMP>": 10
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "verb_read_budget_truncation",
+      "file": "phase2/parity/scenarios/verb_read_budget_truncation.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 3,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "7191f5877d0c0bcfdffbb9f49a7b076cdfbe8f6e76c7f2f6259da825aa7ecc8f",
+      "normalized_bytes": 5787,
+      "diff_points": 99,
+      "normalized_placeholders": {
+        "<TMP>": 6,
+        "<TIMESTAMP>": 4
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "verb_read_cache_saturation_negative",
+      "file": "phase2/parity/scenarios/verb_read_cache_saturation_negative.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 34,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "f1f87d3c93a685287e047619714002f593b2df404c809fbf58d895a2f7c66b03",
+      "normalized_bytes": 44515,
+      "diff_points": 1069,
+      "normalized_placeholders": {
+        "<TMP>": 56,
+        "<TIMESTAMP>": 54
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "verb_read_write_patch_edit_success",
+      "file": "phase2/parity/scenarios/verb_read_write_patch_edit_success.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 7,
+      "operation_errors": 1,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "1dfa8710f24532110b8954b7557ee43a5a3b44a0dd7d7fe430fc5ad83cff824d",
+      "normalized_bytes": 6339,
+      "diff_points": 219,
+      "normalized_placeholders": {
+        "<TMP>": 14,
+        "<TIMESTAMP>": 12
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "verb_search_hits_misses_saturation",
+      "file": "phase2/parity/scenarios/verb_search_hits_misses_saturation.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 7,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 6,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "d62fc8ba4a509caccf6ff32ce3e1793f7d22003318b94bc049e95cc5776a47db",
+      "normalized_bytes": 10869,
+      "diff_points": 365,
+      "normalized_placeholders": {
+        "<TMP>": 15,
+        "<TIMESTAMP>": 13,
+        "<DURATION>": 6,
+        "<SHA256>": 6
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "verb_status_contract",
+      "file": "phase2/parity/scenarios/verb_status_contract.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 2,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "b7a4554582b443c4840b91fd66032e784b7331c82287fafcb7849c1872b95249",
+      "normalized_bytes": 10297,
+      "diff_points": 143,
+      "normalized_placeholders": {
+        "<TMP>": 10,
+        "<TIMESTAMP>": 2
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "id": "verb_write_patch_edit_negative_containment",
+      "file": "phase2/parity/scenarios/verb_write_patch_edit_negative_containment.json",
+      "exit_code": 0,
+      "scenario_schema_valid": true,
+      "result_schema_valid": true,
+      "operations": 16,
+      "operation_errors": 0,
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "journals": {},
+        "all_chain_ok": true
+      },
+      "normalized_sha256": "e3953621c5f001c7182f2a69df9f3161b582e1729a978a2557a13b3384c3a058",
+      "normalized_bytes": 13797,
+      "diff_points": 323,
+      "normalized_placeholders": {
+        "<TMP>": 26,
+        "<TIMESTAMP>": 18
+      },
+      "error": null,
+      "passed": true
+    }
+  ]
+}

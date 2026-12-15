@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gkh.local/phase2/schemas/plugin-bridge.schema.json",
+  "title": "GKH Phase 2 plugin host bridge message",
+  "description": "One JSON-RPC 2.0 object per line (NDJSON) on plugin_host.py stdio. Bidirectional: Rust core sends list_plugins/manifest/invoke/shutdown; plugin_host sends host.exec callbacks while an invoke is in flight.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["jsonrpc"],
+  "properties": {
+    "jsonrpc": {"const": "2.0"},
+    "id": {"type": ["string", "integer", "null"]},
+    "method": {"type": "string", "enum": ["list_plugins", "manifest", "invoke", "shutdown", "host.exec"]},
+    "params": {"type": "object"},
+    "result": {"type": "object"},
+    "error": {"$ref": "#/$defs/rpcError"}
+  },
+  "oneOf": [
+    {
+      "required": ["id", "method", "params"],
+      "not": {"required": ["result"]}
+    },
+    {
+      "required": ["id", "result"],
+      "not": {"required": ["method"]}
+    },
+    {
+      "required": ["id", "error"],
+      "not": {"required": ["method"]}
+    }
+  ],
+  "$defs": {
+    "rpcError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": {"type": "integer"},
+        "message": {"type": "string"},
+        "data": {}
+      }
+    }
+  }
+}

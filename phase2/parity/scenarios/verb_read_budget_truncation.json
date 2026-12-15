@@ -1,0 +1,34 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "verb_read_budget_truncation",
+  "description": "C24 read budget truncation at 60/5/1200 and disk content unchanged",
+  "session": {},
+  "fixture": {
+    "workspace_files": {
+      "long.txt": "line-1-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-2-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-3-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-4-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-5-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-6-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-7-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-8-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-9-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-10-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-11-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-12-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-13-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-14-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-15-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-16-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-17-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-18-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-19-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-20-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-21-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-22-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-23-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-24-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-25-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-26-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-27-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-28-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-29-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-30-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-31-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-32-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-33-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-34-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-35-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-36-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-37-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-38-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-39-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-40-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-41-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-42-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-43-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-44-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-45-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-46-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-47-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-48-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-49-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-50-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-51-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-52-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-53-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-54-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-55-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-56-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-57-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-58-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-59-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-60-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-61-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-62-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-63-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-64-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-65-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-66-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-67-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-68-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-69-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-70-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-71-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-72-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-73-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-74-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-75-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-76-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-77-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-78-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-79-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-80-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-81-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-82-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-83-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-84-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-85-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-86-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-87-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-88-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-89-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-90-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-91-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-92-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-93-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-94-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-95-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-96-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-97-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-98-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-99-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nline-100-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+    }
+  },
+  "operations": [
+    {
+      "op": "verb_read",
+      "args": {
+        "path": "long.txt",
+        "budget": 60
+      }
+    },
+    {
+      "op": "verb_read",
+      "args": {
+        "path": "long.txt",
+        "budget": 5
+      }
+    },
+    {
+      "op": "verb_read",
+      "args": {
+        "path": "long.txt",
+        "budget": 1200
+      }
+    }
+  ]
+}

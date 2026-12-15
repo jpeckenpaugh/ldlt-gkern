@@ -1,0 +1,66 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "verb_search_hits_misses_saturation",
+  "description": "C22 search includes/excludes, zero matches, saturation and context lines",
+  "session": {},
+  "fixture": {
+    "workspace_files": {
+      "src/hit.py": "ALPHA = 1\nneedle_here = 'ALPHA'\n",
+      "src/other.py": "nothing = 2\n",
+      "tests/test_hit.py": "needle_here\n",
+      "ignored.txt": "needle_here\n",
+      "doc.md": "needle_here doc\n"
+    }
+  },
+  "operations": [
+    {
+      "op": "verb_search",
+      "args": {
+        "pattern": "needle_here",
+        "path": "."
+      }
+    },
+    {
+      "op": "verb_search",
+      "args": {
+        "pattern": "needle_here",
+        "path": "tests"
+      }
+    },
+    {
+      "op": "verb_search",
+      "args": {
+        "pattern": "needle_here",
+        "path": ".",
+        "include_tests": true
+      }
+    },
+    {
+      "op": "verb_search",
+      "args": {
+        "pattern": "no_such_symbol_xyz"
+      }
+    },
+    {
+      "op": "verb_search",
+      "args": {
+        "pattern": "needle_here",
+        "path": "."
+      }
+    },
+    {
+      "op": "verb_search",
+      "args": {
+        "pattern": "ALPHA",
+        "path": "src",
+        "context_lines": 1
+      }
+    },
+    {
+      "op": "verb_search",
+      "args": {
+        "pattern": "needle_here = 'ALPHA'"
+      }
+    }
+  ]
+}

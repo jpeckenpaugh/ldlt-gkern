@@ -1,0 +1,39 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "plugin_ci_pass_fail_logs",
+  "description": "C33 ci plugin pass and fail digests, log files under isolated HOME and broker receipts",
+  "session": {},
+  "fixture": {
+    "workspace_files": {
+      "pyproject.toml": "[project]\nname = \"demo\"\n"
+    },
+    "workspace_dirs": [
+      "failpkg"
+    ]
+  },
+  "operations": [
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "ci",
+        "verb": "ci",
+        "args": {
+          "verify_cmd": "printf 'Ran 2 tests in 0.001s\\nOK\\n'"
+        },
+        "budget": 600
+      }
+    },
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "ci",
+        "verb": "ci",
+        "args": {
+          "path": "failpkg",
+          "verify_cmd": "printf 'FAIL: test_a\\nRan 2 tests in 0.002s\\nFAILED (failures=1)\\n'; exit 1"
+        },
+        "budget": 600
+      }
+    }
+  ]
+}

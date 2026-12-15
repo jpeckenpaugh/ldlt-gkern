@@ -1,0 +1,116 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "context_compile_full_vs_pruned",
+  "description": "C07 compile full L2 vs pruned L0, export, close archive and post-close compile",
+  "session": {},
+  "fixture": {},
+  "operations": [
+    {
+      "op": "context_set_root_invariants",
+      "args": {
+        "invariants": [
+          "Never fabricate receipts",
+          "Keep edits inside workspace"
+        ]
+      }
+    },
+    {
+      "op": "context_open_thread",
+      "args": {
+        "thread_id": "t-budget",
+        "title": "Budget compiler investigation",
+        "invariants": [
+          "Tier 0 invariants are non-negotiable"
+        ]
+      }
+    },
+    {
+      "op": "context_add_node",
+      "args": {
+        "node_id": "n1",
+        "kind": "symbol",
+        "label": "ContextGraph.compile_context",
+        "payload": {
+          "file": "context_graph.py",
+          "line": 590
+        }
+      }
+    },
+    {
+      "op": "context_add_node",
+      "args": {
+        "node_id": "n2",
+        "kind": "receipt",
+        "label": "pytest tests/test_context_graph.py",
+        "payload": {
+          "exit_code": 0,
+          "stdout": "OK zzz...(long)zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+        }
+      }
+    },
+    {
+      "op": "context_add_node",
+      "args": {
+        "node_id": "n3",
+        "kind": "decision",
+        "label": "Use L0 cards when Tier 2 exceeds budget",
+        "payload": {
+          "reason": "deterministic pruning"
+        }
+      }
+    },
+    {
+      "op": "context_add_node",
+      "args": {
+        "node_id": "n4",
+        "kind": "receipt",
+        "label": "audit pass",
+        "payload": {
+          "exit_code": 0,
+          "stdout": "wwww...(long)wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+        }
+      }
+    },
+    {
+      "op": "context_add_edge",
+      "args": {
+        "from_node": "n3",
+        "to_node": "n1",
+        "relation": "modifies",
+        "weight": 1.0
+      }
+    },
+    {
+      "op": "context_compile",
+      "args": {
+        "max_tokens": 4096
+      }
+    },
+    {
+      "op": "context_compile",
+      "args": {
+        "max_tokens": 100
+      }
+    },
+    {
+      "op": "context_export_subthread",
+      "args": {
+        "thread_id": "t-budget"
+      }
+    },
+    {
+      "op": "context_close_thread",
+      "args": {
+        "thread_id": "t-budget",
+        "summary": "Verified budget pruning and archive round-trip",
+        "archive_db": ".gkh/archive.db"
+      }
+    },
+    {
+      "op": "context_compile",
+      "args": {
+        "max_tokens": 4096
+      }
+    }
+  ]
+}

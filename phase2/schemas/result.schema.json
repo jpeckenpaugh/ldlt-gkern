@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gkh.local/phase2/schemas/result.schema.json",
+  "title": "GKH Phase 2 raw scenario result",
+  "description": "Raw (unnormalized) result emitted by phase2/parity/oracle_runner.py and `gkh-core-rs run-scenario`. Timestamps, temp paths, duration_ms and receipt hashes are real values; phase2/parity/run_parity.py validates seals and normalizes before diffing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "scenario_id", "session", "operations", "snapshot"],
+  "properties": {
+    "schema_version": {"const": "gkh-result/1.0"},
+    "scenario_id": {"type": "string"},
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workspace_name", "project", "session_id", "cwd", "atheneum_db", "git_head"],
+      "properties": {
+        "workspace_name": {"type": "string"},
+        "project": {"type": "string"},
+        "session_id": {"type": "string"},
+        "cwd": {"type": "string"},
+        "atheneum_db": {"type": "string"},
+        "git_head": {"type": ["string", "null"]}
+      }
+    },
+    "operations": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/operationResult"}
+    },
+    "snapshot": {"$ref": "#/$defs/snapshot"}
+  },
+  "$defs": {
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["argv", "cwd", "returncode", "stdout", "stderr", "started_at", "duration_ms", "timed_out", "stdin", "sha256", "prev_sha256"],
+      "properties": {
+        "argv": {"type": "array", "items": {"type": "string"}},
+        "cwd": {"type": "string"},
+        "returncode": {"type": "integer"},
+        "stdout": {"type": "string"},
+        "stderr": {"type": "string"},
+        "started_at": {"type": "string"},
+        "duration_ms": {"type": "integer", "minimum": 0},
+        "timed_out": {"type": "boolean"},
+        "stdin": {"type": "string"},
+        "sha256": {"type": "string"},
+        "prev_sha256": {"type": "string"}
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verb", "payload", "token_estimate", "estimate_method", "budget", "truncated", "provenance"],
+      "properties": {
+        "verb": {"type": "string"},
+        "payload": {"type": "object"},
+        "token_estimate": {"type": "integer"},
+        "estimate_method": {"const": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate"},
+        "budget": {"type": "integer"},
+        "truncated": {"type": "boolean"},
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["commands", "timestamp", "dbs", "git_head"],
+          "properties": {
+            "commands": {"type": "array", "items": {"$ref": "#/$defs/receipt"}},
+            "timestamp": {"type": "string"},
+            "dbs": {"type": "object", "additionalProperties": {"type": "string"}},
+            "git_head": {"type": ["string", "null"]}
+          }
+        }
+      }
+    },
+    "operationResult": {
+      "oneOf": [
+        {"$ref": "#/$defs/errorResult"},
+        {"$ref": "#/$defs/responseResult"},
+        {"$ref": "#/$defs/valueResult"}
+      ]
+    },
+    "errorResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "status", "error_type", "error_message"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"type": "string"},
+        "status": {"const": "error"},
+        "error_type": {"type": "string"},
+        "error_message": {"type": "string"}
+      }
+    },
+    "responseResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "status", "response", "response_ok", "response_repr", "response_str", "receipt_hash_validity"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"type": "string"},
+        "status": {"const": "ok"},
+        "response": {"$ref": "#/$defs/response"},
+        "response_ok": {"type": "boolean"},
+        "response_repr": {"type": "string"},
+        "response_str": {"type": "string"},
+        "receipt_hash_validity": {"type": "array", "items": {"type": ["boolean", "null"]}}
+      }
+    },
+    "valueResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "op", "status", "value"],
+      "properties": {
+        "id": {"type": ["string", "null"]},
+        "op": {"type": "string"},
+        "status": {"const": "ok"},
+        "value": {}
+      }
+    },
+    "fileEntry": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bytes", "sha256"],
+          "properties": {"bytes": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["symlink"],
+          "properties": {"symlink": {"type": "string"}}
+        }
+      ]
+    },
+    "homeFileEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bytes", "sha256", "text"],
+      "properties": {
+        "bytes": {"type": "integer", "minimum": 0},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "text": {"type": ["string", "null"]}
+      }
+    },
+    "archiveTable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "columns", "rows"],
+      "properties": {
+        "name": {"type": "string"},
+        "columns": {"type": "array", "items": {"type": "string"}},
+        "rows": {"type": "array", "items": {"type": "array"}}
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workspace_files", "sqlite_archives", "ledger_artifacts", "home_files", "temp_files", "workspace_git_head"],
+      "properties": {
+        "workspace_files": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/fileEntry"},
+          "description": "Workspace-relative paths of all regular files and symlinks, excluding .git/** and .gkh/**."
+        },
+        "sqlite_archives": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["tables"],
+            "properties": {
+              "tables": {"type": "array", "items": {"$ref": "#/$defs/archiveTable"}}
+            }
+          },
+          "description": "Workspace-relative path of each .db under .gkh -> logical table dump (threads_archive, thread_nodes_archive; see PARITY_CONTRACT.md)."
+        },
+        "ledger_artifacts": {
+          "type": "object",
+          "additionalProperties": {},
+          "description": "Path relative to .gkh/ledger -> parsed JSONL line array or parsed JSON object."
+        },
+        "home_files": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/homeFileEntry"},
+          "description": "Path relative to <TMP>/home -> file info; text is UTF-8 content if <= 65536 bytes and valid UTF-8, else null."
+        },
+        "temp_files": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["bytes", "sha256"],
+            "properties": {"bytes": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+          },
+          "description": "Paths relative to <TMP> for regular files directly outside workspace/home/tmp/bin (e.g. outside.txt)."
+        },
+        "workspace_git_head": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

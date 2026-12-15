@@ -1,0 +1,20 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "receipts_run_timeout",
+  "description": "C03 run_command timeout marker and sealed receipt",
+  "session": {},
+  "fixture": {},
+  "operations": [
+    {
+      "op": "receipt_run",
+      "args": {
+        "argv": [
+          "sh",
+          "-c",
+          "sleep 5"
+        ],
+        "timeout": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "plugin_listing_manifest_parity",
+  "description": "C29 plugin listing, manifest loading for gitops/repomap/ci and unknown plugin error",
+  "session": {},
+  "fixture": {},
+  "operations": [
+    {
+      "op": "verb_status",
+      "args": {
+        "budget": 5000
+      }
+    },
+    {
+      "op": "verb_list_plugins",
+      "args": {
+        "budget": 5000
+      }
+    },
+    {
+      "op": "plugin_manifest",
+      "args": {
+        "plugin": "gitops"
+      }
+    },
+    {
+      "op": "plugin_manifest",
+      "args": {
+        "plugin": "repomap"
+      }
+    },
+    {
+      "op": "plugin_manifest",
+      "args": {
+        "plugin": "ci"
+      }
+    },
+    {
+      "op": "plugin_manifest",
+      "args": {
+        "plugin": "no_such_plugin"
+      }
+    },
+    {
+      "op": "verb_status",
+      "args": {
+        "budget": 5000
+      }
+    }
+  ]
+}

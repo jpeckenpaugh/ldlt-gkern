@@ -1,0 +1,145 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "verb_write_patch_edit_negative_containment",
+  "description": "C19 write/patch/edit containment, symlinks, placeholders and exact errors",
+  "session": {},
+  "fixture": {
+    "workspace_files": {
+      "keep.txt": "x\n",
+      "hint.txt": "line1\nline2 with suffix\nline3\n"
+    },
+    "temp_files": {
+      "outside.txt": "outside\n"
+    },
+    "symlinks": {
+      "escape": "../outside.txt",
+      "inside_link": "keep.txt"
+    }
+  },
+  "operations": [
+    {
+      "op": "verb_write",
+      "args": {
+        "path": "../outside.txt",
+        "content": "pwn"
+      }
+    },
+    {
+      "op": "verb_write",
+      "args": {
+        "path": "escape",
+        "content": "pwn"
+      }
+    },
+    {
+      "op": "verb_write",
+      "args": {
+        "path": "inside_link",
+        "content": "new"
+      }
+    },
+    {
+      "op": "verb_write",
+      "args": {
+        "path": "keep.txt",
+        "content": "nope",
+        "overwrite": false
+      }
+    },
+    {
+      "op": "verb_write",
+      "args": {
+        "path": "sub/dir/new.txt",
+        "content": "created\n"
+      }
+    },
+    {
+      "op": "verb_patch",
+      "args": {
+        "path": "path",
+        "target": "a",
+        "replacement": "b"
+      }
+    },
+    {
+      "op": "verb_patch",
+      "args": {
+        "path": "FILE",
+        "target": "a",
+        "replacement": "b"
+      }
+    },
+    {
+      "op": "verb_patch",
+      "args": {
+        "path": "<path>",
+        "target": "a",
+        "replacement": "b"
+      }
+    },
+    {
+      "op": "verb_patch",
+      "args": {
+        "path": "keep.txt",
+        "target": "",
+        "replacement": "x"
+      }
+    },
+    {
+      "op": "verb_patch",
+      "args": {
+        "path": "keep.txt",
+        "target": "nope",
+        "replacement": ""
+      }
+    },
+    {
+      "op": "verb_patch",
+      "args": {
+        "path": "hint.txt",
+        "target": "line2\n",
+        "replacement": ""
+      }
+    },
+    {
+      "op": "verb_patch",
+      "args": {
+        "path": "missing.txt",
+        "target": "a",
+        "replacement": "b"
+      }
+    },
+    {
+      "op": "verb_patch",
+      "args": {
+        "path": "escape",
+        "target": "outside",
+        "replacement": "x"
+      }
+    },
+    {
+      "op": "verb_edit",
+      "args": {
+        "path": "keep.txt",
+        "search": "   ",
+        "replace": "x"
+      }
+    },
+    {
+      "op": "verb_edit",
+      "args": {
+        "path": "missing.txt",
+        "search": "x",
+        "replace": "y"
+      }
+    },
+    {
+      "op": "verb_edit",
+      "args": {
+        "path": "escape",
+        "search": "x",
+        "replace": "y"
+      }
+    }
+  ]
+}

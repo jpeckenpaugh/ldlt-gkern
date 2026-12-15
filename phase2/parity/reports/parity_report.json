@@ -1,0 +1,998 @@
+{
+  "schema_version": "gkh-parity-report/1.0",
+  "generated_at": "2026-12-15T01:11:09.065700+00:00",
+  "oracle_python": "/Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python",
+  "rust_bin": "/Users/jarad/git/ldlt-gkern/phase2/core-rs/target/debug/gkh-core-rs",
+  "summary": {
+    "total": 34,
+    "passed": 34,
+    "failed": 0,
+    "harness_errors": 0
+  },
+  "scenarios": [
+    {
+      "id": "context_archive_rejected_recall_inspect",
+      "file": "phase2/parity/scenarios/context_archive_rejected_recall_inspect.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "context_compile_full_vs_pruned",
+      "file": "phase2/parity/scenarios/context_compile_full_vs_pruned.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "context_kernel_wrappers",
+      "file": "phase2/parity/scenarios/context_kernel_wrappers.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "context_merge_export_roundtrip",
+      "file": "phase2/parity/scenarios/context_merge_export_roundtrip.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "context_negative_errors",
+      "file": "phase2/parity/scenarios/context_negative_errors.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "full_vertical_slice_mixed",
+      "file": "phase2/parity/scenarios/full_vertical_slice_mixed.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 24,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {
+            "ws-session.jsonl": {
+              "entries": 1,
+              "sequence_ok": true,
+              "linkage_ok": true,
+              "hash_ok": true,
+              "digest_ok": null,
+              "digest_checked": 0,
+              "chain_ok": true
+            }
+          },
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {
+            "ws-session.jsonl": {
+              "entries": 1,
+              "sequence_ok": true,
+              "linkage_ok": true,
+              "hash_ok": true,
+              "digest_ok": null,
+              "digest_checked": 0,
+              "chain_ok": true
+            }
+          },
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "ledger_append_verify_local_first_digest",
+      "file": "phase2/parity/scenarios/ledger_append_verify_local_first_digest.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {
+            "conf_session.jsonl": {
+              "entries": 2,
+              "sequence_ok": true,
+              "linkage_ok": true,
+              "hash_ok": true,
+              "digest_ok": true,
+              "digest_checked": 1,
+              "chain_ok": true
+            }
+          },
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {
+            "conf_session.jsonl": {
+              "entries": 2,
+              "sequence_ok": true,
+              "linkage_ok": true,
+              "hash_ok": true,
+              "digest_ok": true,
+              "digest_checked": 1,
+              "chain_ok": true
+            }
+          },
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "ledger_corrupt_gap_linkage",
+      "file": "phase2/parity/scenarios/ledger_corrupt_gap_linkage.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {
+            "corrupt_session.jsonl": {
+              "entries": 1,
+              "sequence_ok": false,
+              "linkage_ok": false,
+              "hash_ok": false,
+              "digest_ok": null,
+              "digest_checked": 0,
+              "chain_ok": false
+            },
+            "gap_session.jsonl": {
+              "entries": 2,
+              "sequence_ok": false,
+              "linkage_ok": true,
+              "hash_ok": true,
+              "digest_ok": null,
+              "digest_checked": 0,
+              "chain_ok": false
+            },
+            "hash_session.jsonl": {
+              "entries": 2,
+              "sequence_ok": true,
+              "linkage_ok": true,
+              "hash_ok": false,
+              "digest_ok": null,
+              "digest_checked": 0,
+              "chain_ok": false
+            },
+            "link_session.jsonl": {
+              "entries": 2,
+              "sequence_ok": true,
+              "linkage_ok": false,
+              "hash_ok": true,
+              "digest_ok": null,
+              "digest_checked": 0,
+              "chain_ok": false
+            }
+          },
+          "all_chain_ok": false
+        },
+        "rust": {
+          "journals": {
+            "corrupt_session.jsonl": {
+              "entries": 1,
+              "sequence_ok": false,
+              "linkage_ok": false,
+              "hash_ok": false,
+              "digest_ok": null,
+              "digest_checked": 0,
+              "chain_ok": false
+            },
+            "gap_session.jsonl": {
+              "entries": 2,
+              "sequence_ok": false,
+              "linkage_ok": true,
+              "hash_ok": true,
+              "digest_ok": null,
+              "digest_checked": 0,
+              "chain_ok": false
+            },
+            "hash_session.jsonl": {
+              "entries": 2,
+              "sequence_ok": true,
+              "linkage_ok": true,
+              "hash_ok": false,
+              "digest_ok": null,
+              "digest_checked": 0,
+              "chain_ok": false
+            },
+            "link_session.jsonl": {
+              "entries": 2,
+              "sequence_ok": true,
+              "linkage_ok": false,
+              "hash_ok": true,
+              "digest_ok": null,
+              "digest_checked": 0,
+              "chain_ok": false
+            }
+          },
+          "all_chain_ok": false
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "ledger_hash_contract",
+      "file": "phase2/parity/scenarios/ledger_hash_contract.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "ledger_tamper_verify",
+      "file": "phase2/parity/scenarios/ledger_tamper_verify.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {
+            "tamper.jsonl": {
+              "entries": 2,
+              "sequence_ok": true,
+              "linkage_ok": true,
+              "hash_ok": false,
+              "digest_ok": null,
+              "digest_checked": 0,
+              "chain_ok": false
+            }
+          },
+          "all_chain_ok": false
+        },
+        "rust": {
+          "journals": {
+            "tamper.jsonl": {
+              "entries": 2,
+              "sequence_ok": true,
+              "linkage_ok": true,
+              "hash_ok": false,
+              "digest_ok": null,
+              "digest_checked": 0,
+              "chain_ok": false
+            }
+          },
+          "all_chain_ok": false
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "plugin_ci_pass_fail_logs",
+      "file": "phase2/parity/scenarios/plugin_ci_pass_fail_logs.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 4,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "plugin_errors_and_isolation",
+      "file": "phase2/parity/scenarios/plugin_errors_and_isolation.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 2,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "plugin_gitops_negative_budget_errors",
+      "file": "phase2/parity/scenarios/plugin_gitops_negative_budget_errors.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 4,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "plugin_gitops_parity",
+      "file": "phase2/parity/scenarios/plugin_gitops_parity.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 14,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "plugin_listing_manifest_parity",
+      "file": "phase2/parity/scenarios/plugin_listing_manifest_parity.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "plugin_repomap_map_repo",
+      "file": "phase2/parity/scenarios/plugin_repomap_map_repo.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 6,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "receipts_run_missing_exec",
+      "file": "phase2/parity/scenarios/receipts_run_missing_exec.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "receipts_run_success_stdin_exit",
+      "file": "phase2/parity/scenarios/receipts_run_success_stdin_exit.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 8,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "receipts_run_timeout",
+      "file": "phase2/parity/scenarios/receipts_run_timeout.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 2,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "receipts_seal_chain",
+      "file": "phase2/parity/scenarios/receipts_seal_chain.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 6,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "responses_budget_truncation",
+      "file": "phase2/parity/scenarios/responses_budget_truncation.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "responses_provenance_validation",
+      "file": "phase2/parity/scenarios/responses_provenance_validation.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "verb_audit_banned_fail_and_diff_scope",
+      "file": "phase2/parity/scenarios/verb_audit_banned_fail_and_diff_scope.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 12,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "verb_audit_inconclusive_and_validation",
+      "file": "phase2/parity/scenarios/verb_audit_inconclusive_and_validation.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 2,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "verb_audit_pass_claims",
+      "file": "phase2/parity/scenarios/verb_audit_pass_claims.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 4,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "verb_audit_test_fail_claims",
+      "file": "phase2/parity/scenarios/verb_audit_test_fail_claims.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 6,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "verb_exec_string_array_timeout_tail",
+      "file": "phase2/parity/scenarios/verb_exec_string_array_timeout_tail.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 12,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "verb_patch_edit_fuzzy_hints",
+      "file": "phase2/parity/scenarios/verb_patch_edit_fuzzy_hints.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "verb_read_budget_truncation",
+      "file": "phase2/parity/scenarios/verb_read_budget_truncation.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "verb_read_cache_saturation_negative",
+      "file": "phase2/parity/scenarios/verb_read_cache_saturation_negative.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "verb_read_write_patch_edit_success",
+      "file": "phase2/parity/scenarios/verb_read_write_patch_edit_success.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "verb_search_hits_misses_saturation",
+      "file": "phase2/parity/scenarios/verb_search_hits_misses_saturation.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 12,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "verb_status_contract",
+      "file": "phase2/parity/scenarios/verb_status_contract.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    },
+    {
+      "id": "verb_write_patch_edit_negative_containment",
+      "file": "phase2/parity/scenarios/verb_write_patch_edit_negative_containment.json",
+      "passed": true,
+      "exit_codes": {
+        "oracle": 0,
+        "rust": 0
+      },
+      "seal_validation": {
+        "checked_hashes": 0,
+        "invalid": []
+      },
+      "ledger_diag": {
+        "oracle": {
+          "journals": {},
+          "all_chain_ok": true
+        },
+        "rust": {
+          "journals": {},
+          "all_chain_ok": true
+        }
+      },
+      "divergences": [],
+      "error": null
+    }
+  ]
+}

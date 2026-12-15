@@ -1,0 +1,37 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "receipts_run_missing_exec",
+  "description": "C04 run_command missing executable, shell-syntax hint and missing cwd",
+  "session": {},
+  "fixture": {},
+  "operations": [
+    {
+      "op": "receipt_run",
+      "args": {
+        "argv": [
+          "gkh-no-such-binary-xyz",
+          "arg"
+        ]
+      }
+    },
+    {
+      "op": "receipt_run",
+      "args": {
+        "argv": [
+          "echo|cat"
+        ]
+      }
+    },
+    {
+      "op": "receipt_run",
+      "args": {
+        "argv": [
+          "sh",
+          "-c",
+          "echo hi"
+        ],
+        "cwd": "no-such-dir"
+      }
+    }
+  ]
+}

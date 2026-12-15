@@ -1,0 +1,104 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "plugin_gitops_parity",
+  "description": "C30 gitops git_log/git_status/git_diff through real oracle plugin and receipts",
+  "session": {},
+  "fixture": {
+    "workspace_files": {
+      "a.txt": "alpha\n",
+      "src/x.py": "x = 1\n"
+    },
+    "git": {
+      "init": true,
+      "branch": "main",
+      "commit_message": "initial fixture",
+      "user_name": "GKH Parity",
+      "user_email": "parity@example.invalid",
+      "author_date": "2026-01-01T00:00:00+00:00",
+      "committer_date": "2026-01-01T00:00:00+00:00",
+      "commit_all": true
+    }
+  },
+  "operations": [
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "gitops",
+        "verb": "git_log",
+        "args": {
+          "path": ".",
+          "limit": 5
+        }
+      }
+    },
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "gitops",
+        "verb": "git_status",
+        "args": {
+          "path": "."
+        }
+      }
+    },
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "gitops",
+        "verb": "git_diff",
+        "args": {
+          "path": "."
+        }
+      }
+    },
+    {
+      "op": "verb_write",
+      "args": {
+        "path": "a.txt",
+        "content": "alpha\nbeta\n"
+      }
+    },
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "gitops",
+        "verb": "git_status",
+        "args": {
+          "path": "."
+        }
+      }
+    },
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "gitops",
+        "verb": "git_diff",
+        "args": {
+          "path": "."
+        }
+      }
+    },
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "gitops",
+        "verb": "git_diff",
+        "args": {
+          "path": ".",
+          "staged": true
+        }
+      }
+    },
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "gitops",
+        "verb": "git_log",
+        "args": {
+          "path": "src",
+          "limit": 1
+        }
+      }
+    }
+  ]
+}

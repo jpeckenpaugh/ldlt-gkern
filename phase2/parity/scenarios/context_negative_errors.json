@@ -1,0 +1,79 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "context_negative_errors",
+  "description": "C10 ContextGraph negative errors and empty-graph compile",
+  "session": {},
+  "fixture": {},
+  "operations": [
+    {
+      "op": "context_compile",
+      "args": {
+        "max_tokens": 4096
+      }
+    },
+    {
+      "op": "context_add_node",
+      "args": {
+        "node_id": "n1",
+        "kind": "action",
+        "label": "first"
+      }
+    },
+    {
+      "op": "context_add_node",
+      "args": {
+        "node_id": "n1",
+        "kind": "action",
+        "label": "dup"
+      }
+    },
+    {
+      "op": "context_add_edge",
+      "args": {
+        "from_node": "missing",
+        "to_node": "n1",
+        "relation": "r"
+      }
+    },
+    {
+      "op": "context_add_edge",
+      "args": {
+        "from_node": "n1",
+        "to_node": "missing",
+        "relation": "r"
+      }
+    },
+    {
+      "op": "context_close_thread",
+      "args": {
+        "thread_id": "nope",
+        "summary": "x"
+      }
+    },
+    {
+      "op": "context_recall_thread",
+      "args": {
+        "thread_id": "nope"
+      }
+    },
+    {
+      "op": "context_inspect_node",
+      "args": {
+        "node_id": "nope"
+      }
+    },
+    {
+      "op": "context_export_subthread",
+      "args": {
+        "thread_id": "nope"
+      }
+    },
+    {
+      "op": "context_recall_thread",
+      "args": {
+        "thread_id": "nope",
+        "archive_db": ".gkh/missing.db"
+      }
+    }
+  ]
+}

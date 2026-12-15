@@ -1,0 +1,57 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "receipts_run_success_stdin_exit",
+  "description": "C02 run_command success, stdin, nonzero exit and env replacement",
+  "session": {},
+  "fixture": {
+    "workspace_files": {
+      "in.txt": "hello"
+    }
+  },
+  "operations": [
+    {
+      "op": "receipt_run",
+      "args": {
+        "argv": [
+          "printf",
+          "%s",
+          "a b"
+        ],
+        "timeout": 10
+      }
+    },
+    {
+      "op": "receipt_run",
+      "args": {
+        "argv": [
+          "cat"
+        ],
+        "input_text": "line1\nline2\n"
+      }
+    },
+    {
+      "op": "receipt_run",
+      "args": {
+        "argv": [
+          "sh",
+          "-c",
+          "printf out; printf err >&2; exit 7"
+        ]
+      }
+    },
+    {
+      "op": "receipt_run",
+      "args": {
+        "argv": [
+          "sh",
+          "-c",
+          "printf %s \"$MY_VAR\""
+        ],
+        "env": {
+          "PATH": "/usr/bin:/bin",
+          "MY_VAR": "v1"
+        }
+      }
+    }
+  ]
+}

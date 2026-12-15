@@ -1,0 +1,67 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "verb_read_write_patch_edit_success",
+  "description": "C17 read/write/patch/edit success payloads, receipts and file snapshots",
+  "session": {},
+  "fixture": {
+    "workspace_files": {
+      "a.txt": "alpha\nbeta\ngamma\n"
+    }
+  },
+  "operations": [
+    {
+      "op": "verb_write",
+      "args": {
+        "path": "new.txt",
+        "content": "one\ntwo"
+      }
+    },
+    {
+      "op": "verb_read",
+      "args": {
+        "path": "a.txt"
+      }
+    },
+    {
+      "op": "verb_read",
+      "args": {
+        "path": "a.txt",
+        "start": 2,
+        "end": 2,
+        "budget": 50
+      }
+    },
+    {
+      "op": "verb_patch",
+      "args": {
+        "path": "a.txt",
+        "target": "beta",
+        "replacement": "BETA"
+      }
+    },
+    {
+      "op": "verb_edit",
+      "args": {
+        "path": "a.txt",
+        "search": "BETA\ngamma",
+        "replace": "BETA\nDELTA"
+      }
+    },
+    {
+      "op": "verb_read",
+      "args": {
+        "path": "new.txt",
+        "start_line": 2,
+        "end_line": 2
+      }
+    },
+    {
+      "op": "verb_read",
+      "args": {
+        "path": "a.txt",
+        "start": 1,
+        "start_line": 2
+      }
+    }
+  ]
+}

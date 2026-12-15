@@ -1,0 +1,62 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "plugin_gitops_negative_budget_errors",
+  "description": "C31 plugin unknown plugin/verb errors and budget truncation through core",
+  "session": {},
+  "fixture": {
+    "workspace_files": {
+      "a.txt": "x\n"
+    },
+    "workspace_dirs": [
+      "src"
+    ],
+    "git": {
+      "init": true,
+      "branch": "main",
+      "commit_message": "initial mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+      "user_name": "GKH Parity",
+      "user_email": "parity@example.invalid",
+      "author_date": "2026-01-01T00:00:00+00:00",
+      "committer_date": "2026-01-01T00:00:00+00:00",
+      "commit_all": true
+    }
+  },
+  "operations": [
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "no_such_plugin",
+        "verb": "x"
+      }
+    },
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "gitops",
+        "verb": "no_such_verb"
+      }
+    },
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "gitops",
+        "verb": "git_log",
+        "args": {
+          "path": ".",
+          "limit": 1
+        },
+        "budget": 20
+      }
+    },
+    {
+      "op": "plugin_invoke",
+      "args": {
+        "plugin": "gitops",
+        "verb": "git_status",
+        "args": {
+          "path": "src"
+        }
+      }
+    }
+  ]
+}

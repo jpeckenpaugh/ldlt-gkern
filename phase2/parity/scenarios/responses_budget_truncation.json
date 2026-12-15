@@ -1,0 +1,165 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "responses_budget_truncation",
+  "description": "C05 enforce_budget shrinking, tie-break, marker floor and response rendering",
+  "session": {},
+  "fixture": {},
+  "operations": [
+    {
+      "op": "response_make",
+      "args": {
+        "verb": "demo",
+        "payload": {
+          "items": [
+            "item-0-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-1-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-2-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-3-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-4-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-5-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-6-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-7-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-8-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-9-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-10-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-11-xxxxxxxxxxxxxxxxxxxxxxxx"
+          ],
+          "note": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+          "nested": {
+            "flag": false,
+            "count": 12
+          }
+        },
+        "budget": 40,
+        "receipts": []
+      }
+    },
+    {
+      "op": "response_make",
+      "args": {
+        "verb": "demo",
+        "payload": {
+          "items": [
+            "item-0-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-1-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-2-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-3-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-4-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-5-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-6-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-7-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-8-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-9-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-10-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-11-xxxxxxxxxxxxxxxxxxxxxxxx"
+          ],
+          "note": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+          "nested": {
+            "flag": false,
+            "count": 12
+          }
+        },
+        "budget": 5000,
+        "receipts": []
+      }
+    },
+    {
+      "op": "response_make",
+      "args": {
+        "verb": "demo",
+        "payload": {
+          "items": [
+            "item-0-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-1-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-2-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-3-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-4-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-5-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-6-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-7-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-8-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-9-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-10-xxxxxxxxxxxxxxxxxxxxxxxx",
+            "item-11-xxxxxxxxxxxxxxxxxxxxxxxx"
+          ],
+          "note": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+          "nested": {
+            "flag": false,
+            "count": 12
+          }
+        },
+        "budget": 10,
+        "receipts": [
+          {
+            "argv": [
+              "probe",
+              "arg"
+            ],
+            "cwd": "/fixture/cwd",
+            "returncode": 0,
+            "stdout": "ok",
+            "stderr": "",
+            "started_at": "2026-01-01T00:00:00+00:00",
+            "duration_ms": 5,
+            "timed_out": false
+          }
+        ]
+      }
+    },
+    {
+      "op": "response_make",
+      "args": {
+        "verb": "demo",
+        "payload": {
+          "a": [
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+          ],
+          "b": [
+            "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+            "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+          ]
+        },
+        "budget": 60,
+        "receipts": []
+      }
+    },
+    {
+      "op": "response_make",
+      "args": {
+        "verb": "demo",
+        "payload": {
+          "s1": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "s2": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+          "truncation_note": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+        },
+        "budget": 65,
+        "receipts": []
+      }
+    },
+    {
+      "op": "response_make",
+      "args": {
+        "verb": "demo",
+        "payload": {
+          "cards": [
+            {
+              "title": "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+              "body": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+            },
+            {
+              "title": "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+              "body": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+            }
+          ],
+          "truncated": false,
+          "meta": {
+            "note": "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+          }
+        },
+        "budget": 40,
+        "receipts": []
+      }
+    }
+  ]
+}

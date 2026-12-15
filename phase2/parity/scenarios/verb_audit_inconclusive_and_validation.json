@@ -1,0 +1,28 @@
+{
+  "schema_version": "gkh-scenario/1.0",
+  "id": "verb_audit_inconclusive_and_validation",
+  "description": "C28 audit INCONCLUSIVE non-git with git receipt, non-directory target validation",
+  "session": {},
+  "fixture": {
+    "workspace_files": {
+      "clean.py": "x = 1\n",
+      "not_a_dir.txt": "plain\n"
+    }
+  },
+  "operations": [
+    {
+      "op": "verb_audit_deliverables",
+      "args": {
+        "path": ".",
+        "budget": 1200
+      }
+    },
+    {
+      "op": "verb_audit_deliverables",
+      "args": {
+        "path": "not_a_dir.txt",
+        "budget": 1200
+      }
+    }
+  ]
+}
