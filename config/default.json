@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "ldlt-gkern",
+    "title": "Grounded Kernel Harness (GKH) — Rust rebuild, parity, and polyglot code-mode research",
+    "repository": "jpeckenpaugh/ldlt-gkern",
+    "oracle_submodule": "grounded-kernel",
+    "oracle_revision": "d147e8fc9b4e7b81fe915636bb87f88753635bd8",
+    "description": "Parity-first Rust rebuild of the Python Grounded Kernel Harness oracle plus bounded research spikes for polyglot adapters and sandboxed code-mode runtimes."
+  },
+  "workspace": {
+    "root": ".",
+    "submodule_path": "grounded-kernel",
+    "oracle_revision": "d147e8fc9b4e7b81fe915636bb87f88753635bd8",
+    "oracle_venv_python": "grounded-kernel/.venv/bin/python"
+  },
+  "runtimes": {
+    "python": {
+      "version": "3.13",
+      "pin_file": ".python-version",
+      "oracle_venv_python": "grounded-kernel/.venv/bin/python"
+    },
+    "rust": {
+      "version": "1.99.1",
+      "channel": "1.99.1",
+      "pin_file": "rust-toolchain.toml",
+      "components": [
+        "rustfmt",
+        "clippy"
+      ]
+    },
+    "node": {
+      "version": "26.12.0",
+      "pin_file": ".nvmrc"
+    }
+  },
+  "commands": {
+    "test": "uv run pytest -v",
+    "root_tests": "uv run pytest -v",
+    "experiments": "python3 -m unittest discover -s experiments/tests",
+    "oracle_conformance": "grounded-kernel/.venv/bin/python experiments/conformance/runner.py",
+    "phase1": "python3 phase1/conformance/run_conformance.py",
+    "phase2": "bash phase2/ci/check_phase2.sh",
+    "phase3": "bash phase3/ci/check_phase3.sh",
+    "config_check": "make config-check"
+  },
+  "phases": {
+    "phase0": {
+      "name": "Baseline freeze, MLOps harness, parity surface, conformance, dev eval",
+      "status": "complete_with_environment_limitations",
+      "report": "experiments/PHASE0_REPORT.md",
+      "command": "python3 -m unittest discover -s experiments/tests"
+    },
+    "phase1": {
+      "name": "Polyglot adapter protocol spike (Python/Node sidecars + Rust/WASM, Rust host)",
+      "status": "complete_g1_passed_with_documented_limits",
+      "report": "phase1/REPORT.md",
+      "command": "python3 phase1/conformance/run_conformance.py"
+    },
+    "phase2": {
+      "name": "Rust core parity vertical slice + Python plugin bridge",
+      "status": "complete_g2_passed_with_documented_gaps",
+      "report": "phase2/REPORT.md",
+      "command": "bash phase2/ci/check_phase2.sh"
+    },
+    "phase3": {
+      "name": "Sandboxed JS/TS code-mode prototype + Python control runtime",
+      "status": "prototype_complete_evals_deferred",
+      "report": "phase3/REPORT.md",
+      "command": "bash phase3/ci/check_phase3.sh"
+    }
+  },
+  "conformance": {
+    "phase0_golden": {
+      "runner": "experiments/conformance/runner.py",
+      "command": "grounded-kernel/.venv/bin/python experiments/conformance/runner.py",
+      "expected_total": 19,
+      "expected_passed": 19,
+      "expected_failed": 0,
+      "expected_skipped": 0
+    },
+    "oracle": {
+      "runner": "experiments/conformance/runner.py",
+      "command": "grounded-kernel/.venv/bin/python experiments/conformance/runner.py",
+      "expected_total": 19,
+      "expected_passed": 19,
+      "expected_failed": 0,
+      "expected_skipped": 0
+    },
+    "phase1": {
+      "runner": "phase1/conformance/run_conformance.py",
+      "command": "python3 phase1/conformance/run_conformance.py",
+      "expected_total": 70,
+      "expected_passed": 69,
+      "expected_failed": 0,
+      "expected_skipped": 1,
+      "optional_skipped": [
+        "cancel-notification"
+      ]
+    },
+    "phase2": {
+      "runner": "phase2/parity/run_parity.py",
+      "command": "bash phase2/ci/check_phase2.sh",
+      "expected_total": 34,
+      "expected_passed": 34,
+      "expected_failed": 0,
+      "expected_harness_errors": 0
+    },
+    "phase3": {
+      "runner": "phase3/conformance/run_conformance.py",
+      "command": "bash phase3/ci/check_phase3.sh",
+      "expected_total": 58,
+      "expected_passed": 58,
+      "expected_failed": 0,
+      "expected_pending": 0,
+      "expected_skipped": 0
+    },
+    "experiments": {
+      "runner": "experiments/conformance/runner.py",
+      "command": "grounded-kernel/.venv/bin/python experiments/conformance/runner.py",
+      "expected_total": 19,
+      "expected_passed": 19,
+      "expected_failed": 0,
+      "expected_skipped": 0
+    },
+    "experiments_unit_tests": {
+      "command": "python3 -m unittest discover -s experiments/tests",
+      "expected_tests": 32
+    }
+  },
+  "llm_eval": {
+    "status": "DEFERRED_NO_ENDPOINT",
+    "model_calls": false,
+    "model_calls_made": 0,
+    "baseline": null,
+    "default_code_mode": "python",
+    "js_code_mode": "optional_prototype",
+    "endpoint_env_vars": [
+      "GKH_LLM_BASE_URL",
+      "GKH_LLM_API_KEY",
+      "GKH_LLM_MODEL"
+    ],
+    "note": "No model endpoint is configured. No LLM baseline, success, wrong-claim, token, latency or cost metrics exist or may be fabricated. Phase 3 paired evals and the G3 JS/TS adoption decision are deferred; Python remains the default code mode."
+  },
+  "security": {
+    "network": {
+      "default": "deny",
+      "allow_network": false,
+      "offline": true,
+      "model_calls": false
+    },
+    "secrets": {
+      "in_config": false,
+      "in_artifacts": false,
+      "required_env_only": [
+        "GKH_LLM_API_KEY"
+      ],
+      "note": "No credentials or token literals belong in configs, manifests, reports or artifacts."
+    },
+    "submodule": {
+      "path": "grounded-kernel",
+      "expected_revision": "d147e8fc9b4e7b81fe915636bb87f88753635bd8",
+      "must_be_clean": true,
+      "allow_modification": false
+    },
+    "sandbox": {
+      "js": "node-permission-model-plus-vm-defense-in-depth",
+      "python_control": "restricted-globals-not-os-sandboxed",
+      "wasm": "wasmtime-sandbox",
+      "sidecars": "cooperative-not-os-sandboxed"
+    },
+    "permissions": {
+      "default_exec_allowlist": [
+        "git"
+      ],
+      "allow_workspace_escape": false,
+      "require_host_brokered_receipts": true
+    }
+  },
+  "artifacts": {
+    "reports": {
+      "phase0": "experiments/PHASE0_REPORT.md",
+      "phase1": "phase1/REPORT.md",
+      "phase2": "phase2/REPORT.md",
+      "phase3": "phase3/REPORT.md"
+    },
+    "contracts": {
+      "phase1_protocol": "phase1/PROTOCOL.md",
+      "phase2_parity": "phase2/PARITY_CONTRACT.md",
+      "phase2_bridge": "phase2/BRIDGE_PROTOCOL.md",
+      "phase3_code_mode": "phase3/CODE_MODE_CONTRACT.md",
+      "phase3_eval_plan": "phase3/eval/EVAL_PLAN.md"
+    },
+    "conformance_reports": {
+      "phase0": "experiments/conformance/last_run.json",
+      "phase1": "phase1/conformance/last_run.json",
+      "phase2": "phase2/parity/reports/last_run.json",
+      "phase3": "phase3/conformance/reports/last_run.json",
+      "oracle": "experiments/conformance/last_run.json"
+    },
+    "ci_reports": {
+      "phase2": "phase2/ci/last_run.txt",
+      "phase3": "phase3/ci/last_run.txt"
+    },
+    "measurements": {
+      "phase1": "phase1/measurements/MEASUREMENTS.md",
+      "phase2": "phase2/measurements/MEASUREMENTS.md",
+      "phase2_complexity": "phase2/measurements/COMPLEXITY.md",
+      "phase3": "phase3/measurements/latest.md"
+    },
+    "baseline_receipt": "experiments/runs/phase0-baseline/baseline.json",
+    "runs_dir": "experiments/runs",
+    "ledger": "experiments/results.tsv"
+  }
+}

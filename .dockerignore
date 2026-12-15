@@ -1,0 +1,44 @@
+# Keep the build context small and avoid host-specific artifacts.
+
+# VCS metadata: exclude parent .git, but retain the grounded-kernel submodule
+# gitdir so `git -C grounded-kernel` provenance/cleanliness checks work in-image.
+/.git/*
+!/.git/modules
+!/.git/modules/**
+
+# Build outputs and virtualenvs (rebuilt inside the image).
+**/target
+**/target/
+.venv
+**/.venv
+**/.venv/
+
+# Local test output / Python caches
+artifacts
+artifacts/
+**/__pycache__
+**/*.pyc
+**/*.pyo
+.pytest_cache
+**/.pytest_cache
+.ruff_cache
+**/.ruff_cache
+.mypy_cache
+**/.mypy_cache
+.coverage
+**/.coverage
+htmlcov
+**/htmlcov
+
+# Node artifacts
+node_modules
+**/node_modules
+**/npm-debug.log
+**/.cache
+
+# Local editor/OS noise
+.DS_Store
+**/.DS_Store
+**/.idea
+**/.vscode
+*.swp

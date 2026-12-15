@@ -1,0 +1,136 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (Python 3.13, Node 26.12, Rust 1.99.1)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            ca-certificates \
+            curl \
+            git \
+            libsqlite3-dev \
+            pkg-config \
+            python3
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.1"
+          enable-cache: true
+          cache-dependency-glob: |
+            uv.lock
+            grounded-kernel/uv.lock
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up Node 26.12
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26.12.0"
+
+      - name: Set up Rust 1.99.1
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.99.1
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            phase1/host-rs -> target
+            phase2/core-rs -> target
+            phase3/host-rs -> target
+          cache-on-failure: false
+
+      - name: Verify toolchains and submodule
+        run: |
+          set -euxo pipefail
+          python --version
+          uv --version
+          node --version
+          rustc --version
+          cargo --version
+          rustup target list --installed | grep -qx wasm32-unknown-unknown
+          git --version
+          git -C grounded-kernel rev-parse --verify HEAD
+          test -f grounded-kernel/pyproject.toml
+          test -f grounded-kernel/src/grounded_kernel/__init__.py
+
+      - name: Sync Python environments
+        run: |
+          set -euxo pipefail
+          uv sync --locked
+          uv sync --project grounded-kernel --locked
+
+      - name: Fetch Cargo dependencies for offline component builds
+        run: |
+          set -euxo pipefail
+          (cd phase1/host-rs && cargo fetch --locked)
+          (cd phase2/core-rs && cargo fetch --locked)
+          (cd phase3/host-rs && cargo fetch --locked)
+
+      - name: Run tests
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          uv run pytest -v --junitxml=artifacts/pytest.xml 2>&1 | tee artifacts/pytest.log
+
+      - name: Upload test logs and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-test-artifacts
+          path: |
+            artifacts/
+            phase1/conformance/last_run.json
+            phase1/conformance/last_run.txt
+            phase2/parity/reports/
+            phase3/conformance/reports/
+            phase3/ci/last_run.txt
+          if-no-files-found: ignore
+          retention-days: 14
+
+  container:
+    name: container build and smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build Docker image
+        run: docker build -t ldlt-gkern:ci .
+
+      - name: Smoke-test Docker image
+        run: ./scripts/ci/container-smoke.sh --image ldlt-gkern:ci --no-build

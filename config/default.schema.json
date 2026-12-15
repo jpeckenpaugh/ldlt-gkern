@@ -1,0 +1,381 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jpeckenpaugh/ldlt-gkern/config/default.schema.json",
+  "title": "ldlt-gkern default configuration",
+  "description": "Schema for config/default.json. Stdlib-friendly: documents required fields without external validator dependencies.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project",
+    "workspace",
+    "runtimes",
+    "commands",
+    "phases",
+    "conformance",
+    "llm_eval",
+    "security",
+    "artifacts"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "title", "repository", "oracle_submodule", "oracle_revision", "description"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "repository": { "type": "string", "minLength": 1 },
+        "oracle_submodule": { "type": "string", "minLength": 1 },
+        "oracle_revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+    "workspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["root", "submodule_path", "oracle_revision", "oracle_venv_python"],
+      "properties": {
+        "root": { "type": "string", "const": "." },
+        "submodule_path": { "type": "string", "minLength": 1 },
+        "oracle_revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "oracle_venv_python": { "type": "string", "minLength": 1 }
+      }
+    },
+    "runtimes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["python", "rust", "node"],
+      "properties": {
+        "python": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["version", "pin_file", "oracle_venv_python"],
+          "properties": {
+            "version": { "type": "string", "const": "3.13" },
+            "pin_file": { "type": "string", "const": ".python-version" },
+            "oracle_venv_python": { "type": "string", "minLength": 1 }
+          }
+        },
+        "rust": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["version", "channel", "pin_file", "components"],
+          "properties": {
+            "version": { "type": "string", "const": "1.99.1" },
+            "channel": { "type": "string", "const": "1.99.1" },
+            "pin_file": { "type": "string", "const": "rust-toolchain.toml" },
+            "components": {
+              "type": "array",
+              "items": { "type": "string" },
+              "contains": { "const": "rustfmt" }
+            }
+          }
+        },
+        "node": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["version", "pin_file"],
+          "properties": {
+            "version": { "type": "string", "const": "26.12.0" },
+            "pin_file": { "type": "string", "const": ".nvmrc" }
+          }
+        }
+      }
+    },
+    "commands": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "test",
+        "root_tests",
+        "experiments",
+        "oracle_conformance",
+        "phase1",
+        "phase2",
+        "phase3",
+        "config_check"
+      ],
+      "properties": {
+        "test": { "type": "string", "const": "uv run pytest -v" },
+        "root_tests": { "type": "string", "const": "uv run pytest -v" },
+        "experiments": { "type": "string", "const": "python3 -m unittest discover -s experiments/tests" },
+        "oracle_conformance": { "type": "string", "const": "grounded-kernel/.venv/bin/python experiments/conformance/runner.py" },
+        "phase1": { "type": "string", "const": "python3 phase1/conformance/run_conformance.py" },
+        "phase2": { "type": "string", "const": "bash phase2/ci/check_phase2.sh" },
+        "phase3": { "type": "string", "const": "bash phase3/ci/check_phase3.sh" },
+        "config_check": { "type": "string", "const": "make config-check" }
+      }
+    },
+    "phases": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase0", "phase1", "phase2", "phase3"],
+      "properties": {
+        "phase0": { "$ref": "#/$defs/phase" },
+        "phase1": { "$ref": "#/$defs/phase" },
+        "phase2": { "$ref": "#/$defs/phase" },
+        "phase3": { "$ref": "#/$defs/phase" }
+      }
+    },
+    "conformance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "phase0_golden",
+        "oracle",
+        "phase1",
+        "phase2",
+        "phase3",
+        "experiments",
+        "experiments_unit_tests"
+      ],
+      "properties": {
+        "phase0_golden": { "$ref": "#/$defs/counts19" },
+        "oracle": { "$ref": "#/$defs/counts19" },
+        "phase1": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["runner", "command", "expected_total", "expected_passed", "expected_failed", "expected_skipped", "optional_skipped"],
+          "properties": {
+            "runner": { "type": "string", "const": "phase1/conformance/run_conformance.py" },
+            "command": { "type": "string", "const": "python3 phase1/conformance/run_conformance.py" },
+            "expected_total": { "type": "integer", "const": 70 },
+            "expected_passed": { "type": "integer", "const": 69 },
+            "expected_failed": { "type": "integer", "const": 0 },
+            "expected_skipped": { "type": "integer", "const": 1 },
+            "optional_skipped": {
+              "type": "array",
+              "items": { "type": "string" },
+              "const": ["cancel-notification"]
+            }
+          }
+        },
+        "phase2": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["runner", "command", "expected_total", "expected_passed", "expected_failed", "expected_harness_errors"],
+          "properties": {
+            "runner": { "type": "string", "const": "phase2/parity/run_parity.py" },
+            "command": { "type": "string", "const": "bash phase2/ci/check_phase2.sh" },
+            "expected_total": { "type": "integer", "const": 34 },
+            "expected_passed": { "type": "integer", "const": 34 },
+            "expected_failed": { "type": "integer", "const": 0 },
+            "expected_harness_errors": { "type": "integer", "const": 0 }
+          }
+        },
+        "phase3": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["runner", "command", "expected_total", "expected_passed", "expected_failed", "expected_pending", "expected_skipped"],
+          "properties": {
+            "runner": { "type": "string", "const": "phase3/conformance/run_conformance.py" },
+            "command": { "type": "string", "const": "bash phase3/ci/check_phase3.sh" },
+            "expected_total": { "type": "integer", "const": 58 },
+            "expected_passed": { "type": "integer", "const": 58 },
+            "expected_failed": { "type": "integer", "const": 0 },
+            "expected_pending": { "type": "integer", "const": 0 },
+            "expected_skipped": { "type": "integer", "const": 0 }
+          }
+        },
+        "experiments": { "$ref": "#/$defs/counts19" },
+        "experiments_unit_tests": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["command", "expected_tests"],
+          "properties": {
+            "command": { "type": "string", "const": "python3 -m unittest discover -s experiments/tests" },
+            "expected_tests": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    },
+    "llm_eval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "model_calls", "model_calls_made", "baseline", "default_code_mode", "js_code_mode", "endpoint_env_vars", "note"],
+      "properties": {
+        "status": { "type": "string", "const": "DEFERRED_NO_ENDPOINT" },
+        "model_calls": { "type": "boolean", "const": false },
+        "model_calls_made": { "type": "integer", "const": 0 },
+        "baseline": { "type": "null" },
+        "default_code_mode": { "type": "string", "const": "python" },
+        "js_code_mode": { "type": "string", "const": "optional_prototype" },
+        "endpoint_env_vars": {
+          "type": "array",
+          "items": { "type": "string" },
+          "contains": { "const": "GKH_LLM_API_KEY" }
+        },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["network", "secrets", "submodule", "sandbox", "permissions"],
+      "properties": {
+        "network": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["default", "allow_network", "offline", "model_calls"],
+          "properties": {
+            "default": { "type": "string", "const": "deny" },
+            "allow_network": { "type": "boolean", "const": false },
+            "offline": { "type": "boolean", "const": true },
+            "model_calls": { "type": "boolean", "const": false }
+          }
+        },
+        "secrets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["in_config", "in_artifacts", "required_env_only", "note"],
+          "properties": {
+            "in_config": { "type": "boolean", "const": false },
+            "in_artifacts": { "type": "boolean", "const": false },
+            "required_env_only": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "note": { "type": "string", "minLength": 1 }
+          }
+        },
+        "submodule": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "expected_revision", "must_be_clean", "allow_modification"],
+          "properties": {
+            "path": { "type": "string", "const": "grounded-kernel" },
+            "expected_revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+            "must_be_clean": { "type": "boolean", "const": true },
+            "allow_modification": { "type": "boolean", "const": false }
+          }
+        },
+        "sandbox": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["js", "python_control", "wasm", "sidecars"],
+          "properties": {
+            "js": { "type": "string", "minLength": 1 },
+            "python_control": { "type": "string", "minLength": 1 },
+            "wasm": { "type": "string", "minLength": 1 },
+            "sidecars": { "type": "string", "minLength": 1 }
+          }
+        },
+        "permissions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["default_exec_allowlist", "allow_workspace_escape", "require_host_brokered_receipts"],
+          "properties": {
+            "default_exec_allowlist": {
+              "type": "array",
+              "items": { "type": "string" },
+              "contains": { "const": "git" }
+            },
+            "allow_workspace_escape": { "type": "boolean", "const": false },
+            "require_host_brokered_receipts": { "type": "boolean", "const": true }
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reports", "contracts", "conformance_reports", "ci_reports", "measurements", "baseline_receipt", "runs_dir", "ledger"],
+      "properties": {
+        "reports": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["phase0", "phase1", "phase2", "phase3"],
+          "properties": {
+            "phase0": { "type": "string", "minLength": 1 },
+            "phase1": { "type": "string", "minLength": 1 },
+            "phase2": { "type": "string", "minLength": 1 },
+            "phase3": { "type": "string", "minLength": 1 }
+          }
+        },
+        "contracts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["phase1_protocol", "phase2_parity", "phase2_bridge", "phase3_code_mode", "phase3_eval_plan"],
+          "properties": {
+            "phase1_protocol": { "type": "string", "minLength": 1 },
+            "phase2_parity": { "type": "string", "minLength": 1 },
+            "phase2_bridge": { "type": "string", "minLength": 1 },
+            "phase3_code_mode": { "type": "string", "minLength": 1 },
+            "phase3_eval_plan": { "type": "string", "minLength": 1 }
+          }
+        },
+        "conformance_reports": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["phase0", "phase1", "phase2", "phase3", "oracle"],
+          "properties": {
+            "phase0": { "type": "string", "minLength": 1 },
+            "phase1": { "type": "string", "minLength": 1 },
+            "phase2": { "type": "string", "minLength": 1 },
+            "phase3": { "type": "string", "minLength": 1 },
+            "oracle": { "type": "string", "minLength": 1 }
+          }
+        },
+        "ci_reports": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["phase2", "phase3"],
+          "properties": {
+            "phase2": { "type": "string", "minLength": 1 },
+            "phase3": { "type": "string", "minLength": 1 }
+          }
+        },
+        "measurements": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["phase1", "phase2", "phase2_complexity", "phase3"],
+          "properties": {
+            "phase1": { "type": "string", "minLength": 1 },
+            "phase2": { "type": "string", "minLength": 1 },
+            "phase2_complexity": { "type": "string", "minLength": 1 },
+            "phase3": { "type": "string", "minLength": 1 }
+          }
+        },
+        "baseline_receipt": { "type": "string", "minLength": 1 },
+        "runs_dir": { "type": "string", "minLength": 1 },
+        "ledger": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!~/).+$"
+    },
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "status", "report", "command"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "minLength": 1 },
+        "report": { "$ref": "#/$defs/relative_path" },
+        "command": { "type": "string", "minLength": 1 }
+      }
+    },
+    "counts19": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runner", "command", "expected_total", "expected_passed", "expected_failed", "expected_skipped"],
+      "properties": {
+        "runner": { "type": "string", "const": "experiments/conformance/runner.py" },
+        "command": { "type": "string", "const": "grounded-kernel/.venv/bin/python experiments/conformance/runner.py" },
+        "expected_total": { "type": "integer", "const": 19 },
+        "expected_passed": { "type": "integer", "const": 19 },
+        "expected_failed": { "type": "integer", "const": 0 },
+        "expected_skipped": { "type": "integer", "const": 0 }
+      }
+    }
+  }
+}
