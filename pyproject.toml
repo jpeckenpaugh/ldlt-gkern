@@ -1,7 +1,7 @@
 [project]
 name = "ldlt-gkern"
 version = "0.1.0"
-description = "LDLT grounded kernel repository test harness"
+description = "Parity-first Rust rebuild and polyglot code-mode research adapted from oldnordic/grounded-kernel"
 requires-python = ">=3.11"
 dependencies = []
 

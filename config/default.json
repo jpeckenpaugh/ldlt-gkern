@@ -6,7 +6,7 @@
     "repository": "jpeckenpaugh/ldlt-gkern",
     "oracle_submodule": "grounded-kernel",
     "oracle_revision": "d147e8fc9b4e7b81fe915636bb87f88753635bd8",
-    "description": "Parity-first Rust rebuild of the Python Grounded Kernel Harness oracle plus bounded research spikes for polyglot adapters and sandboxed code-mode runtimes."
+    "description": "Parity-first Rust rebuild of the Python Grounded Kernel Harness oracle plus bounded research spikes for polyglot adapters and sandboxed code-mode runtimes, adapted from oldnordic/grounded-kernel."
   },
   "workspace": {
     "root": ".",

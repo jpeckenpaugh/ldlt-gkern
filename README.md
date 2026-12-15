@@ -28,6 +28,23 @@ fabricated.
 
 ---
 
+## Origin & Attribution
+
+This repository is adapted from
+[oldnordic/grounded-kernel](https://github.com/oldnordic/grounded-kernel),
+pinned as the `grounded-kernel` git submodule at commit
+[`d147e8fc9b4e7b81fe915636bb87f88753635bd8`](https://github.com/oldnordic/grounded-kernel/commit/d147e8fc9b4e7b81fe915636bb87f88753635bd8)
+(GPL-3.0). The upstream project is the Python oracle; this repository adds
+the Rust rebuild, differential parity experiments, polyglot adapter protocol,
+and sandboxed JS code-mode research.
+
+This repository is a fresh derivative workspace, not a GitHub fork; the
+upstream lineage is tracked explicitly through this attribution and the
+`grounded-kernel` submodule pointer. Upstream issues and changes belong in
+its own tracker; this repository does not modify the pinned oracle source.
+
+---
+
 ## Repository map
 
 | Path | Purpose |
