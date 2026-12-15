@@ -1,0 +1,21 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "py_status",
+  "language": "python",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "README.md": "# w\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "r = k.status()\nprint(r.payload.project, r.payload.git_head, isinstance(r.payload.verbs_available, list), len(r.payload.verbs_available))"
+    }
+  ]
+}

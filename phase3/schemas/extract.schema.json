@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gkh.local/phase3/schemas/extract.schema.json",
+  "title": "GKH Phase 3 extraction CLI result",
+  "description": "Output of `gkh-code-mode-host extract --language <javascript|python> --input <text-file>`. Extraction compiles/parses only; it never executes code.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "language", "status", "method", "code", "error"],
+  "properties": {
+    "schema_version": {"const": "gkh-codemode-extract/1.0"},
+    "language": {"enum": ["javascript", "python"]},
+    "status": {"enum": ["extracted", "none", "error"]},
+    "method": {"enum": ["fence_language", "fence_generic", "bare", "none"]},
+    "code": {"type": ["string", "null"]},
+    "error": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["class", "message"],
+          "properties": {
+            "class": {"type": "string"},
+            "message": {"type": "string"}
+          }
+        }
+      ]
+    }
+  }
+}

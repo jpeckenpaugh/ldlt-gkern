@@ -1,0 +1,30 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_vm_escape_attempt_contained",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws"
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "globalThis.constructor.constructor(\"return process\")()"
+    },
+    {
+      "kind": "execute",
+      "source": "Function(\"return process\")()"
+    },
+    {
+      "kind": "execute",
+      "source": "const p = await k.status();\nlet mutated = false;\ntry { p.payload.verbs_available.push(\"x\"); mutated = p.payload.verbs_available.indexOf(\"x\") === p.payload.verbs_available.length - 1; } catch (e) {}\nconsole.log(mutated);"
+    },
+    {
+      "kind": "execute",
+      "source": "const q = await k.status();\nconsole.log(q.payload.verbs_available.length, q.payload.verbs_available.indexOf(\"x\"));"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_shutdown_and_no_orphans",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws",
+    "executables": {
+      "spawn_child.sh": "#!/bin/sh\nsleep 60 &\nwait\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "const r = await k.exec([\"sh\", \"-c\", \"sleep 60\"], {timeout: 1});\nconsole.log(r.payload.returncode, r.payload.timed_out);"
+    }
+  ]
+}

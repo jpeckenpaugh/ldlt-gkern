@@ -1,0 +1,65 @@
+{
+  "schema_version": "gkh-codemode-result/1.0",
+  "scenario_id": "python_console_capture",
+  "language": "python",
+  "runtime": {
+    "kind": "python",
+    "version": "3.15.0",
+    "permission_model": false,
+    "flags": [
+      "-I",
+      "-B",
+      "/Users/jarad/git/ldlt-gkern/phase3/runtimes/python_runner.py"
+    ]
+  },
+  "session": {
+    "workspace_name": "ws",
+    "session_id": "s1"
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "status": "ok",
+      "error": null,
+      "extraction": null,
+      "source_executed": "print(\"a\", 1, True)\nprint(\"x\", \"y\", sep=\"-\", end=\"!\")\nprint()",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 0,
+      "console": [
+        {
+          "stream": "stdout",
+          "text": "a 1 True\n"
+        },
+        {
+          "stream": "stdout",
+          "text": "x-y!"
+        },
+        {
+          "stream": "stdout",
+          "text": "\n"
+        }
+      ],
+      "stdout": "a 1 True\nx-y!\n",
+      "stderr": "",
+      "output_bytes": 14,
+      "output_truncated": false,
+      "call_count": 0,
+      "responses": [],
+      "receipts": [],
+      "host_errors": [],
+      "observation_token_estimate": 0
+    }
+  ],
+  "status": "ok",
+  "totals": {
+    "duration_ms": 33,
+    "k_calls": 0,
+    "receipt_count": 0,
+    "observation_token_estimate": 0,
+    "output_bytes": 14
+  },
+  "snapshot": {
+    "workspace_files": {}
+  }
+}

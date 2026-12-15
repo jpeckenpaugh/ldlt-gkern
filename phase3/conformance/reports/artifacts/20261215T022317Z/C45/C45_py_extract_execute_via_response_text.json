@@ -1,0 +1,165 @@
+{
+  "schema_version": "gkh-codemode-result/1.0",
+  "scenario_id": "py_extract_execute_via_response_text",
+  "language": "python",
+  "runtime": {
+    "kind": "python",
+    "version": "3.15.0",
+    "permission_model": false,
+    "flags": [
+      "-I",
+      "-B",
+      "/Users/jarad/git/ldlt-gkern/phase3/runtimes/python_runner.py"
+    ]
+  },
+  "session": {
+    "workspace_name": "ws",
+    "session_id": "s1"
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "status": "ok",
+      "error": null,
+      "extraction": {
+        "method": "fence_language",
+        "code": "print(k.status().ok)"
+      },
+      "source_executed": "print(k.status().ok)",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 16,
+      "console": [
+        {
+          "stream": "stdout",
+          "text": "True\n"
+        }
+      ],
+      "stdout": "True\n",
+      "stderr": "",
+      "output_bytes": 5,
+      "output_truncated": false,
+      "call_count": 1,
+      "responses": [
+        {
+          "verb": "status",
+          "payload": {
+            "project": "ws",
+            "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-eyct8tcc6zet/ws",
+            "git_head": null,
+            "database": null,
+            "atheneum_database": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-eyct8tcc6zet/missing_atheneum.db",
+            "verbs_available": [
+              "read",
+              "edit",
+              "write",
+              "patch",
+              "exec",
+              "build_tool",
+              "status",
+              "context",
+              "investigate",
+              "search",
+              "impact",
+              "navigate",
+              "serve",
+              "guided_serve",
+              "math",
+              "review_changes",
+              "verify",
+              "recall",
+              "recall_lineage",
+              "mistakes",
+              "recall_tasks",
+              "recall_wiki",
+              "recall_recent",
+              "recall_fact",
+              "rerun",
+              "audit_deliverables",
+              "audit_security",
+              "audit_wiring",
+              "ledger_append",
+              "ledger_verify",
+              "learn_skill",
+              "verify_skill",
+              "list_skills",
+              "get_skill",
+              "run_skill",
+              "audit_pair",
+              "map_repo",
+              "adversarial_review",
+              "record_review",
+              "record_cheat",
+              "digest_failures",
+              "propose_edits",
+              "recall_rules",
+              "rule_outcome",
+              "settle_interventions",
+              "spawn",
+              "open_thread",
+              "close_thread",
+              "recall_thread",
+              "inspect_node",
+              "compile_context",
+              "list_plugins",
+              "register_plugin",
+              "register_plugin_code",
+              "load_persisted_plugins",
+              "evolve_skill",
+              "evolve_plugin",
+              "compose_plugin",
+              "dream",
+              "scaffold",
+              "git_status",
+              "git_diff",
+              "git_log",
+              "git_commit",
+              "ci"
+            ],
+            "plugins": {
+              "atheneum": "atheneum — atheneum memory graph: decision threads, task kanban, session digests",
+              "ci": "ci — ci gate runner with compact digest and failure signatures",
+              "context_manage": "context_manage — model-callable context management: inspect and manage context segment policy & state",
+              "envoy": "envoy — envoy coordination bus: messages, heartbeat, agent presence",
+              "gitops": "gitops — gitops receipted repository inspection and guarded mutations",
+              "llmgrep": "llmgrep — llmgrep structural & semantic search: symbol references, facts, concepts",
+              "magellan": "magellan — magellan code index: compiler-grade symbol graph, ICFG callers/callees, blast radius",
+              "memoria": "memoria — memoria certified bridge: exact arithmetic, cortex-gated memory, floor-gated recall",
+              "mirage": "mirage — mirage control flow graph: paths, dominance, loops, hotspots, blast zones",
+              "repomap": "repomap — repomap codebase onboarding: detect languages, manifests, build/test layout, and verify command",
+              "scaffold": "scaffold — scaffold new codebase with manifest, git init, fail-first test, and registry entry",
+              "splice": "splice — splice span-safe refactoring: graph-backed patching, rename, code suggestions",
+              "web": "web — web online research: search HTML endpoint, fetch and extract readable page text"
+            }
+          },
+          "token_estimate": 651,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 1200,
+          "truncated": false,
+          "provenance": {
+            "commands": [],
+            "timestamp": "2026-12-15T02:23:32.213228+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-eyct8tcc6zet/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        }
+      ],
+      "receipts": [],
+      "host_errors": [],
+      "observation_token_estimate": 651
+    }
+  ],
+  "status": "ok",
+  "totals": {
+    "duration_ms": 42,
+    "k_calls": 1,
+    "receipt_count": 0,
+    "observation_token_estimate": 651,
+    "output_bytes": 5
+  },
+  "snapshot": {
+    "workspace_files": {}
+  }
+}

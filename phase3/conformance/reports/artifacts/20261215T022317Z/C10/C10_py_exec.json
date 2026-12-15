@@ -1,0 +1,182 @@
+{
+  "schema_version": "gkh-codemode-result/1.0",
+  "scenario_id": "py_exec",
+  "language": "python",
+  "runtime": {
+    "kind": "python",
+    "version": "3.15.0",
+    "permission_model": false,
+    "flags": [
+      "-I",
+      "-B",
+      "/Users/jarad/git/ldlt-gkern/phase3/runtimes/python_runner.py"
+    ]
+  },
+  "session": {
+    "workspace_name": "ws",
+    "session_id": "s1"
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "status": "ok",
+      "error": null,
+      "extraction": null,
+      "source_executed": "a = k.exec([\"sh\", \"echo_fixture.sh\"])\nprint(a.payload.returncode, a.payload.stdout)\nb = k.exec(\"printf 'shell-ok\\\\n'\", timeout=5)\nprint(b.payload.returncode, b.payload.stdout)",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 11,
+      "console": [
+        {
+          "stream": "stdout",
+          "text": "0 fixture-ok\n\n"
+        },
+        {
+          "stream": "stdout",
+          "text": "0 shell-ok\n\n"
+        }
+      ],
+      "stdout": "0 fixture-ok\n\n0 shell-ok\n\n",
+      "stderr": "",
+      "output_bytes": 26,
+      "output_truncated": false,
+      "call_count": 2,
+      "responses": [
+        {
+          "verb": "exec",
+          "payload": {
+            "command": "sh echo_fixture.sh",
+            "returncode": 0,
+            "timed_out": false,
+            "stdout": "fixture-ok\n",
+            "stderr": ""
+          },
+          "token_estimate": 27,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 400,
+          "truncated": false,
+          "provenance": {
+            "commands": [
+              {
+                "argv": [
+                  "sh",
+                  "echo_fixture.sh"
+                ],
+                "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-7fppweumjrjo/ws",
+                "returncode": 0,
+                "stdout": "fixture-ok\n",
+                "stderr": "",
+                "started_at": "2026-12-15T02:23:22.092176+00:00",
+                "duration_ms": 6,
+                "timed_out": false,
+                "stdin": "",
+                "sha256": "6e337a66f20fcb84a6657bf338cdc2d0ac1df4f81285c26b26eddedfb4180f0c",
+                "prev_sha256": ""
+              }
+            ],
+            "timestamp": "2026-12-15T02:23:22.098381+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-7fppweumjrjo/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        },
+        {
+          "verb": "exec",
+          "payload": {
+            "command": "printf 'shell-ok\\n'",
+            "returncode": 0,
+            "timed_out": false,
+            "stdout": "shell-ok\n",
+            "stderr": ""
+          },
+          "token_estimate": 27,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 400,
+          "truncated": false,
+          "provenance": {
+            "commands": [
+              {
+                "argv": [
+                  "bash",
+                  "-c",
+                  "printf 'shell-ok\\n'"
+                ],
+                "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-7fppweumjrjo/ws",
+                "returncode": 0,
+                "stdout": "shell-ok\n",
+                "stderr": "",
+                "started_at": "2026-12-15T02:23:22.098639+00:00",
+                "duration_ms": 4,
+                "timed_out": false,
+                "stdin": "",
+                "sha256": "552369353100abaa34ff34c59261ad913b4b6e6736694bac9ed05e685314537d",
+                "prev_sha256": ""
+              }
+            ],
+            "timestamp": "2026-12-15T02:23:22.102849+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-7fppweumjrjo/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        }
+      ],
+      "receipts": [
+        {
+          "argv": [
+            "sh",
+            "echo_fixture.sh"
+          ],
+          "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-7fppweumjrjo/ws",
+          "returncode": 0,
+          "stdout": "fixture-ok\n",
+          "stderr": "",
+          "started_at": "2026-12-15T02:23:22.092176+00:00",
+          "duration_ms": 6,
+          "timed_out": false,
+          "stdin": "",
+          "sha256": "6e337a66f20fcb84a6657bf338cdc2d0ac1df4f81285c26b26eddedfb4180f0c",
+          "prev_sha256": ""
+        },
+        {
+          "argv": [
+            "bash",
+            "-c",
+            "printf 'shell-ok\\n'"
+          ],
+          "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-7fppweumjrjo/ws",
+          "returncode": 0,
+          "stdout": "shell-ok\n",
+          "stderr": "",
+          "started_at": "2026-12-15T02:23:22.098639+00:00",
+          "duration_ms": 4,
+          "timed_out": false,
+          "stdin": "",
+          "sha256": "552369353100abaa34ff34c59261ad913b4b6e6736694bac9ed05e685314537d",
+          "prev_sha256": ""
+        }
+      ],
+      "host_errors": [],
+      "observation_token_estimate": 54
+    }
+  ],
+  "status": "ok",
+  "totals": {
+    "duration_ms": 42,
+    "k_calls": 2,
+    "receipt_count": 2,
+    "observation_token_estimate": 54,
+    "output_bytes": 26
+  },
+  "snapshot": {
+    "workspace_files": {
+      "echo_fixture.sh": {
+        "sha256": "7dfa6db94c265e31e910edd896afae736a649f9c33499e29a1f59b55b83d6b64",
+        "size": 32,
+        "encoding": "utf8",
+        "text": "#!/bin/sh\nprintf 'fixture-ok\\n'\n"
+      }
+    }
+  }
+}

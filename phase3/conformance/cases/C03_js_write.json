@@ -1,0 +1,21 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_write",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws",
+    "dirs": [
+      "src"
+    ]
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "const w = await k.write(\"src/new.txt\", \"hello\\n\");\nconsole.log(w.payload.written);\nconst r = await k.read(\"src/new.txt\");\nconsole.log(r.payload.content);"
+    }
+  ]
+}

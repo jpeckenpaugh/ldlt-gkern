@@ -1,0 +1,8 @@
+{
+  "schema_version": "gkh-codemode-extract/1.0",
+  "language": "python",
+  "status": "extracted",
+  "method": "fence_language",
+  "code": "print(1)",
+  "error": null
+}

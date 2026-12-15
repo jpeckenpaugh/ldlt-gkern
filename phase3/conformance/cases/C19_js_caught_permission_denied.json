@@ -1,0 +1,28 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_caught_permission_denied",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "a.txt": "hello\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "try { await k.status(); } catch (e) { console.log(e.name + \"|\" + e.class + \"|\" + e.code); }\nconst r = await k.read(\"a.txt\");\nconsole.log(r.payload.content);"
+    },
+    {
+      "kind": "execute",
+      "source": "const r = await k.call(\"read\", {path: \"a.txt\"});\nconsole.log(r.ok);"
+    }
+  ],
+  "allowed_verbs": [
+    "read"
+  ]
+}

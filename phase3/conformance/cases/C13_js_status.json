@@ -1,0 +1,21 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_status",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "README.md": "# w\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "const r = await k.status();\nconsole.log(r.payload.project, r.payload.git_head, Array.isArray(r.payload.verbs_available), r.payload.verbs_available.length);"
+    }
+  ]
+}

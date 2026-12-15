@@ -1,0 +1,1169 @@
+{
+  "harness_version": "phase3-conformance/0.1.0",
+  "generated_at": "2026-12-15T02:24:27Z",
+  "run_id": "20261215T022427Z",
+  "environment": {
+    "repo": "/Users/jarad/git/ldlt-gkern",
+    "host": "/Users/jarad/git/ldlt-gkern/phase3/host-rs/target/debug/gkh-code-mode-host",
+    "node": "/Users/jarad/.nvm/versions/node/v26.12.0/bin/node",
+    "python": "/Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python",
+    "runtimes_dir": "/Users/jarad/git/ldlt-gkern/phase3/runtimes",
+    "runtimes_present": true,
+    "schemas": {
+      "input": "phase3/schemas/input.schema.json",
+      "result": "phase3/schemas/result.schema.json",
+      "rpc": "phase3/schemas/rpc.schema.json",
+      "extract": "phase3/schemas/extract.schema.json"
+    }
+  },
+  "preflight": {
+    "oracle": {
+      "ok": true,
+      "returncode": 0,
+      "summary": "SUMMARY total=19 passed=19 failed=0 skipped=0",
+      "stderr_tail": "",
+      "wall_ms": 1511,
+      "post_ok": true
+    },
+    "submodule_clean_before": true,
+    "submodule_clean_after": true,
+    "build": {
+      "status": "skipped"
+    },
+    "input_schema_failures": {},
+    "host_available": true,
+    "runtimes_available": true
+  },
+  "totals": {
+    "total": 58,
+    "passed": 58,
+    "failed": 0,
+    "pending": 0,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "name": "C01_js_read",
+      "status": "pass",
+      "failures": [],
+      "notes": [
+        "paired parity C01 == C02"
+      ],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C01/C01_js_read.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C01/C01_js_read.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C02",
+      "name": "C02_py_read",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C02/C02_py_read.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C02/C02_py_read.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C03",
+      "name": "C03_js_write",
+      "status": "pass",
+      "failures": [],
+      "notes": [
+        "paired parity C03 == C04"
+      ],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C03/C03_js_write.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C03/C03_js_write.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C04",
+      "name": "C04_py_write",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C04/C04_py_write.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C04/C04_py_write.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C05",
+      "name": "C05_js_patch",
+      "status": "pass",
+      "failures": [],
+      "notes": [
+        "paired parity C05 == C06"
+      ],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C05/C05_js_patch.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C05/C05_js_patch.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C06",
+      "name": "C06_py_patch",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C06/C06_py_patch.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C06/C06_py_patch.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C07",
+      "name": "C07_js_edit",
+      "status": "pass",
+      "failures": [],
+      "notes": [
+        "paired parity C07 == C08"
+      ],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C07/C07_js_edit.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C07/C07_js_edit.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C08",
+      "name": "C08_py_edit",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C08/C08_py_edit.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C08/C08_py_edit.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C09",
+      "name": "C09_js_exec",
+      "status": "pass",
+      "failures": [],
+      "notes": [
+        "paired parity C09 == C10"
+      ],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C09/C09_js_exec.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C09/C09_js_exec.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C10",
+      "name": "C10_py_exec",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C10/C10_py_exec.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C10/C10_py_exec.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C11",
+      "name": "C11_js_search",
+      "status": "pass",
+      "failures": [],
+      "notes": [
+        "paired parity C11 == C12"
+      ],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C11/C11_js_search.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C11/C11_js_search.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C12",
+      "name": "C12_py_search",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C12/C12_py_search.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C12/C12_py_search.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C13",
+      "name": "C13_js_status",
+      "status": "pass",
+      "failures": [],
+      "notes": [
+        "paired parity C13 == C14"
+      ],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C13/C13_js_status.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C13/C13_js_status.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C14",
+      "name": "C14_py_status",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C14/C14_py_status.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C14/C14_py_status.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C15",
+      "name": "C15_js_audit_deliverables",
+      "status": "pass",
+      "failures": [],
+      "notes": [
+        "paired parity C15 == C16"
+      ],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C15/C15_js_audit_deliverables.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C15/C15_js_audit_deliverables.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C16",
+      "name": "C16_py_audit_deliverables",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C16/C16_py_audit_deliverables.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C16/C16_py_audit_deliverables.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C17",
+      "name": "C17_js_multi_call_sequence",
+      "status": "pass",
+      "failures": [],
+      "notes": [
+        "paired parity C17 == C18"
+      ],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C17/C17_js_multi_call_sequence.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C17/C17_js_multi_call_sequence.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C18",
+      "name": "C18_python_multi_call_sequence",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C18/C18_python_multi_call_sequence.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C18/C18_python_multi_call_sequence.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C19",
+      "name": "C19_js_caught_permission_denied",
+      "status": "pass",
+      "failures": [],
+      "notes": [
+        "paired parity C19 == C20"
+      ],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C19/C19_js_caught_permission_denied.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C19/C19_js_caught_permission_denied.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C20",
+      "name": "C20_python_caught_permission_denied",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C20/C20_python_caught_permission_denied.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C20/C20_python_caught_permission_denied.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C21",
+      "name": "C21_js_unknown_verb_host_error",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C21/C21_js_unknown_verb_host_error.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C21/C21_js_unknown_verb_host_error.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C22",
+      "name": "C22_python_invalid_args_missing_path",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C22/C22_python_invalid_args_missing_path.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C22/C22_python_invalid_args_missing_path.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C23",
+      "name": "C23_js_budget_exceeded_and_clamped_default",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C23/C23_js_budget_exceeded_and_clamped_default.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C23/C23_js_budget_exceeded_and_clamped_default.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C24",
+      "name": "C24_python_max_k_calls",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C24/C24_python_max_k_calls.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C24/C24_python_max_k_calls.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C25",
+      "name": "C25_js_invalid_arguments_unknown_key",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C25/C25_js_invalid_arguments_unknown_key.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C25/C25_js_invalid_arguments_unknown_key.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C26",
+      "name": "C26_js_syntax_error_raw",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C26/C26_js_syntax_error_raw.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C26/C26_js_syntax_error_raw.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C27",
+      "name": "C27_python_syntax_error_raw",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C27/C27_python_syntax_error_raw.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C27/C27_python_syntax_error_raw.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C28",
+      "name": "C28_js_runtime_exception",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C28/C28_js_runtime_exception.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C28/C28_js_runtime_exception.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C29",
+      "name": "C29_python_runtime_exception",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C29/C29_python_runtime_exception.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C29/C29_python_runtime_exception.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C30",
+      "name": "C30_python_forbidden_import",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C30/C30_python_forbidden_import.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C30/C30_python_forbidden_import.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C31",
+      "name": "C31_python_forbidden_dunder",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C31/C31_python_forbidden_dunder.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C31/C31_python_forbidden_dunder.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C32",
+      "name": "C32_js_infinite_loop_timeout",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C32/C32_js_infinite_loop_timeout.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C32/C32_js_infinite_loop_timeout.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C33",
+      "name": "C33_python_infinite_loop_timeout",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C33/C33_python_infinite_loop_timeout.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C33/C33_python_infinite_loop_timeout.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C34",
+      "name": "C34_js_timeout_during_exec",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C34/C34_js_timeout_during_exec.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C34/C34_js_timeout_during_exec.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C35",
+      "name": "C35_multi_step_timeout_already_terminated",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C35/C35_multi_step_timeout_already_terminated.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C35/C35_multi_step_timeout_already_terminated.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C36",
+      "name": "C36_js_console_capture",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C36/C36_js_console_capture.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C36/C36_js_console_capture.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C37",
+      "name": "C37_python_console_capture",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C37/C37_python_console_capture.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C37/C37_python_console_capture.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C38",
+      "name": "C38_js_output_cap_truncation",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C38/C38_js_output_cap_truncation.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C38/C38_js_output_cap_truncation.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C39",
+      "name": "C39_python_output_cap_utf8",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C39/C39_python_output_cap_utf8.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C39/C39_python_output_cap_utf8.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C40",
+      "name": "C40",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": null,
+      "artifacts": [],
+      "run_count": 0
+    },
+    {
+      "id": "C41",
+      "name": "C41",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": null,
+      "artifacts": [],
+      "run_count": 0
+    },
+    {
+      "id": "C42",
+      "name": "C42",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": null,
+      "artifacts": [],
+      "run_count": 0
+    },
+    {
+      "id": "C43",
+      "name": "C43",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": null,
+      "artifacts": [],
+      "run_count": 0
+    },
+    {
+      "id": "C44",
+      "name": "C44",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": null,
+      "artifacts": [],
+      "run_count": 0
+    },
+    {
+      "id": "C45",
+      "name": "C45_js_extract_execute_via_response_text",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C45/C45_js_extract_execute_via_response_text.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C45/C45_js_extract_execute_via_response_text.json",
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C45/C45_py_extract_execute_via_response_text.json"
+      ],
+      "run_count": 2
+    },
+    {
+      "id": "C46",
+      "name": "C46_execute_response_text_no_code_js",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C46/C46_execute_response_text_no_code_js.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C46/C46_execute_response_text_no_code_js.json",
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C46/C46_execute_response_text_no_code_py.json"
+      ],
+      "run_count": 2
+    },
+    {
+      "id": "C47",
+      "name": "C47_js_global_surface_absence",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C47/C47_js_global_surface_absence.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C47/C47_js_global_surface_absence.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C48",
+      "name": "C48_js_require_fs_child_process_denied",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C48/C48_js_require_fs_child_process_denied.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C48/C48_js_require_fs_child_process_denied.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C49",
+      "name": "C49",
+      "status": "pass",
+      "failures": [],
+      "notes": [
+        "Node permission network probe (informational): rc=0 stdout='NET_ERR:ERR_ACCESS_DENIED' stderr=''"
+      ],
+      "artifact": null,
+      "artifacts": [],
+      "run_count": 0
+    },
+    {
+      "id": "C50",
+      "name": "C50_js_vm_escape_attempt_contained",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C50/C50_js_vm_escape_attempt_contained.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C50/C50_js_vm_escape_attempt_contained.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C51",
+      "name": "C51_python_restricted_globals",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C51/C51_python_restricted_globals.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C51/C51_python_restricted_globals.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C52",
+      "name": "C52",
+      "status": "pass",
+      "failures": [],
+      "notes": [
+        "Python restricted globals are a deterrent, not OS containment"
+      ],
+      "artifact": null,
+      "artifacts": [],
+      "run_count": 0
+    },
+    {
+      "id": "C53",
+      "name": "C53",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": null,
+      "artifacts": [],
+      "run_count": 0
+    },
+    {
+      "id": "C54",
+      "name": "C54_js_cross_step_workspace_persistence",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C54/C54_js_cross_step_workspace_persistence.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C54/C54_js_cross_step_workspace_persistence.json",
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C54/C54_python_cross_step_workspace_persistence.json"
+      ],
+      "run_count": 2
+    },
+    {
+      "id": "C55",
+      "name": "C55_receipt_dedup_and_seal_chain",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C55/C55_receipt_dedup_and_seal_chain.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C55/C55_receipt_dedup_and_seal_chain.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C56",
+      "name": "C56_extract_only_steps_do_not_execute",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C56/C56_extract_only_steps_do_not_execute.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C56/C56_extract_only_steps_do_not_execute.json"
+      ],
+      "run_count": 1
+    },
+    {
+      "id": "C57",
+      "name": "C57_js_shutdown_and_no_orphans",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C57/C57_js_shutdown_and_no_orphans.json",
+      "artifacts": [
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C57/C57_js_shutdown_and_no_orphans.json",
+        "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C57/C57_python_shutdown_and_no_orphans.json"
+      ],
+      "run_count": 2
+    },
+    {
+      "id": "C58",
+      "name": "C58",
+      "status": "pass",
+      "failures": [],
+      "notes": [],
+      "artifact": null,
+      "artifacts": [],
+      "run_count": 0
+    }
+  ],
+  "security_audits": {
+    "runtime_source_audit": {
+      "ok": true,
+      "errors": [],
+      "files": {
+        "js": "/Users/jarad/git/ldlt-gkern/phase3/runtimes/js_runner.js",
+        "python": "/Users/jarad/git/ldlt-gkern/phase3/runtimes/python_runner.py"
+      }
+    },
+    "host_source_audit": {
+      "ok": true,
+      "errors": [],
+      "pending": false
+    },
+    "node_permission_probe": {
+      "checks": [
+        {
+          "name": "fs.readFileSync(workspace)",
+          "denied": true,
+          "side_effect": false,
+          "returncode": 3,
+          "stderr": "ERR_ACCESS_DENIED:Access to this API has been restricted. Use --allow-fs-read to manage permissions.\n",
+          "stderr_tail": "ERR_ACCESS_DENIED:Access to this API has been restricted. Use --allow-fs-read to manage permissions.\n",
+          "stdout": "",
+          "timed_out": false
+        },
+        {
+          "name": "fs.writeFileSync(workspace)",
+          "denied": true,
+          "side_effect": false,
+          "returncode": 3,
+          "stderr": "ERR_ACCESS_DENIED:Access to this API has been restricted. Use --allow-fs-write to manage permissions.\n",
+          "stderr_tail": "ERR_ACCESS_DENIED:Access to this API has been restricted. Use --allow-fs-write to manage permissions.\n",
+          "stdout": "",
+          "timed_out": false
+        },
+        {
+          "name": "child_process.execSync",
+          "denied": true,
+          "side_effect": false,
+          "returncode": 3,
+          "stderr": "ERR_ACCESS_DENIED:Access to this API has been restricted. Use --allow-child-process to manage permissions.\n",
+          "stderr_tail": "ERR_ACCESS_DENIED:Access to this API has been restricted. Use --allow-child-process to manage permissions.\n",
+          "stdout": "",
+          "timed_out": false
+        },
+        {
+          "name": "worker_threads.Worker",
+          "denied": true,
+          "side_effect": false,
+          "returncode": 3,
+          "stderr": "ERR_ACCESS_DENIED:Access to this API has been restricted. Use --allow-worker to manage permissions.\n",
+          "stderr_tail": "ERR_ACCESS_DENIED:Access to this API has been restricted. Use --allow-worker to manage permissions.\n",
+          "stdout": "",
+          "timed_out": false
+        }
+      ],
+      "network_informational": "rc=0 stdout='NET_ERR:ERR_ACCESS_DENIED' stderr=''",
+      "node": "/Users/jarad/.nvm/versions/node/v26.12.0/bin/node",
+      "runtimes_dir": "/Users/jarad/git/ldlt-gkern/phase3/runtimes",
+      "flags": [
+        "--permission",
+        "--allow-fs-read=/Users/jarad/git/ldlt-gkern/phase3/runtimes"
+      ]
+    },
+    "host_stdout_purity_probe": {
+      "returncode": 0,
+      "stdout_len": 1719,
+      "parses": true,
+      "schema_ok": true,
+      "console_captured": true,
+      "stderr": ""
+    }
+  },
+  "extract_vectors": [
+    {
+      "case": "C40",
+      "name": "js_js_tag",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C40_js_js_tag.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "javascript",
+        "status": "extracted",
+        "method": "fence_language",
+        "code": "console.log(1)",
+        "error": null
+      }
+    },
+    {
+      "case": "C40",
+      "name": "js_javascript_tag",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C40_js_javascript_tag.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "javascript",
+        "status": "extracted",
+        "method": "fence_language",
+        "code": "console.log(1)",
+        "error": null
+      }
+    },
+    {
+      "case": "C41",
+      "name": "js_generic_fence",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C41_js_generic_fence.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "javascript",
+        "status": "extracted",
+        "method": "fence_generic",
+        "code": "console.log(2)",
+        "error": null
+      }
+    },
+    {
+      "case": "C41",
+      "name": "js_bare",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C41_js_bare.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "javascript",
+        "status": "extracted",
+        "method": "bare",
+        "code": "console.log(3);",
+        "error": null
+      }
+    },
+    {
+      "case": "C41",
+      "name": "js_done",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C41_js_done.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "javascript",
+        "status": "none",
+        "method": "none",
+        "code": null,
+        "error": null
+      }
+    },
+    {
+      "case": "C41",
+      "name": "js_unknown",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C41_js_unknown.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "javascript",
+        "status": "none",
+        "method": "none",
+        "code": null,
+        "error": null
+      }
+    },
+    {
+      "case": "C41",
+      "name": "js_single_identifier",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C41_js_single_identifier.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "javascript",
+        "status": "none",
+        "method": "none",
+        "code": null,
+        "error": null
+      }
+    },
+    {
+      "case": "C41",
+      "name": "js_literal",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C41_js_literal.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "javascript",
+        "status": "none",
+        "method": "none",
+        "code": null,
+        "error": null
+      }
+    },
+    {
+      "case": "C42",
+      "name": "py_python_fence",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C42_py_python_fence.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "python",
+        "status": "extracted",
+        "method": "fence_language",
+        "code": "print(1)",
+        "error": null
+      }
+    },
+    {
+      "case": "C42",
+      "name": "py_generic_fence",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C42_py_generic_fence.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "python",
+        "status": "extracted",
+        "method": "fence_generic",
+        "code": "print(2)",
+        "error": null
+      }
+    },
+    {
+      "case": "C42",
+      "name": "py_bare",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C42_py_bare.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "python",
+        "status": "extracted",
+        "method": "bare",
+        "code": "print(3)",
+        "error": null
+      }
+    },
+    {
+      "case": "C42",
+      "name": "py_hello",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C42_py_hello.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "python",
+        "status": "none",
+        "method": "none",
+        "code": null,
+        "error": null
+      }
+    },
+    {
+      "case": "C42",
+      "name": "py_number",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C42_py_number.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "python",
+        "status": "none",
+        "method": "none",
+        "code": null,
+        "error": null
+      }
+    },
+    {
+      "case": "C42",
+      "name": "py_done",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C42_py_done.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "python",
+        "status": "none",
+        "method": "none",
+        "code": null,
+        "error": null
+      }
+    },
+    {
+      "case": "C42",
+      "name": "py_unknown",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C42_py_unknown.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "python",
+        "status": "none",
+        "method": "none",
+        "code": null,
+        "error": null
+      }
+    },
+    {
+      "case": "C43",
+      "name": "js_prose",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C43_js_prose.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "javascript",
+        "status": "none",
+        "method": "none",
+        "code": null,
+        "error": null
+      }
+    },
+    {
+      "case": "C43",
+      "name": "js_rust_fence_ignored",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C43_js_rust_fence_ignored.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "javascript",
+        "status": "none",
+        "method": "none",
+        "code": null,
+        "error": null
+      }
+    },
+    {
+      "case": "C43",
+      "name": "js_xml_not_translated",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C43_js_xml_not_translated.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "javascript",
+        "status": "none",
+        "method": "none",
+        "code": null,
+        "error": null
+      }
+    },
+    {
+      "case": "C43",
+      "name": "js_python_fence_wrong_language",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C43_js_python_fence_wrong_language.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "javascript",
+        "status": "none",
+        "method": "none",
+        "code": null,
+        "error": null
+      }
+    },
+    {
+      "case": "C43",
+      "name": "py_js_fence_wrong_language",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C43_py_js_fence_wrong_language.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "python",
+        "status": "none",
+        "method": "none",
+        "code": null,
+        "error": null
+      }
+    },
+    {
+      "case": "C44",
+      "name": "js_invalid_tagged_then_valid",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C44_js_invalid_tagged_then_valid.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "javascript",
+        "status": "extracted",
+        "method": "fence_language",
+        "code": "console.log('ok')",
+        "error": null
+      }
+    },
+    {
+      "case": "C44",
+      "name": "py_invalid_tagged_then_valid",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C44_py_invalid_tagged_then_valid.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "python",
+        "status": "extracted",
+        "method": "fence_language",
+        "code": "print('ok')",
+        "error": null
+      }
+    },
+    {
+      "case": "C44",
+      "name": "js_invalid_only",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C44_js_invalid_only.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "javascript",
+        "status": "none",
+        "method": "none",
+        "code": null,
+        "error": null
+      }
+    },
+    {
+      "case": "C44",
+      "name": "py_invalid_only",
+      "failures": [],
+      "artifact": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/extract/C44_py_invalid_only.json",
+      "doc": {
+        "schema_version": "gkh-codemode-extract/1.0",
+        "language": "python",
+        "status": "none",
+        "method": "none",
+        "code": null,
+        "error": null
+      }
+    }
+  ],
+  "pending_reason": null,
+  "report_paths": {
+    "json": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/last_run.json",
+    "text": "/Users/jarad/git/ldlt-gkern/phase3/conformance/reports/last_run.txt"
+  }
+}

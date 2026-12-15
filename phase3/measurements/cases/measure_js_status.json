@@ -1,0 +1,11 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "measure_js_status",
+  "language": "javascript",
+  "workspace": {"name": "ws", "files": {"a.txt": "measure\n"}},
+  "session": {"session_id": "measure-js"},
+  "limits": {},
+  "steps": [
+    {"kind": "execute", "source": "console.log((await k.status()).ok);"}
+  ]
+}

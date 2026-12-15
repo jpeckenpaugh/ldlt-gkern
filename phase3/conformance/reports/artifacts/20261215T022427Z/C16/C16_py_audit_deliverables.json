@@ -1,0 +1,152 @@
+{
+  "schema_version": "gkh-codemode-result/1.0",
+  "scenario_id": "py_audit_deliverables",
+  "language": "python",
+  "runtime": {
+    "kind": "python",
+    "version": "3.15.0",
+    "permission_model": false,
+    "flags": [
+      "-I",
+      "-B",
+      "/Users/jarad/git/ldlt-gkern/phase3/runtimes/python_runner.py"
+    ]
+  },
+  "session": {
+    "workspace_name": "ws",
+    "session_id": "s1"
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "status": "ok",
+      "error": null,
+      "extraction": null,
+      "source_executed": "r = k.audit_deliverables(\".\", claims=[{\"command\": \"printf gkh-claim-ok\", \"expected_substring\": \"gkh-claim-ok\"}], scan_scope=\"repo\")\nprint(r.payload.verdict, r.payload.checks.claims.status)",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 4,
+      "console": [
+        {
+          "stream": "stdout",
+          "text": "INCONCLUSIVE PASS\n"
+        }
+      ],
+      "stdout": "INCONCLUSIVE PASS\n",
+      "stderr": "",
+      "output_bytes": 18,
+      "output_truncated": false,
+      "call_count": 1,
+      "responses": [
+        {
+          "verb": "audit_deliverables",
+          "payload": {
+            "path": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-u8i62zgeg6vh/ws",
+            "verdict": "INCONCLUSIVE",
+            "verdict_tiers": "PASS / FAIL / INCONCLUSIVE — no other tiers exist",
+            "checks": {
+              "banned_scan": {
+                "status": "INCONCLUSIVE",
+                "language": "none",
+                "files_scanned": 0,
+                "note": "no Rust (src/**/*.rs) or Python (**/*.py) source files found; the banned-pattern scan covered nothing."
+              },
+              "test_reexecution": {
+                "status": "INCONCLUSIVE",
+                "note": "no Cargo.toml or pyproject.toml in /private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-u8i62zgeg6vh/ws; no recognized build system — tests were NOT re-executed. No success is claimed.",
+                "env_scrubbed": true
+              },
+              "claims": {
+                "status": "PASS",
+                "results": [
+                  {
+                    "command": "printf gkh-claim-ok",
+                    "expected_substring": "gkh-claim-ok",
+                    "status": "PASS",
+                    "returncode": 0,
+                    "timed_out": false,
+                    "stdout_tail": "gkh-claim-ok",
+                    "stderr_tail": "",
+                    "raw_output": "full output in provenance.commands"
+                  }
+                ]
+              }
+            },
+            "failures": [],
+            "env_scrubbed": true,
+            "note": "deterministic floor only: mechanical scan + re-executed tests + re-executed claims. A PASS here is necessary, not sufficient — the LLM auditor pair is a later phase."
+          },
+          "token_estimate": 297,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 1200,
+          "truncated": false,
+          "provenance": {
+            "commands": [
+              {
+                "argv": [
+                  "sh",
+                  "-c",
+                  "printf gkh-claim-ok"
+                ],
+                "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-u8i62zgeg6vh/ws",
+                "returncode": 0,
+                "stdout": "gkh-claim-ok",
+                "stderr": "",
+                "started_at": "2026-12-15T02:24:33.521417+00:00",
+                "duration_ms": 3,
+                "timed_out": false,
+                "stdin": "",
+                "sha256": "74a29b4dc3c957f4db4b1cc93216f684a7fb23a445f14c34dde31e3a61d15fd2",
+                "prev_sha256": ""
+              }
+            ],
+            "timestamp": "2026-12-15T02:24:33.525050+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-u8i62zgeg6vh/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        }
+      ],
+      "receipts": [
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "printf gkh-claim-ok"
+          ],
+          "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-u8i62zgeg6vh/ws",
+          "returncode": 0,
+          "stdout": "gkh-claim-ok",
+          "stderr": "",
+          "started_at": "2026-12-15T02:24:33.521417+00:00",
+          "duration_ms": 3,
+          "timed_out": false,
+          "stdin": "",
+          "sha256": "74a29b4dc3c957f4db4b1cc93216f684a7fb23a445f14c34dde31e3a61d15fd2",
+          "prev_sha256": ""
+        }
+      ],
+      "host_errors": [],
+      "observation_token_estimate": 297
+    }
+  ],
+  "status": "ok",
+  "totals": {
+    "duration_ms": 35,
+    "k_calls": 1,
+    "receipt_count": 1,
+    "observation_token_estimate": 297,
+    "output_bytes": 18
+  },
+  "snapshot": {
+    "workspace_files": {
+      "notes.txt": {
+        "sha256": "38de7c3346b84fffdfd221017227d9b687de598a666e9af3f105b5c3fdbdc640",
+        "size": 12,
+        "encoding": "utf8",
+        "text": "clean notes\n"
+      }
+    }
+  }
+}

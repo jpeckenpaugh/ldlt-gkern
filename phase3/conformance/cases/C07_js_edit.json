@@ -1,0 +1,21 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_edit",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "f.txt": "alpha\nbeta\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "const r = await k.edit(\"f.txt\", {search: \"beta\", replace: \"BETA\"});\nconsole.log(r.payload.patched);"
+    }
+  ]
+}

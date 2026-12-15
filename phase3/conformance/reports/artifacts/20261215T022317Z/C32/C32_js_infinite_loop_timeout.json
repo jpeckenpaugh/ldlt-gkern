@@ -1,0 +1,80 @@
+{
+  "schema_version": "gkh-codemode-result/1.0",
+  "scenario_id": "js_infinite_loop_timeout",
+  "language": "javascript",
+  "runtime": {
+    "kind": "node",
+    "version": "v26.12.0",
+    "permission_model": true,
+    "flags": [
+      "--permission",
+      "--allow-fs-read=/Users/jarad/git/ldlt-gkern/phase3/runtimes",
+      "/Users/jarad/git/ldlt-gkern/phase3/runtimes/js_runner.js"
+    ]
+  },
+  "session": {
+    "workspace_name": "ws",
+    "session_id": "s1"
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "status": "timeout",
+      "error": {
+        "class": "TimeoutError",
+        "message": "execute wall timeout after 400ms",
+        "phase": "execute"
+      },
+      "extraction": null,
+      "source_executed": "while (true) {}",
+      "timed_out": true,
+      "killed": true,
+      "duration_ms": 405,
+      "console": [],
+      "stdout": "",
+      "stderr": "",
+      "output_bytes": 0,
+      "output_truncated": false,
+      "call_count": 0,
+      "responses": [],
+      "receipts": [],
+      "host_errors": [],
+      "observation_token_estimate": 0
+    },
+    {
+      "kind": "execute",
+      "status": "error",
+      "error": {
+        "class": "RuntimeTerminated",
+        "message": "runtime terminated after an earlier timeout/crash/protocol error; no respawn",
+        "phase": "execute"
+      },
+      "extraction": null,
+      "source_executed": null,
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 0,
+      "console": [],
+      "stdout": "",
+      "stderr": "",
+      "output_bytes": 0,
+      "output_truncated": false,
+      "call_count": 0,
+      "responses": [],
+      "receipts": [],
+      "host_errors": [],
+      "observation_token_estimate": 0
+    }
+  ],
+  "status": "timeout",
+  "totals": {
+    "duration_ms": 437,
+    "k_calls": 0,
+    "receipt_count": 0,
+    "observation_token_estimate": 0,
+    "output_bytes": 0
+  },
+  "snapshot": {
+    "workspace_files": {}
+  }
+}

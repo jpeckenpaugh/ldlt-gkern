@@ -1,0 +1,20 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_output_cap_truncation",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws"
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {
+    "output_cap_bytes": 10
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "console.log(\"0123456789abcdefghij\"); console.log(\"more\");"
+    }
+  ]
+}

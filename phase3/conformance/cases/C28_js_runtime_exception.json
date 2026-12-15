@@ -1,0 +1,25 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_runtime_exception",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "a.txt": "hello\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "throw new TypeError(\"boom\")"
+    },
+    {
+      "kind": "execute",
+      "source": "console.log((await k.status()).ok);"
+    }
+  ]
+}

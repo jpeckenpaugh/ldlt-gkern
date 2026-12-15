@@ -1,0 +1,12 @@
+{
+  "prompt_config_id": "phase3-prompt-parity-v1",
+  "config_version": "0.1.0",
+  "template_path": "phase3/eval/prompt_template.md",
+  "language_blocks": ["javascript", "python"],
+  "shared_verb_table": true,
+  "parity_tolerance": "max(5% of larger prompt, 40 tokens)",
+  "tokenizer": {
+    "heuristic": "ceil(chars/4)",
+    "real_model_tokenizer": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+  }
+}

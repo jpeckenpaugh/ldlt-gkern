@@ -1,0 +1,28 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "python_caught_permission_denied",
+  "language": "python",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "a.txt": "hello\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "try:\n    k.status()\nexcept KernelCallError as e:\n    print(\"KernelCallError|\" + str(e).split(\":\")[0] + \"|\" + str(e.code))\nr = k.read(\"a.txt\")\nprint(r.payload.content)"
+    },
+    {
+      "kind": "execute",
+      "source": "r = k.call(\"read\", {\"path\": \"a.txt\"})\nprint(r.ok)"
+    }
+  ],
+  "allowed_verbs": [
+    "read"
+  ]
+}

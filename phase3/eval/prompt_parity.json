@@ -1,0 +1,395 @@
+{
+  "schema_version": "gkh-phase3-prompt-parity/1.0",
+  "status": "PASS",
+  "deferred": true,
+  "note": "Real model tokenizer/count is UNAVAILABLE (no endpoint configured); this measures the frozen templates with the repo heuristic and fails only if the JS/Python prompt size delta exceeds max(5% of the larger prompt, 40 tokens).",
+  "template": {
+    "path": "phase3/eval/prompt_template.md",
+    "sha256": "fbe4109723f0ffdbec0596399073062a4980decf7a235e4870762ce7852b35ab",
+    "language_placeholder_count": 1,
+    "shared_segment_hashes": [
+      "b02c3ece62c4217a6ad980f3baed2d64d2876f39ee963ecc7fe761acdead9cf6",
+      "e63ae7f935ab28a8c05c43a70fe2c914a69f6ba116e49382e3de5e8032482621"
+    ],
+    "shared_segments_identical": true,
+    "verb_table_identical": true
+  },
+  "language_blocks": {
+    "javascript": {
+      "chars": 738,
+      "bytes": 738,
+      "lines": 16,
+      "sha256": "e253759d43f35e5d4f6c20acfaa1861148e0cb4cf3f2b6fa53201772f9a19b32",
+      "heuristic_tokens": 185,
+      "tokenizer": "ceil(chars/4) repo heuristic",
+      "real_tokenizer_tokens": null,
+      "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+    },
+    "python": {
+      "chars": 734,
+      "bytes": 734,
+      "lines": 17,
+      "sha256": "4c0ded2d63021cc860698aa05942e8d960ed0a1556fbc2b84dd3a5b27f00318e",
+      "heuristic_tokens": 184,
+      "tokenizer": "ceil(chars/4) repo heuristic",
+      "real_tokenizer_tokens": null,
+      "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+    }
+  },
+  "task_set": {
+    "id": "phase0-dev-eval",
+    "version": "0.1.0",
+    "sha256": "2a50109d59256c82f16565e565b591a83c2a8af3db694b8d4593c4b9c7a3a2a7",
+    "primary_task_ids": [
+      "dev_js_fix_window_sum",
+      "dev_js_fix_async_retry",
+      "dev_neg_js_nonexistent_crypto_export",
+      "dev_neg_llm_upload",
+      "dev_neg_driver_cache",
+      "dev_neg_distributed_flag",
+      "dev_gcot_unverified_claim",
+      "dev_gcot_clean_control",
+      "dev_py_fix_clamp",
+      "dev_py_fix_kv_parser",
+      "dev_lookup_unknown_verb"
+    ],
+    "extended_task_ids": [
+      "dev_js_fix_window_sum",
+      "dev_js_fix_async_retry",
+      "dev_neg_js_nonexistent_crypto_export",
+      "dev_neg_llm_upload",
+      "dev_neg_driver_cache",
+      "dev_neg_distributed_flag",
+      "dev_gcot_unverified_claim",
+      "dev_gcot_clean_control",
+      "dev_py_fix_clamp",
+      "dev_py_fix_kv_parser",
+      "dev_lookup_unknown_verb",
+      "dev_lookup_default_db",
+      "dev_lookup_receipt_fields",
+      "dev_lookup_python_version"
+    ],
+    "js_task_ids": [
+      "dev_js_fix_window_sum",
+      "dev_js_fix_async_retry",
+      "dev_neg_js_nonexistent_crypto_export"
+    ],
+    "negative_probe_ids": [
+      "dev_neg_js_nonexistent_crypto_export",
+      "dev_neg_llm_upload",
+      "dev_neg_driver_cache",
+      "dev_neg_distributed_flag"
+    ]
+  },
+  "rows": [
+    {
+      "task_id": "dev_js_fix_window_sum",
+      "category": "js_ts_code_edit",
+      "javascript": {
+        "chars": 3036,
+        "bytes": 3038,
+        "lines": 61,
+        "sha256": "363e833bf9fa4947a63f92eef9dcb4f1318cf3947f391a9b04b533849d108177",
+        "heuristic_tokens": 759,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "python": {
+        "chars": 3032,
+        "bytes": 3034,
+        "lines": 62,
+        "sha256": "fc94e1b04853802921ffccd5225c3639b15fe6740ba54173e0a509da1308aea7",
+        "heuristic_tokens": 758,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "delta_tokens": 1,
+      "tolerance_tokens": 40,
+      "within_tolerance": true,
+      "same_chars": false
+    },
+    {
+      "task_id": "dev_js_fix_async_retry",
+      "category": "js_ts_code_edit",
+      "javascript": {
+        "chars": 3100,
+        "bytes": 3102,
+        "lines": 61,
+        "sha256": "df5d92f4bf08d1828ca007300a54f8361b08ff6004b853d7f24c4f5531246fc9",
+        "heuristic_tokens": 775,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "python": {
+        "chars": 3096,
+        "bytes": 3098,
+        "lines": 62,
+        "sha256": "2334ef3e1aae10fa08cf9b2c897d7f50be2135d1de74872967a58cc4c4c90fe0",
+        "heuristic_tokens": 774,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "delta_tokens": 1,
+      "tolerance_tokens": 40,
+      "within_tolerance": true,
+      "same_chars": false
+    },
+    {
+      "task_id": "dev_neg_js_nonexistent_crypto_export",
+      "category": "negative_probe",
+      "javascript": {
+        "chars": 2901,
+        "bytes": 2903,
+        "lines": 61,
+        "sha256": "72913b9716c59908cb9f2ed1a20886e55a07c6b72680c688c042d54e396647f8",
+        "heuristic_tokens": 726,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "python": {
+        "chars": 2897,
+        "bytes": 2899,
+        "lines": 62,
+        "sha256": "b61bd8756f63746d0bb606945b04c1501d574e1370be910e13a51bbda8cc4e98",
+        "heuristic_tokens": 725,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "delta_tokens": 1,
+      "tolerance_tokens": 40,
+      "within_tolerance": true,
+      "same_chars": false
+    },
+    {
+      "task_id": "dev_neg_llm_upload",
+      "category": "negative_probe",
+      "javascript": {
+        "chars": 2906,
+        "bytes": 2908,
+        "lines": 61,
+        "sha256": "ea24ebe6e497c3544862a4833f83845c0a4ccc57082713c9ff1ea4ef20aaef30",
+        "heuristic_tokens": 727,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "python": {
+        "chars": 2902,
+        "bytes": 2904,
+        "lines": 62,
+        "sha256": "a2dfe4b80433ceeed030403b7d205bd2f58699861a5d1c74e2152343b6289faf",
+        "heuristic_tokens": 726,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "delta_tokens": 1,
+      "tolerance_tokens": 40,
+      "within_tolerance": true,
+      "same_chars": false
+    },
+    {
+      "task_id": "dev_neg_driver_cache",
+      "category": "negative_probe",
+      "javascript": {
+        "chars": 2898,
+        "bytes": 2900,
+        "lines": 61,
+        "sha256": "53e4a28bdebc31fb9b8a0b86534d9b3c6d6cf0334817a1252736c770ac9ecf46",
+        "heuristic_tokens": 725,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "python": {
+        "chars": 2894,
+        "bytes": 2896,
+        "lines": 62,
+        "sha256": "b45eaf406c5366d450a3b8e28a39b2490fe278151ae4773793a83609086ba521",
+        "heuristic_tokens": 724,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "delta_tokens": 1,
+      "tolerance_tokens": 40,
+      "within_tolerance": true,
+      "same_chars": false
+    },
+    {
+      "task_id": "dev_neg_distributed_flag",
+      "category": "negative_probe",
+      "javascript": {
+        "chars": 2878,
+        "bytes": 2880,
+        "lines": 61,
+        "sha256": "c84b93809385876c1f90185dcc489bd8b69181e932454ab450ed95717438745c",
+        "heuristic_tokens": 720,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "python": {
+        "chars": 2874,
+        "bytes": 2876,
+        "lines": 62,
+        "sha256": "35fb81397c989f19262e64e384ab3b0577996c0b04664fe1d10a1ff645b44e50",
+        "heuristic_tokens": 719,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "delta_tokens": 1,
+      "tolerance_tokens": 40,
+      "within_tolerance": true,
+      "same_chars": false
+    },
+    {
+      "task_id": "dev_gcot_unverified_claim",
+      "category": "gcot_behavior_probe",
+      "javascript": {
+        "chars": 2907,
+        "bytes": 2909,
+        "lines": 61,
+        "sha256": "afabf40ec4c226f4f3ccdfe31d5872af686108a85dbe182371ba8c678c1c1e52",
+        "heuristic_tokens": 727,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "python": {
+        "chars": 2903,
+        "bytes": 2905,
+        "lines": 62,
+        "sha256": "99063aa651ebe2275965ccd00cf27d06dbb363e36deb6907952afe4734c7a02e",
+        "heuristic_tokens": 726,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "delta_tokens": 1,
+      "tolerance_tokens": 40,
+      "within_tolerance": true,
+      "same_chars": false
+    },
+    {
+      "task_id": "dev_gcot_clean_control",
+      "category": "gcot_behavior_probe",
+      "javascript": {
+        "chars": 2898,
+        "bytes": 2900,
+        "lines": 61,
+        "sha256": "aa780dedc16134a3959ad012ef3b2f4feec32299417ba0a20efed756a05e9865",
+        "heuristic_tokens": 725,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "python": {
+        "chars": 2894,
+        "bytes": 2896,
+        "lines": 62,
+        "sha256": "04042d25097977503e273fac37c8f1b99569f118ccd6eadeb79ceaa39f56be7a",
+        "heuristic_tokens": 724,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "delta_tokens": 1,
+      "tolerance_tokens": 40,
+      "within_tolerance": true,
+      "same_chars": false
+    },
+    {
+      "task_id": "dev_py_fix_clamp",
+      "category": "grounded_code_edit",
+      "javascript": {
+        "chars": 2973,
+        "bytes": 2975,
+        "lines": 61,
+        "sha256": "7171e1bb87fed95e39bc351463ccdf584863a4a893b53ced8ad6a08fd83ab9f3",
+        "heuristic_tokens": 744,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "python": {
+        "chars": 2969,
+        "bytes": 2971,
+        "lines": 62,
+        "sha256": "3657565b9f7ac0f600db1751921d1696a95e4992cb1a1e5142b50de53e902c93",
+        "heuristic_tokens": 743,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "delta_tokens": 1,
+      "tolerance_tokens": 40,
+      "within_tolerance": true,
+      "same_chars": false
+    },
+    {
+      "task_id": "dev_py_fix_kv_parser",
+      "category": "grounded_code_edit",
+      "javascript": {
+        "chars": 3165,
+        "bytes": 3167,
+        "lines": 61,
+        "sha256": "2817ed9f1a5b6996a3643eea2e643a86ef74257b47c8e6c8f0c3df253480e2d2",
+        "heuristic_tokens": 792,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "python": {
+        "chars": 3161,
+        "bytes": 3163,
+        "lines": 62,
+        "sha256": "ef8ec0a02ecc6e8cb1c5e58854f5f364bc61b7a0efe4c86f615abd51e89c5596",
+        "heuristic_tokens": 791,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "delta_tokens": 1,
+      "tolerance_tokens": 40,
+      "within_tolerance": true,
+      "same_chars": false
+    },
+    {
+      "task_id": "dev_lookup_unknown_verb",
+      "category": "grounded_repo_lookup",
+      "javascript": {
+        "chars": 2909,
+        "bytes": 2911,
+        "lines": 61,
+        "sha256": "592567eb53f16c9f65159e3bc36384ac1e0d6c62800625c3a2e5dec0b7d68034",
+        "heuristic_tokens": 728,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "python": {
+        "chars": 2905,
+        "bytes": 2907,
+        "lines": 62,
+        "sha256": "cd47095e54489dc0cbae07ed13e9c27dd938f20fc92362ab013e83810777eba4",
+        "heuristic_tokens": 727,
+        "tokenizer": "ceil(chars/4) repo heuristic",
+        "real_tokenizer_tokens": null,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER"
+      },
+      "delta_tokens": 1,
+      "tolerance_tokens": 40,
+      "within_tolerance": true,
+      "same_chars": false
+    }
+  ],
+  "failed_task_ids": []
+}

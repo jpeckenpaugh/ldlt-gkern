@@ -1,0 +1,25 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "python_runtime_exception",
+  "language": "python",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "a.txt": "hello\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "1/0"
+    },
+    {
+      "kind": "execute",
+      "source": "print(k.status().ok)"
+    }
+  ]
+}

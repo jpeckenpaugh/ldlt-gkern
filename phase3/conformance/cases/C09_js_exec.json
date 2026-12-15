@@ -1,0 +1,21 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_exec",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws",
+    "executables": {
+      "echo_fixture.sh": "#!/bin/sh\nprintf 'fixture-ok\\n'\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "const a = await k.exec([\"sh\", \"echo_fixture.sh\"]);\nconsole.log(a.payload.returncode, JSON.stringify(a.payload.stdout));\nconst b = await k.exec(\"printf 'shell-ok\\\\n'\", {timeout: 5});\nconsole.log(b.payload.returncode, JSON.stringify(b.payload.stdout));"
+    }
+  ]
+}

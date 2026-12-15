@@ -1,0 +1,11 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "measure_py_status",
+  "language": "python",
+  "workspace": {"name": "ws", "files": {"a.txt": "measure\n"}},
+  "session": {"session_id": "measure-py"},
+  "limits": {},
+  "steps": [
+    {"kind": "execute", "source": "print(k.status().ok)"}
+  ]
+}

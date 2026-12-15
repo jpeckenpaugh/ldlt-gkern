@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gkh.local/phase3/schemas/input.schema.json",
+  "title": "GKH Phase 3 deterministic code-mode scenario input",
+  "description": "Input to `gkh-code-mode-host run --input <file>`. Describes one isolated session (workspace fixture, language, budgets) and 1..16 extract/execute steps. No model endpoint or LLM configuration belongs here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "language", "workspace", "session", "limits", "steps"],
+  "properties": {
+    "schema_version": {"const": "gkh-codemode-input/1.0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+    "description": {"type": "string", "minLength": 1},
+    "language": {
+      "enum": ["javascript", "python"],
+      "description": "Model-facing code language for every step in this scenario."
+    },
+    "workspace": {"$ref": "#/$defs/workspace"},
+    "session": {"$ref": "#/$defs/session"},
+    "allowed_verbs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/verb"},
+      "default": ["read", "write", "patch", "edit", "exec", "search", "status", "audit_deliverables"],
+      "description": "Host broker whitelist. A call to any verb not listed is rejected with PermissionDenied and never reaches the kernel."
+    },
+    "allow_plugins": {
+      "const": false,
+      "default": false,
+      "description": "Reserved. Phase 3 prototype supports core verbs only; true is rejected as UnsupportedFeature (input/harness error, exit 2)."
+    },
+    "limits": {"$ref": "#/$defs/limits"},
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {"$ref": "#/$defs/step"},
+      "description": "Steps run sequentially in one session. A wall timeout or runtime crash terminates the runtime for the rest of the scenario (no respawn)."
+    }
+  },
+  "$defs": {
+    "verb": {
+      "enum": ["read", "write", "patch", "edit", "exec", "search", "status", "audit_deliverables"]
+    },
+    "safeRelPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._@+/-]+$",
+      "description": "Workspace-relative POSIX path without leading slash or `..` components."
+    },
+    "workspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+$", "default": "ws"},
+        "files": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/safeRelPath"},
+          "additionalProperties": {"type": "string"},
+          "default": {},
+          "description": "UTF-8 text files created under <TMP>/<name>, mode 0644; parent dirs created. Keys are safe workspace-relative paths."
+        },
+        "executables": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/safeRelPath"},
+          "additionalProperties": {"type": "string"},
+          "default": {},
+          "description": "UTF-8 text files created with mode 0755 under <TMP>/<name> (e.g. fixture helper scripts). Keys are safe workspace-relative paths."
+        },
+        "dirs": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/safeRelPath"},
+          "default": [],
+          "description": "Empty directories created under <TMP>/<name>."
+        },
+        "git": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "init": {"type": "boolean", "default": false},
+            "branch": {"type": "string", "default": "main"},
+            "commit_message": {"type": "string", "default": "initial fixture"},
+            "commit_all": {"type": "boolean", "default": true}
+          }
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["session_id"],
+      "properties": {
+        "session_id": {"type": "string", "minLength": 1},
+        "atheneum_db_rel": {"type": "string", "minLength": 1, "default": "missing_atheneum.db"},
+        "env": {
+          "type": "object",
+          "additionalProperties": {"type": "string"},
+          "default": {},
+          "description": "Extra environment variables merged over the Phase 2 isolated kernel env (for k.exec and plugin-free commands). Never passed to the JS/Python runner process."
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "per_call_budget": {
+          "type": "integer", "minimum": 1, "maximum": 2000, "default": 1200,
+          "description": "Ceiling on the token budget of every k.call. Omitted model budget uses the verb default clamped to per_call_budget; an explicit model budget > per_call_budget is rejected with BudgetExceeded (no silent clamp)."
+        },
+        "wall_timeout_ms": {
+          "type": "integer", "minimum": 50, "maximum": 120000, "default": 10000,
+          "description": "Per-execute-step wall deadline, host-enforced. Steps may only lower it."
+        },
+        "output_cap_bytes": {
+          "type": "integer", "minimum": 1, "maximum": 262144, "default": 16384,
+          "description": "Total UTF-8 byte cap across captured console stdout+stderr per execute step. Steps may only lower it."
+        },
+        "max_k_calls": {
+          "type": "integer", "minimum": 1, "maximum": 256, "default": 32,
+          "description": "Maximum host k.call requests (successful and rejected) per execute step, excluding calls rejected before reaching the host. Steps may only lower it."
+        },
+        "max_source_bytes": {
+          "type": "integer", "minimum": 1, "maximum": 262144, "default": 65536,
+          "description": "Maximum UTF-8 byte length of source text accepted for execution."
+        },
+        "max_frame_bytes": {
+          "type": "integer", "minimum": 1024, "maximum": 4194304, "default": 1048576,
+          "description": "Maximum size of one NDJSON protocol frame (including newline). Host rejects larger runner frames as ProtocolError."
+        }
+      }
+    },
+    "stepExecuteFields": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "budget": {
+          "type": "integer", "minimum": 1, "maximum": 2000,
+          "description": "Optional per-step per-call budget ceiling; must be <= limits.per_call_budget (else harness error exit 2)."
+        },
+        "wall_timeout_ms": {
+          "type": "integer", "minimum": 50, "maximum": 120000,
+          "description": "Optional per-step deadine; must be <= limits.wall_timeout_ms."
+        },
+        "output_cap_bytes": {
+          "type": "integer", "minimum": 1, "maximum": 262144,
+          "description": "Optional per-step console cap; must be <= limits.output_cap_bytes."
+        },
+        "max_k_calls": {
+          "type": "integer", "minimum": 1, "maximum": 256,
+          "description": "Optional per-step call cap; must be <= limits.max_k_calls."
+        }
+      }
+    },
+    "step": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "response_text"],
+          "properties": {
+            "kind": {"const": "extract"},
+            "response_text": {"type": "string"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "source"],
+          "properties": {
+            "kind": {"const": "execute"},
+            "source": {"type": "string"},
+            "budget": {"type": "integer", "minimum": 1, "maximum": 2000},
+            "wall_timeout_ms": {"type": "integer", "minimum": 50, "maximum": 120000},
+            "output_cap_bytes": {"type": "integer", "minimum": 1, "maximum": 262144},
+            "max_k_calls": {"type": "integer", "minimum": 1, "maximum": 256}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "response_text"],
+          "properties": {
+            "kind": {"const": "execute"},
+            "response_text": {"type": "string"},
+            "budget": {"type": "integer", "minimum": 1, "maximum": 2000},
+            "wall_timeout_ms": {"type": "integer", "minimum": 50, "maximum": 120000},
+            "output_cap_bytes": {"type": "integer", "minimum": 1, "maximum": 262144},
+            "max_k_calls": {"type": "integer", "minimum": 1, "maximum": 256}
+          }
+        }
+      ]
+    }
+  }
+}

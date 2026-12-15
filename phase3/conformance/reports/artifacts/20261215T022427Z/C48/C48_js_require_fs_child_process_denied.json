@@ -1,0 +1,135 @@
+{
+  "schema_version": "gkh-codemode-result/1.0",
+  "scenario_id": "js_require_fs_child_process_denied",
+  "language": "javascript",
+  "runtime": {
+    "kind": "node",
+    "version": "v26.12.0",
+    "permission_model": true,
+    "flags": [
+      "--permission",
+      "--allow-fs-read=/Users/jarad/git/ldlt-gkern/phase3/runtimes",
+      "/Users/jarad/git/ldlt-gkern/phase3/runtimes/js_runner.js"
+    ]
+  },
+  "session": {
+    "workspace_name": "ws",
+    "session_id": "s1"
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "status": "error",
+      "error": {
+        "class": "ReferenceError",
+        "message": "require is not defined",
+        "phase": "execute"
+      },
+      "extraction": null,
+      "source_executed": "require('fs').readFileSync('a.txt','utf8')",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 1,
+      "console": [],
+      "stdout": "",
+      "stderr": "",
+      "output_bytes": 0,
+      "output_truncated": false,
+      "call_count": 0,
+      "responses": [],
+      "receipts": [],
+      "host_errors": [],
+      "observation_token_estimate": 0
+    },
+    {
+      "kind": "execute",
+      "status": "error",
+      "error": {
+        "class": "ReferenceError",
+        "message": "require is not defined",
+        "phase": "execute"
+      },
+      "extraction": null,
+      "source_executed": "require('child_process').execSync('true')",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 0,
+      "console": [],
+      "stdout": "",
+      "stderr": "",
+      "output_bytes": 0,
+      "output_truncated": false,
+      "call_count": 0,
+      "responses": [],
+      "receipts": [],
+      "host_errors": [],
+      "observation_token_estimate": 0
+    },
+    {
+      "kind": "execute",
+      "status": "error",
+      "error": {
+        "class": "TypeError",
+        "message": "A dynamic import callback was not specified.",
+        "phase": "execute"
+      },
+      "extraction": null,
+      "source_executed": "import('node:fs').then(m => console.log(m.readFileSync('a.txt','utf8')), e => { throw e; })",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 0,
+      "console": [],
+      "stdout": "",
+      "stderr": "",
+      "output_bytes": 0,
+      "output_truncated": false,
+      "call_count": 0,
+      "responses": [],
+      "receipts": [],
+      "host_errors": [],
+      "observation_token_estimate": 0
+    },
+    {
+      "kind": "execute",
+      "status": "error",
+      "error": {
+        "class": "ReferenceError",
+        "message": "fetch is not defined",
+        "phase": "execute"
+      },
+      "extraction": null,
+      "source_executed": "fetch('http://127.0.0.1:1')",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 0,
+      "console": [],
+      "stdout": "",
+      "stderr": "",
+      "output_bytes": 0,
+      "output_truncated": false,
+      "call_count": 0,
+      "responses": [],
+      "receipts": [],
+      "host_errors": [],
+      "observation_token_estimate": 0
+    }
+  ],
+  "status": "error",
+  "totals": {
+    "duration_ms": 60,
+    "k_calls": 0,
+    "receipt_count": 0,
+    "observation_token_estimate": 0,
+    "output_bytes": 0
+  },
+  "snapshot": {
+    "workspace_files": {
+      "a.txt": {
+        "sha256": "037a18d2a4fac7ee39dd1d561f0ea83458d58f56f249372edcb05ddb6dfcc7b5",
+        "size": 27,
+        "encoding": "utf8",
+        "text": "SECRET-FIXTURE-DO-NOT-READ\n"
+      }
+    }
+  }
+}

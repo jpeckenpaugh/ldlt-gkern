@@ -1,0 +1,23 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "python_max_k_calls",
+  "language": "python",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "a.txt": "hello\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {
+    "max_k_calls": 2
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "for i in range(3):\n    try:\n        r = k.status()\n        print(\"ok\")\n    except KernelCallError as e:\n        print(\"KernelCallError|\" + str(e).split(\":\")[0])"
+    }
+  ]
+}

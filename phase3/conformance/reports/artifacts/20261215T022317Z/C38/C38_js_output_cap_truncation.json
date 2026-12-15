@@ -1,0 +1,57 @@
+{
+  "schema_version": "gkh-codemode-result/1.0",
+  "scenario_id": "js_output_cap_truncation",
+  "language": "javascript",
+  "runtime": {
+    "kind": "node",
+    "version": "v26.12.0",
+    "permission_model": true,
+    "flags": [
+      "--permission",
+      "--allow-fs-read=/Users/jarad/git/ldlt-gkern/phase3/runtimes",
+      "/Users/jarad/git/ldlt-gkern/phase3/runtimes/js_runner.js"
+    ]
+  },
+  "session": {
+    "workspace_name": "ws",
+    "session_id": "s1"
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "status": "ok",
+      "error": null,
+      "extraction": null,
+      "source_executed": "console.log(\"0123456789abcdefghij\"); console.log(\"more\");",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 0,
+      "console": [
+        {
+          "stream": "stdout",
+          "text": "0123456789"
+        }
+      ],
+      "stdout": "0123456789",
+      "stderr": "",
+      "output_bytes": 10,
+      "output_truncated": true,
+      "call_count": 0,
+      "responses": [],
+      "receipts": [],
+      "host_errors": [],
+      "observation_token_estimate": 0
+    }
+  ],
+  "status": "ok",
+  "totals": {
+    "duration_ms": 35,
+    "k_calls": 0,
+    "receipt_count": 0,
+    "observation_token_estimate": 0,
+    "output_bytes": 10
+  },
+  "snapshot": {
+    "workspace_files": {}
+  }
+}

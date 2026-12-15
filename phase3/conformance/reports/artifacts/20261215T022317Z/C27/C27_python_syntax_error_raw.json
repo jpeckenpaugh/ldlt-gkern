@@ -1,0 +1,56 @@
+{
+  "schema_version": "gkh-codemode-result/1.0",
+  "scenario_id": "python_syntax_error_raw",
+  "language": "python",
+  "runtime": {
+    "kind": "python",
+    "version": "3.15.0",
+    "permission_model": false,
+    "flags": [
+      "-I",
+      "-B",
+      "/Users/jarad/git/ldlt-gkern/phase3/runtimes/python_runner.py"
+    ]
+  },
+  "session": {
+    "workspace_name": "ws",
+    "session_id": "s1"
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "status": "error",
+      "error": {
+        "class": "SyntaxError",
+        "message": "invalid syntax (<model>, line 1)",
+        "phase": "validate"
+      },
+      "extraction": null,
+      "source_executed": "def broken(:",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 0,
+      "console": [],
+      "stdout": "",
+      "stderr": "",
+      "output_bytes": 0,
+      "output_truncated": false,
+      "call_count": 0,
+      "responses": [],
+      "receipts": [],
+      "host_errors": [],
+      "observation_token_estimate": 0
+    }
+  ],
+  "status": "error",
+  "totals": {
+    "duration_ms": 26,
+    "k_calls": 0,
+    "receipt_count": 0,
+    "observation_token_estimate": 0,
+    "output_bytes": 0
+  },
+  "snapshot": {
+    "workspace_files": {}
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "artifacts": [
+    {
+      "path": "dry_run.json",
+      "sha256": "99706f6eb47864026e659db8edaba3e431d9b19dae1fc040bfa63445296beaf1",
+      "size": 3196,
+      "type": "file"
+    },
+    {
+      "path": "prompt_parity.json",
+      "sha256": "eeac1fdcf8be2fdfaca0f7916f4493e35b93ed893545167f0eec708ef5c01e40",
+      "size": 13382,
+      "type": "file"
+    }
+  ],
+  "config": {
+    "canonical_sha256": "8a3a65bbb75ef5c5a5d923c7428b1a8abd3714b12651ff5f33c69ab27b24ed14",
+    "path": "/Users/jarad/git/ldlt-gkern/phase3/eval/configs/phase3-eval-deferred.json",
+    "sha256": "933e6881f757ad4bc37314895b35eea57795866dc791d3957e3a17a4b579c624"
+  },
+  "eval": {
+    "path": "/Users/jarad/git/ldlt-gkern/experiments/dev_eval/tasks.json",
+    "sha256": "2a50109d59256c82f16565e565b591a83c2a8af3db694b8d4593c4b9c7a3a2a7",
+    "task_set_id": "phase0-dev-eval"
+  },
+  "experiment_id": "phase3-paired-eval",
+  "git": {
+    "parent": {
+      "available": true,
+      "dirty": true,
+      "error": null,
+      "sha": "2f33ac11ff292927417b6101dd249dee853b5989",
+      "status_count": 1
+    },
+    "submodule": {
+      "available": true,
+      "dirty": false,
+      "error": null,
+      "path": "grounded-kernel",
+      "sha": "d147e8fc9b4e7b81fe915636bb87f88753635bd8",
+      "status_count": 0
+    }
+  },
+  "metrics": {
+    "dry_run": true,
+    "extended_tasks": 14,
+    "primary_tasks": 11,
+    "prompt_pairs_measured": 11,
+    "prompt_parity_max_delta_tokens": 1
+  },
+  "model": {
+    "decoding_params": {
+      "max_tokens": 1024,
+      "seed": null,
+      "stop": [
+        "DONE",
+        "UNKNOWN"
+      ],
+      "temperature": 0,
+      "top_p": 1
+    },
+    "endpoint_base_url": "",
+    "model_id": "unavailable-no-endpoint"
+  },
+  "notes": "Deterministic dry-run only; no model endpoint configured and no model-dependent scores, tokens, latency, or cost were produced.",
+  "outcome": {
+    "failure_classification": "DEFERRED_NO_ENDPOINT",
+    "terminal_diagnostics": {
+      "deferred_reason": "DEFERRED_NO_ENDPOINT",
+      "dry_run": true,
+      "model_calls": 0
+    },
+    "verdict": "DEFERRED_NO_ENDPOINT"
+  },
+  "phase": "phase3",
+  "prompt_config": {
+    "path": "/Users/jarad/git/ldlt-gkern/phase3/eval/configs/prompt-config.json",
+    "sha256": "74c8f16615ca9ddbc722db81f42ba65284e4a6adf6f629e943a140104395a202",
+    "source": "file"
+  },
+  "provenance": {
+    "adapter": {
+      "name": "gkh-code-mode-host",
+      "sha256": null,
+      "version": "phase3"
+    },
+    "harness_version": "gkh-experiments/0.1.0",
+    "permission_policy": {
+      "allow_network": false,
+      "allow_plugins": false,
+      "profile": "host-enforced-code-mode"
+    },
+    "runtime": {
+      "name": "node+python",
+      "sha256": null,
+      "version": "3.9.6"
+    },
+    "sandbox": {
+      "caveat": "Node vm and Python restricted globals are not hard sandboxes",
+      "hard_sandbox": false,
+      "profile": "node-permission-model+vm; python-restricted-globals"
+    }
+  },
+  "run_id": "phase3-eval-dryrun-2026-12-15t02-16-21z",
+  "schema_version": "1.0.0",
+  "status": "skipped",
+  "timestamps": {
+    "created_utc": "2026-12-15T02:16:21.944664Z",
+    "end_utc": "2026-12-15T02:16:21.944662Z",
+    "start_utc": "2026-12-15T02:16:21.944531Z"
+  },
+  "track": "deferred-eval"
+}

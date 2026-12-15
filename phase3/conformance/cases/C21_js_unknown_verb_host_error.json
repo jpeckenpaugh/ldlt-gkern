@@ -1,0 +1,22 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_unknown_verb_host_error",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws"
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "try { await k.call(\"git_status\", {}); } catch (e) { console.log(e.class); }"
+    },
+    {
+      "kind": "execute",
+      "source": "await k.call(\"git_status\", {});"
+    }
+  ]
+}

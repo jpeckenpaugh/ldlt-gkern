@@ -1,0 +1,21 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "py_read",
+  "language": "python",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "src/a.py": "line1\nline2\nline3\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "print(k.read(\"src/a.py\", start_line=2, end_line=2).payload)"
+    }
+  ]
+}

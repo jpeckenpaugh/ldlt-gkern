@@ -1,0 +1,243 @@
+{
+  "commands": [
+    "cargo build --locked --offline (optional --build)",
+    "/Users/jarad/git/ldlt-gkern/phase3/host-rs/target/debug/gkh-code-mode-host --version",
+    "/Users/jarad/git/ldlt-gkern/phase3/host-rs/target/debug/gkh-code-mode-host run --input phase3/measurements/cases/measure_{js,py}_status.json ...",
+    "/Users/jarad/git/ldlt-gkern/phase3/host-rs/target/debug/gkh-code-mode-host extract --language javascript --input phase3/measurements/cases/extract_js.txt"
+  ],
+  "conformance": {
+    "generated_at": "2026-12-15T02:24:27Z",
+    "green": true,
+    "node_permission_network_informational": "rc=0 stdout='NET_ERR:ERR_ACCESS_DENIED' stderr=''",
+    "security": {
+      "host_source_audit": {
+        "ok": true,
+        "status": null
+      },
+      "host_stdout_purity_probe": {
+        "ok": null,
+        "status": null
+      },
+      "node_permission_probe": {
+        "ok": null,
+        "status": null
+      },
+      "runtime_source_audit": {
+        "ok": true,
+        "status": null
+      }
+    },
+    "status": "COMPLETE",
+    "totals": {
+      "failed": 0,
+      "passed": 58,
+      "pending": 0,
+      "skipped": 0,
+      "total": 58
+    }
+  },
+  "environment": {
+    "host": "/Users/jarad/git/ldlt-gkern/phase3/host-rs/target/debug/gkh-code-mode-host",
+    "host_version": {
+      "argv": [
+        "/Users/jarad/git/ldlt-gkern/phase3/host-rs/target/debug/gkh-code-mode-host",
+        "--version"
+      ],
+      "first_line": "gkh-code-mode-host 0.1.0 (gkh-codemode/1.0)",
+      "returncode": 0
+    },
+    "node": "/Users/jarad/.nvm/versions/node/v26.12.0/bin/node",
+    "node_version": {
+      "argv": [
+        "/Users/jarad/.nvm/versions/node/v26.12.0/bin/node",
+        "--version"
+      ],
+      "first_line": "v26.12.0",
+      "returncode": 0
+    },
+    "python": "/Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python",
+    "python_version": {
+      "argv": [
+        "/Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python",
+        "--version"
+      ],
+      "first_line": "Python 3.15.0",
+      "returncode": 0
+    },
+    "runtimes_dir": "/Users/jarad/git/ldlt-gkern/phase3/runtimes"
+  },
+  "extraction": {
+    "methods": [
+      "fence_language",
+      "fence_language",
+      "fence_language",
+      "fence_language",
+      "fence_language"
+    ],
+    "repeats": 5,
+    "wall_ms": {
+      "max": 56,
+      "mean": 42.2,
+      "median": 39,
+      "min": 37,
+      "n": 5
+    }
+  },
+  "generated_at": "2026-12-15T02:24:48Z",
+  "note": "No LLM/network calls. Values are measured from real host processes; null/pending fields are never fabricated.",
+  "pending_fields": [],
+  "per_language": {
+    "javascript": {
+      "failures": [],
+      "k_calls": {
+        "max": 1,
+        "mean": 1.0,
+        "median": 1,
+        "min": 1,
+        "n": 5
+      },
+      "memory_probe": {
+        "ok": true,
+        "peak_rss_kb": 63440,
+        "stderr_tail": "",
+        "wall_ms": 309
+      },
+      "memory_probe_peak_rss_kb": {
+        "max": 63440,
+        "mean": 63440.0,
+        "median": 63440,
+        "min": 63440,
+        "n": 1
+      },
+      "memory_probe_peak_rss_mb": {
+        "max": 61.953125,
+        "mean": 61.953125,
+        "median": 61.953125,
+        "min": 61.953125,
+        "n": 1
+      },
+      "observation_token_estimate": {
+        "max": 651,
+        "mean": 651.0,
+        "median": 651,
+        "min": 651,
+        "n": 5
+      },
+      "output_bytes": {
+        "max": 5,
+        "mean": 5.0,
+        "median": 5,
+        "min": 5,
+        "n": 5
+      },
+      "peak_rss_kb": {
+        "max": 56784,
+        "mean": 55932.8,
+        "median": 55952,
+        "min": 55104,
+        "n": 5
+      },
+      "peak_rss_mb": {
+        "max": 55.453125,
+        "mean": 54.621875,
+        "median": 54.640625,
+        "min": 53.8125,
+        "n": 5
+      },
+      "repeats": 5,
+      "wall_ms": {
+        "max": 55,
+        "mean": 53.4,
+        "median": 54,
+        "min": 52,
+        "n": 5
+      }
+    },
+    "python": {
+      "failures": [],
+      "k_calls": {
+        "max": 1,
+        "mean": 1.0,
+        "median": 1,
+        "min": 1,
+        "n": 5
+      },
+      "memory_probe": {
+        "ok": true,
+        "peak_rss_kb": 25520,
+        "stderr_tail": "",
+        "wall_ms": 86
+      },
+      "memory_probe_peak_rss_kb": {
+        "max": 25520,
+        "mean": 25520.0,
+        "median": 25520,
+        "min": 25520,
+        "n": 1
+      },
+      "memory_probe_peak_rss_mb": {
+        "max": 24.921875,
+        "mean": 24.921875,
+        "median": 24.921875,
+        "min": 24.921875,
+        "n": 1
+      },
+      "observation_token_estimate": {
+        "max": 651,
+        "mean": 651.0,
+        "median": 651,
+        "min": 651,
+        "n": 5
+      },
+      "output_bytes": {
+        "max": 5,
+        "mean": 5.0,
+        "median": 5,
+        "min": 5,
+        "n": 5
+      },
+      "peak_rss_kb": {
+        "max": 25520,
+        "mean": 24889.6,
+        "median": 24928,
+        "min": 24112,
+        "n": 5
+      },
+      "peak_rss_mb": {
+        "max": 24.921875,
+        "mean": 24.30625,
+        "median": 24.34375,
+        "min": 23.546875,
+        "n": 5
+      },
+      "repeats": 5,
+      "wall_ms": {
+        "max": 56,
+        "mean": 41.0,
+        "median": 38,
+        "min": 36,
+        "n": 5
+      }
+    }
+  },
+  "prompts": {
+    "javascript_tokens_median": 727,
+    "max_delta_tokens": 1,
+    "primary_tasks": 11,
+    "python_tokens_median": 726,
+    "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER",
+    "status": "PASS",
+    "template_sha256": "fbe4109723f0ffdbec0596399073062a4980decf7a235e4870762ce7852b35ab",
+    "tokenizer": "ceil(chars/4) repo heuristic"
+  },
+  "schema_version": "gkh-phase3-measurements/1.0",
+  "startup_ms": {
+    "max": 19,
+    "mean": 17.6,
+    "median": 17,
+    "min": 17,
+    "n": 5
+  },
+  "startup_peak_rss_kb": null,
+  "status": "COMPLETE"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_invalid_arguments_unknown_key",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "a.txt": "hello\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "try { await k.call(\"read\", {path: \"a.txt\", nope: 1}); } catch (e) { console.log(e.class); }"
+    }
+  ]
+}

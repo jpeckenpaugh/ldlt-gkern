@@ -1,0 +1,22 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "python_cross_step_workspace_persistence",
+  "language": "python",
+  "workspace": {
+    "name": "ws"
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "w = k.write(\"state.txt\", \"v1\\n\")\nprint(w.ok)"
+    },
+    {
+      "kind": "execute",
+      "source": "r = k.read(\"state.txt\")\nprint(r.payload.content.strip())\ne = k.edit(\"state.txt\", search=\"v1\", replace=\"v2\")\nprint(e.ok)"
+    }
+  ]
+}

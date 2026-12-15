@@ -1,0 +1,21 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "python_shutdown_and_no_orphans",
+  "language": "python",
+  "workspace": {
+    "name": "ws",
+    "executables": {
+      "spawn_child.sh": "#!/bin/sh\nsleep 60 &\nwait\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "r = k.exec([\"sh\", \"-c\", \"sleep 60\"], timeout=1)\nprint(r.payload.returncode, r.payload.timed_out)"
+    }
+  ]
+}

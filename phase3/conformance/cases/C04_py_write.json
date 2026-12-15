@@ -1,0 +1,21 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "py_write",
+  "language": "python",
+  "workspace": {
+    "name": "ws",
+    "dirs": [
+      "src"
+    ]
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "w = k.write(\"src/new.txt\", \"hello\\n\")\nprint(w.payload.written)\nr = k.read(\"src/new.txt\")\nprint(r.payload.content)"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": "gkh-codemode-result/1.0",
+  "scenario_id": "py_edit",
+  "language": "python",
+  "runtime": {
+    "kind": "python",
+    "version": "3.15.0",
+    "permission_model": false,
+    "flags": [
+      "-I",
+      "-B",
+      "/Users/jarad/git/ldlt-gkern/phase3/runtimes/python_runner.py"
+    ]
+  },
+  "session": {
+    "workspace_name": "ws",
+    "session_id": "s1"
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "status": "ok",
+      "error": null,
+      "extraction": null,
+      "source_executed": "r = k.edit(\"f.txt\", search=\"beta\", replace=\"BETA\")\nprint(r.payload.patched)",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 0,
+      "console": [
+        {
+          "stream": "stdout",
+          "text": "True\n"
+        }
+      ],
+      "stdout": "True\n",
+      "stderr": "",
+      "output_bytes": 5,
+      "output_truncated": false,
+      "call_count": 1,
+      "responses": [
+        {
+          "verb": "edit",
+          "payload": {
+            "path": "f.txt",
+            "patched": true,
+            "occurrences_found": 1
+          },
+          "token_estimate": 14,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 400,
+          "truncated": false,
+          "provenance": {
+            "commands": [
+              {
+                "argv": [
+                  "edit",
+                  "f.txt"
+                ],
+                "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-3frwx3lhjw8h/ws",
+                "returncode": 0,
+                "stdout": "edited 1 occurrence in f.txt",
+                "stderr": "",
+                "started_at": "2026-12-15T02:24:31.359187+00:00",
+                "duration_ms": 1,
+                "timed_out": false,
+                "stdin": "",
+                "sha256": "",
+                "prev_sha256": ""
+              }
+            ],
+            "timestamp": "2026-12-15T02:24:31.359199+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-3frwx3lhjw8h/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        }
+      ],
+      "receipts": [
+        {
+          "argv": [
+            "edit",
+            "f.txt"
+          ],
+          "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-3frwx3lhjw8h/ws",
+          "returncode": 0,
+          "stdout": "edited 1 occurrence in f.txt",
+          "stderr": "",
+          "started_at": "2026-12-15T02:24:31.359187+00:00",
+          "duration_ms": 1,
+          "timed_out": false,
+          "stdin": "",
+          "sha256": "74ab0fcfafe37bbcc7340f6dde8f7c7942f7f51dae71d65e53d388d9f35de6e5",
+          "prev_sha256": ""
+        }
+      ],
+      "host_errors": [],
+      "observation_token_estimate": 14
+    }
+  ],
+  "status": "ok",
+  "totals": {
+    "duration_ms": 41,
+    "k_calls": 1,
+    "receipt_count": 1,
+    "observation_token_estimate": 14,
+    "output_bytes": 5
+  },
+  "snapshot": {
+    "workspace_files": {
+      "f.txt": {
+        "sha256": "69726aa4696684f51191101c90b115e8cf6e01d6339e158d01b69ca692562fbf",
+        "size": 11,
+        "encoding": "utf8",
+        "text": "alpha\nBETA\n"
+      }
+    }
+  }
+}

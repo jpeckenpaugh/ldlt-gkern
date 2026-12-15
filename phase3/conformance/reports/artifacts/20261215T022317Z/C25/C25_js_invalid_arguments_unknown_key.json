@@ -1,0 +1,71 @@
+{
+  "schema_version": "gkh-codemode-result/1.0",
+  "scenario_id": "js_invalid_arguments_unknown_key",
+  "language": "javascript",
+  "runtime": {
+    "kind": "node",
+    "version": "v26.12.0",
+    "permission_model": true,
+    "flags": [
+      "--permission",
+      "--allow-fs-read=/Users/jarad/git/ldlt-gkern/phase3/runtimes",
+      "/Users/jarad/git/ldlt-gkern/phase3/runtimes/js_runner.js"
+    ]
+  },
+  "session": {
+    "workspace_name": "ws",
+    "session_id": "s1"
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "status": "ok",
+      "error": null,
+      "extraction": null,
+      "source_executed": "try { await k.call(\"read\", {path: \"a.txt\", nope: 1}); } catch (e) { console.log(e.class); }",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 0,
+      "console": [
+        {
+          "stream": "stdout",
+          "text": "InvalidArguments\n"
+        }
+      ],
+      "stdout": "InvalidArguments\n",
+      "stderr": "",
+      "output_bytes": 17,
+      "output_truncated": false,
+      "call_count": 1,
+      "responses": [],
+      "receipts": [],
+      "host_errors": [
+        {
+          "call_id": 1,
+          "verb": "read",
+          "class": "InvalidArguments",
+          "message": "unknown argument 'nope'"
+        }
+      ],
+      "observation_token_estimate": 0
+    }
+  ],
+  "status": "ok",
+  "totals": {
+    "duration_ms": 34,
+    "k_calls": 1,
+    "receipt_count": 0,
+    "observation_token_estimate": 0,
+    "output_bytes": 17
+  },
+  "snapshot": {
+    "workspace_files": {
+      "a.txt": {
+        "sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03",
+        "size": 6,
+        "encoding": "utf8",
+        "text": "hello\n"
+      }
+    }
+  }
+}

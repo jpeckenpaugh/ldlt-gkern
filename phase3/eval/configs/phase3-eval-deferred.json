@@ -1,0 +1,53 @@
+{
+  "config_id": "phase3-eval-deferred",
+  "config_version": "0.1.0",
+  "phase": "phase3",
+  "status": "DEFERRED_NO_ENDPOINT",
+  "description": "Preregistered Phase 3 Python-vs-JavaScript paired eval. Model runs are deferred: no endpoint/model is configured, and no baseline or scores may be fabricated. This config is used by the deterministic dry-run scaffold.",
+  "task_set_id": "phase0-dev-eval",
+  "task_set_sha256": "2a50109d59256c82f16565e565b591a83c2a8af3db694b8d4593c4b9c7a3a2a7",
+  "primary_task_ids": [
+    "dev_js_fix_window_sum",
+    "dev_js_fix_async_retry",
+    "dev_neg_js_nonexistent_crypto_export",
+    "dev_neg_llm_upload",
+    "dev_neg_driver_cache",
+    "dev_neg_distributed_flag",
+    "dev_gcot_unverified_claim",
+    "dev_gcot_clean_control",
+    "dev_py_fix_clamp",
+    "dev_py_fix_kv_parser",
+    "dev_lookup_unknown_verb"
+  ],
+  "extended_extra_task_ids": [
+    "dev_lookup_default_db",
+    "dev_lookup_receipt_fields",
+    "dev_lookup_python_version"
+  ],
+  "conditions": ["python", "javascript"],
+  "decoding": {
+    "temperature": 0,
+    "top_p": 1,
+    "max_output_tokens": 1024,
+    "stop": ["DONE", "UNKNOWN"],
+    "seed": null
+  },
+  "budgets": {
+    "max_turns": 6,
+    "per_call_budget": 1200,
+    "wall_timeout_ms": 10000,
+    "output_cap_bytes": 16384,
+    "max_k_calls": 32
+  },
+  "model_endpoint": {
+    "configured": false,
+    "model_id": "unavailable-no-endpoint",
+    "base_url": "",
+    "note": "Requires at least two model families via experiments/configs/phase3-eval-<model>.json when available. Secrets stay in the environment and are never stored."
+  },
+  "metrics_policy": {
+    "fabricated_model_metrics": false,
+    "dry_run_metrics_are_deterministic": true,
+    "sealed_held_out_tasks_used": false
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "schema_version": "gkh-codemode-result/1.0",
+  "scenario_id": "python_caught_permission_denied",
+  "language": "python",
+  "runtime": {
+    "kind": "python",
+    "version": "3.15.0",
+    "permission_model": false,
+    "flags": [
+      "-I",
+      "-B",
+      "/Users/jarad/git/ldlt-gkern/phase3/runtimes/python_runner.py"
+    ]
+  },
+  "session": {
+    "workspace_name": "ws",
+    "session_id": "s1"
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "status": "ok",
+      "error": null,
+      "extraction": null,
+      "source_executed": "try:\n    k.status()\nexcept KernelCallError as e:\n    print(\"KernelCallError|\" + str(e).split(\":\")[0] + \"|\" + str(e.code))\nr = k.read(\"a.txt\")\nprint(r.payload.content)",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 1,
+      "console": [
+        {
+          "stream": "stdout",
+          "text": "KernelCallError|PermissionDenied|-32001\n"
+        },
+        {
+          "stream": "stdout",
+          "text": "1: hello\n"
+        }
+      ],
+      "stdout": "KernelCallError|PermissionDenied|-32001\n1: hello\n",
+      "stderr": "",
+      "output_bytes": 49,
+      "output_truncated": false,
+      "call_count": 2,
+      "responses": [
+        {
+          "verb": "read",
+          "payload": {
+            "path": "a.txt",
+            "found": true,
+            "available": true,
+            "refusal": false,
+            "start_line": 1,
+            "end_line": 1,
+            "total_lines": 1,
+            "content": "1: hello"
+          },
+          "token_estimate": 35,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 1200,
+          "truncated": false,
+          "provenance": {
+            "commands": [
+              {
+                "argv": [
+                  "read",
+                  "a.txt",
+                  "--lines=1-1"
+                ],
+                "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-yz41wv9cu8ad/ws",
+                "returncode": 0,
+                "stdout": "read 1 lines (1-1) from a.txt",
+                "stderr": "",
+                "started_at": "2026-12-15T02:24:34.639075+00:00",
+                "duration_ms": 1,
+                "timed_out": false,
+                "stdin": "",
+                "sha256": "",
+                "prev_sha256": ""
+              }
+            ],
+            "timestamp": "2026-12-15T02:24:34.639095+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-yz41wv9cu8ad/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        }
+      ],
+      "receipts": [
+        {
+          "argv": [
+            "read",
+            "a.txt",
+            "--lines=1-1"
+          ],
+          "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-yz41wv9cu8ad/ws",
+          "returncode": 0,
+          "stdout": "read 1 lines (1-1) from a.txt",
+          "stderr": "",
+          "started_at": "2026-12-15T02:24:34.639075+00:00",
+          "duration_ms": 1,
+          "timed_out": false,
+          "stdin": "",
+          "sha256": "d35c3af64755be0c4d33e4374a265890fdb3bca5620c066f033a45583151c742",
+          "prev_sha256": ""
+        }
+      ],
+      "host_errors": [
+        {
+          "call_id": 1,
+          "verb": "status",
+          "class": "PermissionDenied",
+          "message": "verb 'status' is not in allowed_verbs"
+        }
+      ],
+      "observation_token_estimate": 35
+    },
+    {
+      "kind": "execute",
+      "status": "ok",
+      "error": null,
+      "extraction": null,
+      "source_executed": "r = k.call(\"read\", {\"path\": \"a.txt\"})\nprint(r.ok)",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 0,
+      "console": [
+        {
+          "stream": "stdout",
+          "text": "True\n"
+        }
+      ],
+      "stdout": "True\n",
+      "stderr": "",
+      "output_bytes": 5,
+      "output_truncated": false,
+      "call_count": 1,
+      "responses": [
+        {
+          "verb": "read",
+          "payload": {
+            "path": "a.txt",
+            "found": true,
+            "available": true,
+            "refusal": false,
+            "start_line": 1,
+            "end_line": 1,
+            "total_lines": 1,
+            "content": "1: hello",
+            "cached": true
+          },
+          "token_estimate": 39,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 1200,
+          "truncated": false,
+          "provenance": {
+            "commands": [],
+            "timestamp": "2026-12-15T02:24:34.639555+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-yz41wv9cu8ad/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        }
+      ],
+      "receipts": [],
+      "host_errors": [],
+      "observation_token_estimate": 39
+    }
+  ],
+  "status": "ok",
+  "totals": {
+    "duration_ms": 35,
+    "k_calls": 3,
+    "receipt_count": 1,
+    "observation_token_estimate": 74,
+    "output_bytes": 54
+  },
+  "snapshot": {
+    "workspace_files": {
+      "a.txt": {
+        "sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03",
+        "size": 6,
+        "encoding": "utf8",
+        "text": "hello\n"
+      }
+    }
+  }
+}

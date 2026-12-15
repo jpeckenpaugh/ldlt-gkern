@@ -1,0 +1,180 @@
+{
+  "schema_version": "gkh-codemode-result/1.0",
+  "scenario_id": "py_search",
+  "language": "python",
+  "runtime": {
+    "kind": "python",
+    "version": "3.15.0",
+    "permission_model": false,
+    "flags": [
+      "-I",
+      "-B",
+      "/Users/jarad/git/ldlt-gkern/phase3/runtimes/python_runner.py"
+    ]
+  },
+  "session": {
+    "workspace_name": "ws",
+    "session_id": "s1"
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "status": "ok",
+      "error": null,
+      "extraction": null,
+      "source_executed": "r = k.search(\"needle\")\nprint(r.payload)",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 4,
+      "console": [
+        {
+          "stream": "stdout",
+          "text": "{'pattern': 'needle', 'found': True, 'match_count': 1, 'matches': ['./a.py:1:needle = 1']}\n"
+        }
+      ],
+      "stdout": "{'pattern': 'needle', 'found': True, 'match_count': 1, 'matches': ['./a.py:1:needle = 1']}\n",
+      "stderr": "",
+      "output_bytes": 91,
+      "output_truncated": false,
+      "call_count": 1,
+      "responses": [
+        {
+          "verb": "search",
+          "payload": {
+            "pattern": "needle",
+            "found": true,
+            "match_count": 1,
+            "matches": [
+              "./a.py:1:needle = 1"
+            ]
+          },
+          "token_estimate": 22,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 1000,
+          "truncated": false,
+          "provenance": {
+            "commands": [
+              {
+                "argv": [
+                  "grep",
+                  "-rnI",
+                  "-E",
+                  "--exclude-dir=.git",
+                  "--exclude-dir=.venv",
+                  "--exclude-dir=venv",
+                  "--exclude-dir=target",
+                  "--exclude-dir=node_modules",
+                  "--exclude-dir=__pycache__",
+                  "--exclude-dir=.pytest_cache",
+                  "--exclude-dir=.magellan",
+                  "--include=*.py",
+                  "--include=*.rs",
+                  "--include=*.toml",
+                  "--include=*.md",
+                  "--include=*.json",
+                  "--include=*.yaml",
+                  "--include=*.yml",
+                  "--include=*.sh",
+                  "--exclude-dir=tests",
+                  "-m",
+                  "50",
+                  "--",
+                  "needle",
+                  "."
+                ],
+                "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-1vdqo6bygqfg/ws",
+                "returncode": 0,
+                "stdout": "./a.py:1:needle = 1\n",
+                "stderr": "",
+                "started_at": "2026-12-15T02:24:32.456747+00:00",
+                "duration_ms": 3,
+                "timed_out": false,
+                "stdin": "",
+                "sha256": "a20871b3d9d49d92fdfb8d927baf922d4c0434ca6c84119149c206b02def3a3b",
+                "prev_sha256": ""
+              }
+            ],
+            "timestamp": "2026-12-15T02:24:32.460644+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-1vdqo6bygqfg/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        }
+      ],
+      "receipts": [
+        {
+          "argv": [
+            "grep",
+            "-rnI",
+            "-E",
+            "--exclude-dir=.git",
+            "--exclude-dir=.venv",
+            "--exclude-dir=venv",
+            "--exclude-dir=target",
+            "--exclude-dir=node_modules",
+            "--exclude-dir=__pycache__",
+            "--exclude-dir=.pytest_cache",
+            "--exclude-dir=.magellan",
+            "--include=*.py",
+            "--include=*.rs",
+            "--include=*.toml",
+            "--include=*.md",
+            "--include=*.json",
+            "--include=*.yaml",
+            "--include=*.yml",
+            "--include=*.sh",
+            "--exclude-dir=tests",
+            "-m",
+            "50",
+            "--",
+            "needle",
+            "."
+          ],
+          "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-1vdqo6bygqfg/ws",
+          "returncode": 0,
+          "stdout": "./a.py:1:needle = 1\n",
+          "stderr": "",
+          "started_at": "2026-12-15T02:24:32.456747+00:00",
+          "duration_ms": 3,
+          "timed_out": false,
+          "stdin": "",
+          "sha256": "a20871b3d9d49d92fdfb8d927baf922d4c0434ca6c84119149c206b02def3a3b",
+          "prev_sha256": ""
+        }
+      ],
+      "host_errors": [],
+      "observation_token_estimate": 22
+    }
+  ],
+  "status": "ok",
+  "totals": {
+    "duration_ms": 40,
+    "k_calls": 1,
+    "receipt_count": 1,
+    "observation_token_estimate": 22,
+    "output_bytes": 91
+  },
+  "snapshot": {
+    "workspace_files": {
+      "a.py": {
+        "sha256": "6df94339bead9cd4d47084f36be5082653cf2bf74576e358c6024554639d8e6c",
+        "size": 11,
+        "encoding": "utf8",
+        "text": "needle = 1\n"
+      },
+      "b.txt": {
+        "sha256": "72bc30bd85d75d05c5eeca0df5481028d4b05593848133a144b580af382e3a60",
+        "size": 8,
+        "encoding": "utf8",
+        "text": "nothing\n"
+      },
+      "tests/test_a.py": {
+        "sha256": "d09595b1ce73ca8c7d01a8e73ed7d21e7b951bd0232b0d2f832c5325f9667621",
+        "size": 12,
+        "encoding": "utf8",
+        "text": "needle test\n"
+      }
+    }
+  }
+}

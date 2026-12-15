@@ -1,0 +1,21 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "py_patch",
+  "language": "python",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "f.txt": "alpha\nbeta\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "r = k.patch(\"f.txt\", \"beta\", \"BETA\")\nprint(r.payload.patched, r.payload.occurrences_found)"
+    }
+  ]
+}

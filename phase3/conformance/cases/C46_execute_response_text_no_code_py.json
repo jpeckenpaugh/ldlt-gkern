@@ -1,0 +1,22 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "execute_response_text_no_code_py",
+  "language": "python",
+  "workspace": {
+    "name": "ws"
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "response_text": "I am done. DONE"
+    },
+    {
+      "kind": "execute",
+      "source": "print(\"alive\")"
+    }
+  ]
+}

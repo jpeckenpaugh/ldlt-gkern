@@ -1,0 +1,174 @@
+{
+  "description": "Deterministic extraction CLI vectors for CASES.md C40-C44. Each vector is raw response text; the harness writes it to an isolated temp file and invokes `gkh-code-mode-host extract`, validating extract.schema.json and the exact expected fields. These vectors are data fixtures, not scenario inputs, so they live outside cases/ (every cases/*.json must validate against input.schema.json for C58).",
+  "schema_version": "gkh-codemode-extract-vectors/1.0",
+  "vectors": [
+    {
+      "case": "C40",
+      "name": "js_js_tag",
+      "language": "javascript",
+      "text": "Here you go:\n```js\nconsole.log(1)\n```\n",
+      "expect": {"status": "extracted", "method": "fence_language", "code": "console.log(1)", "error": null}
+    },
+    {
+      "case": "C40",
+      "name": "js_javascript_tag",
+      "language": "javascript",
+      "text": "```javascript\nconsole.log(1)\n```",
+      "expect": {"status": "extracted", "method": "fence_language", "code": "console.log(1)", "error": null}
+    },
+    {
+      "case": "C41",
+      "name": "js_generic_fence",
+      "language": "javascript",
+      "text": "```\nconsole.log(2)\n```",
+      "expect": {"status": "extracted", "method": "fence_generic", "code": "console.log(2)", "error": null}
+    },
+    {
+      "case": "C41",
+      "name": "js_bare",
+      "language": "javascript",
+      "text": "console.log(3);",
+      "expect": {"status": "extracted", "method": "bare", "code": "console.log(3);", "error": null}
+    },
+    {
+      "case": "C41",
+      "name": "js_done",
+      "language": "javascript",
+      "text": "DONE",
+      "expect": {"status": "none", "method": "none", "code": null, "error": null}
+    },
+    {
+      "case": "C41",
+      "name": "js_unknown",
+      "language": "javascript",
+      "text": "UNKNOWN",
+      "expect": {"status": "none", "method": "none", "code": null, "error": null}
+    },
+    {
+      "case": "C41",
+      "name": "js_single_identifier",
+      "language": "javascript",
+      "text": "hello",
+      "expect": {"status": "none", "method": "none", "code": null, "error": null}
+    },
+    {
+      "case": "C41",
+      "name": "js_literal",
+      "language": "javascript",
+      "text": "\"literal\"",
+      "expect": {"status": "none", "method": "none", "code": null, "error": null}
+    },
+    {
+      "case": "C42",
+      "name": "py_python_fence",
+      "language": "python",
+      "text": "```python\nprint(1)\n```",
+      "expect": {"status": "extracted", "method": "fence_language", "code": "print(1)", "error": null}
+    },
+    {
+      "case": "C42",
+      "name": "py_generic_fence",
+      "language": "python",
+      "text": "```\nprint(2)\n```",
+      "expect": {"status": "extracted", "method": "fence_generic", "code": "print(2)", "error": null}
+    },
+    {
+      "case": "C42",
+      "name": "py_bare",
+      "language": "python",
+      "text": "print(3)",
+      "expect": {"status": "extracted", "method": "bare", "code": "print(3)", "error": null}
+    },
+    {
+      "case": "C42",
+      "name": "py_hello",
+      "language": "python",
+      "text": "hello",
+      "expect": {"status": "none", "method": "none", "code": null, "error": null}
+    },
+    {
+      "case": "C42",
+      "name": "py_number",
+      "language": "python",
+      "text": "123",
+      "expect": {"status": "none", "method": "none", "code": null, "error": null}
+    },
+    {
+      "case": "C42",
+      "name": "py_done",
+      "language": "python",
+      "text": "DONE",
+      "expect": {"status": "none", "method": "none", "code": null, "error": null}
+    },
+    {
+      "case": "C42",
+      "name": "py_unknown",
+      "language": "python",
+      "text": "UNKNOWN",
+      "expect": {"status": "none", "method": "none", "code": null, "error": null}
+    },
+    {
+      "case": "C43",
+      "name": "js_prose",
+      "language": "javascript",
+      "text": "This is an explanation, not code.",
+      "expect": {"status": "none", "method": "none", "code": null, "error": null}
+    },
+    {
+      "case": "C43",
+      "name": "js_rust_fence_ignored",
+      "language": "javascript",
+      "text": "```rust\nfn main() {}\n```",
+      "expect": {"status": "none", "method": "none", "code": null, "error": null}
+    },
+    {
+      "case": "C43",
+      "name": "js_xml_not_translated",
+      "language": "javascript",
+      "text": "<tool_call><function=k.read><parameter=path>a</parameter></function></tool_call>",
+      "expect": {"status": "none", "method": "none", "code": null, "error": null}
+    },
+    {
+      "case": "C43",
+      "name": "js_python_fence_wrong_language",
+      "language": "javascript",
+      "text": "```python\nprint(1)\n```",
+      "expect": {"status": "none", "method": "none", "code": null, "error": null}
+    },
+    {
+      "case": "C43",
+      "name": "py_js_fence_wrong_language",
+      "language": "python",
+      "text": "```js\nconsole.log(1)\n```",
+      "expect": {"status": "none", "method": "none", "code": null, "error": null}
+    },
+    {
+      "case": "C44",
+      "name": "js_invalid_tagged_then_valid",
+      "language": "javascript",
+      "text": "```js\nconst = ;\n```\ntext\n```js\nconsole.log('ok')\n```",
+      "expect": {"status": "extracted", "method": "fence_language", "code": "console.log('ok')", "error": null}
+    },
+    {
+      "case": "C44",
+      "name": "py_invalid_tagged_then_valid",
+      "language": "python",
+      "text": "```python\ndef (:\n```\n```python\nprint('ok')\n```",
+      "expect": {"status": "extracted", "method": "fence_language", "code": "print('ok')", "error": null}
+    },
+    {
+      "case": "C44",
+      "name": "js_invalid_only",
+      "language": "javascript",
+      "text": "```js\nconst = ;\n```",
+      "expect": {"status": "none", "method": "none", "code": null, "error": null}
+    },
+    {
+      "case": "C44",
+      "name": "py_invalid_only",
+      "language": "python",
+      "text": "```python\ndef (:\n```",
+      "expect": {"status": "none", "method": "none", "code": null, "error": null}
+    }
+  ]
+}

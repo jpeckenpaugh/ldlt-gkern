@@ -1,0 +1,8 @@
+{
+  "schema_version": "gkh-codemode-extract/1.0",
+  "language": "javascript",
+  "status": "extracted",
+  "method": "fence_language",
+  "code": "console.log('ok')",
+  "error": null
+}

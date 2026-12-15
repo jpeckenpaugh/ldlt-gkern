@@ -1,0 +1,18 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "py_extract_execute_via_response_text",
+  "language": "python",
+  "workspace": {
+    "name": "ws"
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "response_text": "Preamble\n```python\nprint(k.status().ok)\n```\nPostamble"
+    }
+  ]
+}

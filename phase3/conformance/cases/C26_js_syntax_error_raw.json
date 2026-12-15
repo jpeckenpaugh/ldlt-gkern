@@ -1,0 +1,18 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_syntax_error_raw",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws"
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "const = ;"
+    }
+  ]
+}

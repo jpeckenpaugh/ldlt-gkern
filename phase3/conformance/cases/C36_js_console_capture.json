@@ -1,0 +1,18 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_console_capture",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws"
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "console.log(\"a\", 1, true);\nconsole.info(\"b\");\nconsole.debug(\"d\");\nconsole.warn(\"warn\", {x: 1});\nconsole.error(\"err\");"
+    }
+  ]
+}

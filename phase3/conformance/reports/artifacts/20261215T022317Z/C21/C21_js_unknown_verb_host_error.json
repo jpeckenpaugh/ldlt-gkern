@@ -1,0 +1,95 @@
+{
+  "schema_version": "gkh-codemode-result/1.0",
+  "scenario_id": "js_unknown_verb_host_error",
+  "language": "javascript",
+  "runtime": {
+    "kind": "node",
+    "version": "v26.12.0",
+    "permission_model": true,
+    "flags": [
+      "--permission",
+      "--allow-fs-read=/Users/jarad/git/ldlt-gkern/phase3/runtimes",
+      "/Users/jarad/git/ldlt-gkern/phase3/runtimes/js_runner.js"
+    ]
+  },
+  "session": {
+    "workspace_name": "ws",
+    "session_id": "s1"
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "status": "ok",
+      "error": null,
+      "extraction": null,
+      "source_executed": "try { await k.call(\"git_status\", {}); } catch (e) { console.log(e.class); }",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 1,
+      "console": [
+        {
+          "stream": "stdout",
+          "text": "UnknownVerb\n"
+        }
+      ],
+      "stdout": "UnknownVerb\n",
+      "stderr": "",
+      "output_bytes": 12,
+      "output_truncated": false,
+      "call_count": 1,
+      "responses": [],
+      "receipts": [],
+      "host_errors": [
+        {
+          "call_id": 1,
+          "verb": "git_status",
+          "class": "UnknownVerb",
+          "message": "unknown verb 'git_status'"
+        }
+      ],
+      "observation_token_estimate": 0
+    },
+    {
+      "kind": "execute",
+      "status": "error",
+      "error": {
+        "class": "KernelCallError",
+        "message": "UnknownVerb: unknown verb 'git_status'",
+        "phase": "execute"
+      },
+      "extraction": null,
+      "source_executed": "await k.call(\"git_status\", {});",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 0,
+      "console": [],
+      "stdout": "",
+      "stderr": "",
+      "output_bytes": 0,
+      "output_truncated": false,
+      "call_count": 1,
+      "responses": [],
+      "receipts": [],
+      "host_errors": [
+        {
+          "call_id": 1,
+          "verb": "git_status",
+          "class": "UnknownVerb",
+          "message": "unknown verb 'git_status'"
+        }
+      ],
+      "observation_token_estimate": 0
+    }
+  ],
+  "status": "error",
+  "totals": {
+    "duration_ms": 40,
+    "k_calls": 2,
+    "receipt_count": 0,
+    "observation_token_estimate": 0,
+    "output_bytes": 12
+  },
+  "snapshot": {
+    "workspace_files": {}
+  }
+}

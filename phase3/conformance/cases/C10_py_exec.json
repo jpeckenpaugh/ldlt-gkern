@@ -1,0 +1,21 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "py_exec",
+  "language": "python",
+  "workspace": {
+    "name": "ws",
+    "executables": {
+      "echo_fixture.sh": "#!/bin/sh\nprintf 'fixture-ok\\n'\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "a = k.exec([\"sh\", \"echo_fixture.sh\"])\nprint(a.payload.returncode, a.payload.stdout)\nb = k.exec(\"printf 'shell-ok\\\\n'\", timeout=5)\nprint(b.payload.returncode, b.payload.stdout)"
+    }
+  ]
+}

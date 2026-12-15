@@ -1,0 +1,18 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_extract_execute_via_response_text",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws"
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "response_text": "Preamble\n```js\nconsole.log((await k.status()).ok)\n```\nPostamble"
+    }
+  ]
+}

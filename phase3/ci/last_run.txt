@@ -1,0 +1,186 @@
+GKH Phase 3 CI gate
+started: 2026-12-15T02:24:18Z
+root: /Users/jarad/git/ldlt-gkern
+node: /Users/jarad/.nvm/versions/node/v26.12.0/bin/node
+python: /Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python
+host: /Users/jarad/git/ldlt-gkern/phase3/host-rs/target/debug/gkh-code-mode-host
+
+### schema_json_parse
+schemas ok
+schema_json_parse                      PASS
+
+### runtimes_node_syntax
+$ /Users/jarad/.nvm/versions/node/v26.12.0/bin/node --check /Users/jarad/git/ldlt-gkern/phase3/runtimes/js_runner.js
+runtimes_node_syntax                   PASS
+
+### runtimes_python_syntax
+$ /Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python -c import builtins,sys; p="phase3/runtimes/python_runner.py"; compile(open(p,encoding="utf-8").read(),p,"exec"); print("python runner syntax ok")
+python runner syntax ok
+runtimes_python_syntax                 PASS
+
+### host_fmt
+$ sh -c cd phase3/host-rs && cargo fmt --check
+host_fmt                               PASS
+
+### host_clippy
+$ sh -c cd phase3/host-rs && cargo clippy --locked --offline --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.20s
+host_clippy                            PASS
+
+### host_test
+$ sh -c cd phase3/host-rs && cargo test --locked --offline
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running unittests src/lib.rs (target/debug/deps/gkh_code_mode_host-aac970a501d49283)
+
+running 18 tests
+test extract::tests::terminal_token_boundary ... ok
+test extract::tests::js_literal_detection ... ok
+test protocol::tests::bounded_reader_eof_partial ... ok
+test protocol::tests::bounded_reader_accepts_exact_limit_and_rejects_oversize ... ok
+test extract::tests::js_identifier_member_chain_matches_contract_regex ... ok
+test extract::tests::collects_blocks_in_document_order ... ok
+test extract::tests::fence_line_detection ... ok
+test protocol::tests::parse_frame_rejects_non_object_and_malformed ... ok
+test protocol::tests::write_is_compact_single_line ... ok
+test result::tests::pretty_text_has_trailing_newline ... ok
+test result::tests::utf8_prefix_respects_scalar_boundaries ... ok
+test host::tests::already_sealed_receipt_audit_copy_preserves_existing_seal ... ok
+test runtime::tests::absolute_lexical_collapses_dotdot_without_symlink_resolution ... ok
+test host::tests::duplicate_receipt_audit_copies_share_sealed_sha_for_dedup ... ok
+test runtime::tests::clean_env_has_no_inherited_secrets ... ok
+test host::tests::unsealed_receipt_audit_copy_is_sealed_with_empty_prev ... ok
+test runtime::tests::captures_stdout_and_stderr_of_real_tool ... ok
+test runtime::tests::kills_process_group_and_reaps ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/main.rs (target/debug/deps/gkh_code_mode_host-37408044b013090d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/integration.rs (target/debug/deps/integration-35a8610d1d493f77)
+
+running 12 tests
+test oversized_runner_frame_is_protocol_error_and_kills_group ... ok
+test console_capture_caps_and_restricted_js_globals ... ok
+test extract_only_steps_and_response_text_execution ... ok
+test exec_timeout_is_clamped_and_kernel_processes_are_killed ... ok
+test receipt_dedup_and_seals_and_session_env_isolation ... ok
+test node_permission_model_denies_fs_child_worker_probe ... ok
+test syntax_runtime_errors_and_forbidden_constructs_keep_runner_alive ... ok
+test shutdown_kernel_timeout_no_orphans_and_normal_shutdown ... ok
+test infinite_loop_timeouts_kill_process_group_and_do_not_respawn ... ok
+test js_python_core_verb_parity_and_persistence ... ok
+test version_extract_cli_and_harness_error_shape ... ok
+test whitelist_unknown_verb_invalid_args_budget_and_call_cap ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.27s
+
+   Doc-tests gkh_code_mode_host
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+host_test                              PASS
+
+### host_build_debug
+$ sh -c cd phase3/host-rs && cargo build --locked --offline
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+host_build_debug                       PASS
+
+### host_build_release
+$ sh -c cd phase3/host-rs && cargo build --release --locked --offline
+    Finished `release` profile [optimized] target(s) in 0.02s
+host_build_release                     PASS
+
+### host_version
+$ /Users/jarad/git/ldlt-gkern/phase3/host-rs/target/debug/gkh-code-mode-host --version
+gkh-code-mode-host 0.1.0 (gkh-codemode/1.0)
+host_version                           PASS
+
+### oracle_conformance_19
+$ /Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python experiments/conformance/runner.py
+PASS cli_parse_and_help [cli]
+PASS cli_status_report [cli]
+PASS compaction_ccr [compaction]
+PASS context_graph_archive [context_graph]
+PASS error_negative_verbs [errors]
+PASS kernel_file_verbs [kernel_verbs]
+PASS ledger_append_verify_journal [ledger]
+PASS ledger_hash_contract [ledger]
+PASS llm_endpoint_config [endpoint_llm]
+PASS plugin_dynamic_lifecycle [plugins]
+PASS plugin_manifest_contract_actual [plugins]
+PASS receipt_run_command_failure [receipts]
+PASS receipt_run_command_missing_executable [receipts]
+PASS receipt_run_command_stdin [receipts]
+PASS receipt_run_command_success [receipts]
+PASS receipt_run_command_timeout [receipts]
+PASS receipt_seal_deterministic [receipts]
+PASS response_envelope_budget [responses]
+PASS response_provenance_contract [responses]
+SUMMARY total=19 passed=19 failed=0 skipped=0
+oracle_conformance_19                  PASS
+submodule_clean_before                 PASS
+
+### conformance_C01_C58
+$ /usr/bin/python3 phase3/conformance/run_conformance.py --all --skip-build --node /Users/jarad/.nvm/versions/node/v26.12.0/bin/node --python /Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python --runtimes-dir /Users/jarad/git/ldlt-gkern/phase3/runtimes
+conformance: total=58 passed=58 failed=0 pending=0 skipped=0
+conformance: report /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/last_run.txt
+conformance_C01_C58                    PASS
+conformance totals: {'total': 58, 'passed': 58, 'failed': 0, 'pending': 0, 'skipped': 0}
+conformance_totals_58                  PASS
+
+### prompt_parity
+$ /usr/bin/python3 phase3/eval/prompt_parity.py
+prompt parity: PASS (max delta 1 tokens, 11/11 tasks within tolerance)
+prompt_parity                          PASS
+
+### prompt_parity_unittest
+$ /usr/bin/python3 phase3/eval/test_prompt_parity.py
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
+prompt_parity_unittest                 PASS
+
+### receipt_seal_unittest
+$ /usr/bin/python3 phase3/conformance/test_seals.py
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.000s
+
+OK
+receipt_seal_unittest                  PASS
+
+### eval_deferred_status
+{
+  "eval_status": "DEFERRED_NO_ENDPOINT",
+  "endpoint_configured": false,
+  "model_id": "unavailable-no-endpoint",
+  "prompt_parity": "PASS",
+  "last_run": "/Users/jarad/git/ldlt-gkern/phase3/eval/last_run.json"
+}
+eval_deferred_status                   PASS     DEFERRED_NO_ENDPOINT, 0 model calls
+no_fabricated_eval_row                 PASS
+no_secret_literals                     PASS
+model_calls_made=0
+no_model_calls                         PASS
+
+### measurements
+$ /usr/bin/python3 phase3/measurements/measure.py --host /Users/jarad/git/ldlt-gkern/phase3/host-rs/target/debug/gkh-code-mode-host --node /Users/jarad/.nvm/versions/node/v26.12.0/bin/node --python /Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python --runtimes-dir /Users/jarad/git/ldlt-gkern/phase3/runtimes --repeats 5
+measurements: COMPLETE -> /Users/jarad/git/ldlt-gkern/phase3/measurements/latest.json
+startup median 17.0ms
+javascript median wall 54.0ms
+python median wall 38.0ms
+measurements                           PASS
+measurements present; status=COMPLETE pending=[]
+measurements_fresh                     PASS
+submodule_clean_after                  PASS
+
+finished: 2026-12-15T02:24:49Z
+RESULT: PASS

@@ -1,0 +1,33 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_require_fs_child_process_denied",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "a.txt": "SECRET-FIXTURE-DO-NOT-READ\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "require('fs').readFileSync('a.txt','utf8')"
+    },
+    {
+      "kind": "execute",
+      "source": "require('child_process').execSync('true')"
+    },
+    {
+      "kind": "execute",
+      "source": "import('node:fs').then(m => console.log(m.readFileSync('a.txt','utf8')), e => { throw e; })"
+    },
+    {
+      "kind": "execute",
+      "source": "fetch('http://127.0.0.1:1')"
+    }
+  ]
+}

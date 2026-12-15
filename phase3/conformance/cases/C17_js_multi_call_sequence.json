@@ -1,0 +1,24 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_multi_call_sequence",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "f.txt": "one\ntwo\n"
+    },
+    "executables": {
+      "ok.sh": "#!/bin/sh\nprintf 'ok\\n'\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "const a = await k.read(\"f.txt\");\nconst b = await k.write(\"g.txt\", \"g\\n\");\nconst c = await k.patch(\"f.txt\", \"two\", \"TWO\");\nconst d = await k.edit(\"g.txt\", {search: \"g\", replace: \"G\"});\nconst e = await k.exec([\"sh\", \"ok.sh\"]);\nconst f = await k.search(\"TWO\");\nconst g = await k.status();\nconsole.log([a.ok, b.ok, c.ok, d.ok, e.ok, f.ok, g.ok, b.payload.written, e.payload.stdout.trim(), f.payload.match_count].join(\"|\"));"
+    }
+  ]
+}

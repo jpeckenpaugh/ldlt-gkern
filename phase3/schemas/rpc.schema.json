@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gkh.local/phase3/schemas/rpc.schema.json",
+  "title": "GKH Phase 3 code-mode NDJSON wire protocol (gkh-code-mode-rpc/1.0)",
+  "description": "Logical message shapes for the UTF-8 NDJSON JSON-RPC 2.0 subset exchanged between gkh-code-mode-host and a code-mode runner. One JSON object per line; frames are addressed with `jsonrpc`,`id` (requests/responses only) and `method`/`params` or `result`/`error`. `k.console` is a host-bound notification (no id). See CODE_MODE_CONTRACT.md §3 for flow, ordering, limits and lifecycle.",
+  "oneOf": [
+    {"$ref": "#/$defs/request"},
+    {"$ref": "#/$defs/response"},
+    {"$ref": "#/$defs/notification"}
+  ],
+  "$defs": {
+    "id": {"type": "integer", "minimum": 1},
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["jsonrpc", "id", "method", "params"],
+      "properties": {
+        "jsonrpc": {"const": "2.0"},
+        "id": {"$ref": "#/$defs/id"},
+        "method": {
+          "enum": ["initialize", "execute", "k.call", "shutdown", "ping"],
+          "description": "Host->runner: initialize, execute, shutdown, ping. Runner->host: k.call."
+        },
+        "params": {"type": "object"}
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["jsonrpc", "id"],
+      "properties": {
+        "jsonrpc": {"const": "2.0"},
+        "id": {"$ref": "#/$defs/id"},
+        "result": {},
+        "error": {"$ref": "#/$defs/rpcError"}
+      },
+      "oneOf": [
+        {"required": ["result"], "not": {"required": ["error"]}},
+        {"required": ["error"], "not": {"required": ["result"]}}
+      ]
+    },
+    "notification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["jsonrpc", "method", "params"],
+      "properties": {
+        "jsonrpc": {"const": "2.0"},
+        "method": {"enum": ["k.console", "cancel"]},
+        "params": {"type": "object"}
+      },
+      "description": "k.console is runner->host streaming output; cancel is host->runner cooperative cancellation (timeout kill remains authoritative)."
+    },
+    "rpcError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "type": "integer",
+          "enum": [-32700, -32600, -32601, -32602, -32603, -32001, -32002, -32003, -32004, -32005, -32006, -32007],
+          "description": "-32001 PermissionDenied, -32002 UnknownVerb, -32003 InvalidArguments, -32004 BudgetExceeded, -32005 MaxCallsExceeded, -32006 ProtocolError, -32007 HostError"
+        },
+        "message": {"type": "string"},
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["class"],
+          "properties": {"class": {"type": "string"}}
+        }
+      }
+    },
+    "initializeParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol_version", "language", "limits"],
+      "properties": {
+        "protocol_version": {"const": "gkh-code-mode-rpc/1.0"},
+        "language": {"enum": ["javascript", "python"]},
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["wall_timeout_ms", "max_source_bytes", "max_frame_bytes", "output_cap_bytes"],
+          "properties": {
+            "wall_timeout_ms": {"type": "integer"},
+            "max_source_bytes": {"type": "integer"},
+            "max_frame_bytes": {"type": "integer"},
+            "output_cap_bytes": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "initializeResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocol_version", "language", "runtime_version", "permission_model", "capabilities"],
+      "properties": {
+        "protocol_version": {"const": "gkh-code-mode-rpc/1.0"},
+        "language": {"enum": ["javascript", "python"]},
+        "runtime_version": {"type": "string"},
+        "permission_model": {"type": "boolean"},
+        "capabilities": {
+          "type": "array",
+          "items": {"enum": ["k.call", "k.console"]}
+        }
+      }
+    },
+    "executeParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["execute_id", "source", "wall_timeout_ms", "max_k_calls"],
+      "properties": {
+        "execute_id": {"type": "integer", "minimum": 1},
+        "source": {"type": "string"},
+        "wall_timeout_ms": {"type": "integer", "minimum": 1},
+        "max_k_calls": {"type": "integer", "minimum": 1}
+      }
+    },
+    "executeResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "error"],
+      "properties": {
+        "status": {"enum": ["ok", "error"]},
+        "error": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["class", "message"],
+              "properties": {
+                "class": {"type": "string"},
+                "message": {"type": "string"}
+              }
+            }
+          ]
+        }
+      }
+    },
+    "kCallParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["execute_id", "call_id", "verb", "args"],
+      "properties": {
+        "execute_id": {"type": "integer", "minimum": 1},
+        "call_id": {"type": "integer", "minimum": 1, "description": "Monotonic per execute step, starting at 1."},
+        "verb": {"type": "string"},
+        "args": {
+          "type": "object",
+          "description": "Named kernel arguments; `budget` optional integer. Unknown keys are rejected with InvalidArguments by the host. Never contains positional arguments."
+        }
+      }
+    },
+    "kCallResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["response"],
+      "properties": {
+        "response": {
+          "type": "object",
+          "description": "Host-owned Phase 2 Response object: verb, payload, token_estimate, estimate_method, budget, truncated, provenance{commands,timestamp,dbs,git_head}."
+        }
+      }
+    },
+    "kConsoleParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["execute_id", "stream", "text"],
+      "properties": {
+        "execute_id": {"type": "integer", "minimum": 1},
+        "stream": {"enum": ["stdout", "stderr"]},
+        "text": {"type": "string", "description": "Already includes the newline/terminator for a print/log call; one event per print/log invocation."}
+      }
+    },
+    "shutdownResult": {"type": "object", "additionalProperties": false}
+  }
+}

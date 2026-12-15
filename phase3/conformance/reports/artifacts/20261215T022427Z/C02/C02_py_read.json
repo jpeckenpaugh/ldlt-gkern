@@ -1,0 +1,126 @@
+{
+  "schema_version": "gkh-codemode-result/1.0",
+  "scenario_id": "py_read",
+  "language": "python",
+  "runtime": {
+    "kind": "python",
+    "version": "3.15.0",
+    "permission_model": false,
+    "flags": [
+      "-I",
+      "-B",
+      "/Users/jarad/git/ldlt-gkern/phase3/runtimes/python_runner.py"
+    ]
+  },
+  "session": {
+    "workspace_name": "ws",
+    "session_id": "s1"
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "status": "ok",
+      "error": null,
+      "extraction": null,
+      "source_executed": "print(k.read(\"src/a.py\", start_line=2, end_line=2).payload)",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 0,
+      "console": [
+        {
+          "stream": "stdout",
+          "text": "{'path': 'src/a.py', 'found': True, 'available': True, 'refusal': False, 'start_line': 2, 'end_line': 2, 'total_lines': 3, 'content': '2: line2'}\n"
+        }
+      ],
+      "stdout": "{'path': 'src/a.py', 'found': True, 'available': True, 'refusal': False, 'start_line': 2, 'end_line': 2, 'total_lines': 3, 'content': '2: line2'}\n",
+      "stderr": "",
+      "output_bytes": 146,
+      "output_truncated": false,
+      "call_count": 1,
+      "responses": [
+        {
+          "verb": "read",
+          "payload": {
+            "path": "src/a.py",
+            "found": true,
+            "available": true,
+            "refusal": false,
+            "start_line": 2,
+            "end_line": 2,
+            "total_lines": 3,
+            "content": "2: line2"
+          },
+          "token_estimate": 36,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 1200,
+          "truncated": false,
+          "provenance": {
+            "commands": [
+              {
+                "argv": [
+                  "read",
+                  "src/a.py",
+                  "--lines=2-2"
+                ],
+                "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-hhorwvv8tiey/ws",
+                "returncode": 0,
+                "stdout": "read 1 lines (2-2) from src/a.py",
+                "stderr": "",
+                "started_at": "2026-12-15T02:24:29.755005+00:00",
+                "duration_ms": 1,
+                "timed_out": false,
+                "stdin": "",
+                "sha256": "",
+                "prev_sha256": ""
+              }
+            ],
+            "timestamp": "2026-12-15T02:24:29.755022+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-hhorwvv8tiey/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        }
+      ],
+      "receipts": [
+        {
+          "argv": [
+            "read",
+            "src/a.py",
+            "--lines=2-2"
+          ],
+          "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-hhorwvv8tiey/ws",
+          "returncode": 0,
+          "stdout": "read 1 lines (2-2) from src/a.py",
+          "stderr": "",
+          "started_at": "2026-12-15T02:24:29.755005+00:00",
+          "duration_ms": 1,
+          "timed_out": false,
+          "stdin": "",
+          "sha256": "7395f6deee482de9ab1025afb500743ac51afcdec0755750f908b73dc72ba289",
+          "prev_sha256": ""
+        }
+      ],
+      "host_errors": [],
+      "observation_token_estimate": 36
+    }
+  ],
+  "status": "ok",
+  "totals": {
+    "duration_ms": 30,
+    "k_calls": 1,
+    "receipt_count": 1,
+    "observation_token_estimate": 36,
+    "output_bytes": 146
+  },
+  "snapshot": {
+    "workspace_files": {
+      "src/a.py": {
+        "sha256": "66663af9c7aa341431a8ee2ff27b72abd06c9218f517bb6fef948e4803c19e03",
+        "size": 18,
+        "encoding": "utf8",
+        "text": "line1\nline2\nline3\n"
+      }
+    }
+  }
+}

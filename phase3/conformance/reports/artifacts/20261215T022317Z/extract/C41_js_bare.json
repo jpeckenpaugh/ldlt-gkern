@@ -1,0 +1,8 @@
+{
+  "schema_version": "gkh-codemode-extract/1.0",
+  "language": "javascript",
+  "status": "extracted",
+  "method": "bare",
+  "code": "console.log(3);",
+  "error": null
+}

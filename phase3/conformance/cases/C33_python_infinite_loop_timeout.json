@@ -1,0 +1,25 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "python_infinite_loop_timeout",
+  "language": "python",
+  "workspace": {
+    "name": "ws"
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {
+    "wall_timeout_ms": 1000
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "while True:\n    pass",
+      "wall_timeout_ms": 400
+    },
+    {
+      "kind": "execute",
+      "source": "print(\"after\")"
+    }
+  ]
+}

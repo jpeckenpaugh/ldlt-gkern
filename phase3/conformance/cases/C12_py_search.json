@@ -1,0 +1,23 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "py_search",
+  "language": "python",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "a.py": "needle = 1\n",
+      "tests/test_a.py": "needle test\n",
+      "b.txt": "nothing\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "r = k.search(\"needle\")\nprint(r.payload)"
+    }
+  ]
+}

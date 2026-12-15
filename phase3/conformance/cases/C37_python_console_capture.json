@@ -1,0 +1,18 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "python_console_capture",
+  "language": "python",
+  "workspace": {
+    "name": "ws"
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "print(\"a\", 1, True)\nprint(\"x\", \"y\", sep=\"-\", end=\"!\")\nprint()"
+    }
+  ]
+}

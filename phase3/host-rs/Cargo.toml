@@ -1,0 +1,25 @@
+[package]
+name = "gkh-code-mode-host"
+version = "0.1.0"
+edition = "2021"
+description = "GKH Phase 3 code-mode host (gkh-codemode/1.0)"
+publish = false
+
+[lib]
+name = "gkh_code_mode_host"
+path = "src/lib.rs"
+
+[[bin]]
+name = "gkh-code-mode-host"
+path = "src/main.rs"
+
+[dependencies]
+gkh-core-rs = { path = "../../phase2/core-rs" }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = { version = "=1.0.157", features = ["preserve_order"] }
+sha2 = "=0.10.9"
+hex = "=0.4.3"
+libc = "=0.2.191"
+
+[dev-dependencies]
+tempfile = "=3.27.0"

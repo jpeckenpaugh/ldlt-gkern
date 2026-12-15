@@ -1,0 +1,25 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "extract_only_steps_do_not_execute",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "keep.txt": "keep\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "extract",
+      "response_text": "```js\nconsole.log(1)\n```"
+    },
+    {
+      "kind": "extract",
+      "response_text": "This is prose, not code."
+    }
+  ]
+}

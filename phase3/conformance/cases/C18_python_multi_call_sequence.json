@@ -1,0 +1,24 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "python_multi_call_sequence",
+  "language": "python",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "f.txt": "one\ntwo\n"
+    },
+    "executables": {
+      "ok.sh": "#!/bin/sh\nprintf 'ok\\n'\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "a = k.read(\"f.txt\")\nb = k.write(\"g.txt\", \"g\\n\")\nc = k.patch(\"f.txt\", \"two\", \"TWO\")\nd = k.edit(\"g.txt\", search=\"g\", replace=\"G\")\ne = k.exec([\"sh\", \"ok.sh\"])\nf = k.search(\"TWO\")\ng = k.status()\nprint(\"|\".join([str(a.ok), str(b.ok), str(c.ok), str(d.ok), str(e.ok), str(f.ok), str(g.ok), str(b.payload.written), e.payload.stdout.strip(), str(f.payload.match_count)]))"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": "gkh-codemode-result/1.0",
+  "scenario_id": "python_shutdown_and_no_orphans",
+  "language": "python",
+  "runtime": {
+    "kind": "python",
+    "version": "3.15.0",
+    "permission_model": false,
+    "flags": [
+      "-I",
+      "-B",
+      "/Users/jarad/git/ldlt-gkern/phase3/runtimes/python_runner.py"
+    ]
+  },
+  "session": {
+    "workspace_name": "ws",
+    "session_id": "s1"
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "status": "ok",
+      "error": null,
+      "extraction": null,
+      "source_executed": "r = k.exec([\"sh\", \"-c\", \"sleep 60\"], timeout=1)\nprint(r.payload.returncode, r.payload.timed_out)",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 1008,
+      "console": [
+        {
+          "stream": "stdout",
+          "text": "-1 True\n"
+        }
+      ],
+      "stdout": "-1 True\n",
+      "stderr": "",
+      "output_bytes": 8,
+      "output_truncated": false,
+      "call_count": 1,
+      "responses": [
+        {
+          "verb": "exec",
+          "payload": {
+            "command": "sh -c sleep 60",
+            "returncode": -1,
+            "timed_out": true,
+            "stdout": "",
+            "stderr": "\n[grounded-kernel] TIMEOUT after 1s; output above is partial."
+          },
+          "token_estimate": 39,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 400,
+          "truncated": false,
+          "provenance": {
+            "commands": [
+              {
+                "argv": [
+                  "sh",
+                  "-c",
+                  "sleep 60"
+                ],
+                "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-9h7kc9fplzaw/ws",
+                "returncode": -1,
+                "stdout": "",
+                "stderr": "\n[grounded-kernel] TIMEOUT after 1s; output above is partial.",
+                "started_at": "2026-12-15T02:24:46.731634+00:00",
+                "duration_ms": 1005,
+                "timed_out": true,
+                "stdin": "",
+                "sha256": "affa7766b0431bed3179333cb108e140cfe92fdb2b241abe89f6e48461489d6b",
+                "prev_sha256": ""
+              }
+            ],
+            "timestamp": "2026-12-15T02:24:47.737769+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-9h7kc9fplzaw/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        }
+      ],
+      "receipts": [
+        {
+          "argv": [
+            "sh",
+            "-c",
+            "sleep 60"
+          ],
+          "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-9h7kc9fplzaw/ws",
+          "returncode": -1,
+          "stdout": "",
+          "stderr": "\n[grounded-kernel] TIMEOUT after 1s; output above is partial.",
+          "started_at": "2026-12-15T02:24:46.731634+00:00",
+          "duration_ms": 1005,
+          "timed_out": true,
+          "stdin": "",
+          "sha256": "affa7766b0431bed3179333cb108e140cfe92fdb2b241abe89f6e48461489d6b",
+          "prev_sha256": ""
+        }
+      ],
+      "host_errors": [],
+      "observation_token_estimate": 39
+    }
+  ],
+  "status": "ok",
+  "totals": {
+    "duration_ms": 1051,
+    "k_calls": 1,
+    "receipt_count": 1,
+    "observation_token_estimate": 39,
+    "output_bytes": 8
+  },
+  "snapshot": {
+    "workspace_files": {
+      "spawn_child.sh": {
+        "sha256": "0f1d4b18642f90363d1c8e76833c341f800fdf662e037f64afd2aa79d0d6ec45",
+        "size": 26,
+        "encoding": "utf8",
+        "text": "#!/bin/sh\nsleep 60 &\nwait\n"
+      }
+    }
+  }
+}

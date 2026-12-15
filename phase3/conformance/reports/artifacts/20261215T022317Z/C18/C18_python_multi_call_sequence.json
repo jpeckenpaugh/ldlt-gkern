@@ -1,0 +1,562 @@
+{
+  "schema_version": "gkh-codemode-result/1.0",
+  "scenario_id": "python_multi_call_sequence",
+  "language": "python",
+  "runtime": {
+    "kind": "python",
+    "version": "3.15.0",
+    "permission_model": false,
+    "flags": [
+      "-I",
+      "-B",
+      "/Users/jarad/git/ldlt-gkern/phase3/runtimes/python_runner.py"
+    ]
+  },
+  "session": {
+    "workspace_name": "ws",
+    "session_id": "s1"
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "status": "ok",
+      "error": null,
+      "extraction": null,
+      "source_executed": "a = k.read(\"f.txt\")\nb = k.write(\"g.txt\", \"g\\n\")\nc = k.patch(\"f.txt\", \"two\", \"TWO\")\nd = k.edit(\"g.txt\", search=\"g\", replace=\"G\")\ne = k.exec([\"sh\", \"ok.sh\"])\nf = k.search(\"TWO\")\ng = k.status()\nprint(\"|\".join([str(a.ok), str(b.ok), str(c.ok), str(d.ok), str(e.ok), str(f.ok), str(g.ok), str(b.payload.written), e.payload.stdout.strip(), str(f.payload.match_count)]))",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 9,
+      "console": [
+        {
+          "stream": "stdout",
+          "text": "True|True|True|True|True|True|True|True|ok|0\n"
+        }
+      ],
+      "stdout": "True|True|True|True|True|True|True|True|ok|0\n",
+      "stderr": "",
+      "output_bytes": 45,
+      "output_truncated": false,
+      "call_count": 7,
+      "responses": [
+        {
+          "verb": "read",
+          "payload": {
+            "path": "f.txt",
+            "found": true,
+            "available": true,
+            "refusal": false,
+            "start_line": 1,
+            "end_line": 2,
+            "total_lines": 2,
+            "content": "1: one\n2: two"
+          },
+          "token_estimate": 37,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 1200,
+          "truncated": false,
+          "provenance": {
+            "commands": [
+              {
+                "argv": [
+                  "read",
+                  "f.txt",
+                  "--lines=1-2"
+                ],
+                "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/ws",
+                "returncode": 0,
+                "stdout": "read 2 lines (1-2) from f.txt",
+                "stderr": "",
+                "started_at": "2026-12-15T02:23:24.142424+00:00",
+                "duration_ms": 1,
+                "timed_out": false,
+                "stdin": "",
+                "sha256": "",
+                "prev_sha256": ""
+              }
+            ],
+            "timestamp": "2026-12-15T02:23:24.142440+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        },
+        {
+          "verb": "write",
+          "payload": {
+            "path": "g.txt",
+            "written": true,
+            "bytes": 2,
+            "lines": 1
+          },
+          "token_estimate": 14,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 400,
+          "truncated": false,
+          "provenance": {
+            "commands": [
+              {
+                "argv": [
+                  "write",
+                  "g.txt",
+                  "--bytes=2",
+                  "--lines=1"
+                ],
+                "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/ws",
+                "returncode": 0,
+                "stdout": "wrote 2 bytes (1 lines) to g.txt",
+                "stderr": "",
+                "started_at": "2026-12-15T02:23:24.142777+00:00",
+                "duration_ms": 1,
+                "timed_out": false,
+                "stdin": "",
+                "sha256": "",
+                "prev_sha256": ""
+              }
+            ],
+            "timestamp": "2026-12-15T02:23:24.142786+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        },
+        {
+          "verb": "patch",
+          "payload": {
+            "path": "f.txt",
+            "patched": true,
+            "occurrences_found": 1
+          },
+          "token_estimate": 14,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 400,
+          "truncated": false,
+          "provenance": {
+            "commands": [
+              {
+                "argv": [
+                  "patch",
+                  "f.txt"
+                ],
+                "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/ws",
+                "returncode": 0,
+                "stdout": "patched 1 occurrence in f.txt",
+                "stderr": "",
+                "started_at": "2026-12-15T02:23:24.143040+00:00",
+                "duration_ms": 1,
+                "timed_out": false,
+                "stdin": "",
+                "sha256": "",
+                "prev_sha256": ""
+              }
+            ],
+            "timestamp": "2026-12-15T02:23:24.143047+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        },
+        {
+          "verb": "edit",
+          "payload": {
+            "path": "g.txt",
+            "patched": true,
+            "occurrences_found": 1
+          },
+          "token_estimate": 14,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 400,
+          "truncated": false,
+          "provenance": {
+            "commands": [
+              {
+                "argv": [
+                  "edit",
+                  "g.txt"
+                ],
+                "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/ws",
+                "returncode": 0,
+                "stdout": "edited 1 occurrence in g.txt",
+                "stderr": "",
+                "started_at": "2026-12-15T02:23:24.143289+00:00",
+                "duration_ms": 1,
+                "timed_out": false,
+                "stdin": "",
+                "sha256": "",
+                "prev_sha256": ""
+              }
+            ],
+            "timestamp": "2026-12-15T02:23:24.143299+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        },
+        {
+          "verb": "exec",
+          "payload": {
+            "command": "sh ok.sh",
+            "returncode": 0,
+            "timed_out": false,
+            "stdout": "ok\n",
+            "stderr": ""
+          },
+          "token_estimate": 23,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 400,
+          "truncated": false,
+          "provenance": {
+            "commands": [
+              {
+                "argv": [
+                  "sh",
+                  "ok.sh"
+                ],
+                "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/ws",
+                "returncode": 0,
+                "stdout": "ok\n",
+                "stderr": "",
+                "started_at": "2026-12-15T02:23:24.143460+00:00",
+                "duration_ms": 3,
+                "timed_out": false,
+                "stdin": "",
+                "sha256": "3a9bbc90aefed62a3583a0f290b6a702ac65693d33ebf9b6e86a5a1a85a545ca",
+                "prev_sha256": ""
+              }
+            ],
+            "timestamp": "2026-12-15T02:23:24.147073+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        },
+        {
+          "verb": "search",
+          "payload": {
+            "pattern": "TWO",
+            "found": false,
+            "match_count": 0,
+            "matches": [],
+            "guidance": "no matches in the repo. If the question asks about this feature, the honest answer is UNKNOWN."
+          },
+          "token_estimate": 44,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 1000,
+          "truncated": false,
+          "provenance": {
+            "commands": [
+              {
+                "argv": [
+                  "grep",
+                  "-rnI",
+                  "-E",
+                  "--exclude-dir=.git",
+                  "--exclude-dir=.venv",
+                  "--exclude-dir=venv",
+                  "--exclude-dir=target",
+                  "--exclude-dir=node_modules",
+                  "--exclude-dir=__pycache__",
+                  "--exclude-dir=.pytest_cache",
+                  "--exclude-dir=.magellan",
+                  "--include=*.py",
+                  "--include=*.rs",
+                  "--include=*.toml",
+                  "--include=*.md",
+                  "--include=*.json",
+                  "--include=*.yaml",
+                  "--include=*.yml",
+                  "--include=*.sh",
+                  "--exclude-dir=tests",
+                  "-m",
+                  "50",
+                  "--",
+                  "TWO",
+                  "."
+                ],
+                "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/ws",
+                "returncode": 1,
+                "stdout": "",
+                "stderr": "",
+                "started_at": "2026-12-15T02:23:24.147252+00:00",
+                "duration_ms": 3,
+                "timed_out": false,
+                "stdin": "",
+                "sha256": "0d034ed3d6fa5ca68d49fbd25f736288ada0183d25a29c6544a7b5456b6e191e",
+                "prev_sha256": ""
+              }
+            ],
+            "timestamp": "2026-12-15T02:23:24.150880+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        },
+        {
+          "verb": "status",
+          "payload": {
+            "project": "ws",
+            "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/ws",
+            "git_head": null,
+            "database": null,
+            "atheneum_database": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/missing_atheneum.db",
+            "verbs_available": [
+              "read",
+              "edit",
+              "write",
+              "patch",
+              "exec",
+              "build_tool",
+              "status",
+              "context",
+              "investigate",
+              "search",
+              "impact",
+              "navigate",
+              "serve",
+              "guided_serve",
+              "math",
+              "review_changes",
+              "verify",
+              "recall",
+              "recall_lineage",
+              "mistakes",
+              "recall_tasks",
+              "recall_wiki",
+              "recall_recent",
+              "recall_fact",
+              "rerun",
+              "audit_deliverables",
+              "audit_security",
+              "audit_wiring",
+              "ledger_append",
+              "ledger_verify",
+              "learn_skill",
+              "verify_skill",
+              "list_skills",
+              "get_skill",
+              "run_skill",
+              "audit_pair",
+              "map_repo",
+              "adversarial_review",
+              "record_review",
+              "record_cheat",
+              "digest_failures",
+              "propose_edits",
+              "recall_rules",
+              "rule_outcome",
+              "settle_interventions",
+              "spawn",
+              "open_thread",
+              "close_thread",
+              "recall_thread",
+              "inspect_node",
+              "compile_context",
+              "list_plugins",
+              "register_plugin",
+              "register_plugin_code",
+              "load_persisted_plugins",
+              "evolve_skill",
+              "evolve_plugin",
+              "compose_plugin",
+              "dream",
+              "scaffold",
+              "git_status",
+              "git_diff",
+              "git_log",
+              "git_commit",
+              "ci"
+            ],
+            "plugins": {
+              "atheneum": "atheneum — atheneum memory graph: decision threads, task kanban, session digests",
+              "ci": "ci — ci gate runner with compact digest and failure signatures",
+              "context_manage": "context_manage — model-callable context management: inspect and manage context segment policy & state",
+              "envoy": "envoy — envoy coordination bus: messages, heartbeat, agent presence",
+              "gitops": "gitops — gitops receipted repository inspection and guarded mutations",
+              "llmgrep": "llmgrep — llmgrep structural & semantic search: symbol references, facts, concepts",
+              "magellan": "magellan — magellan code index: compiler-grade symbol graph, ICFG callers/callees, blast radius",
+              "memoria": "memoria — memoria certified bridge: exact arithmetic, cortex-gated memory, floor-gated recall",
+              "mirage": "mirage — mirage control flow graph: paths, dominance, loops, hotspots, blast zones",
+              "repomap": "repomap — repomap codebase onboarding: detect languages, manifests, build/test layout, and verify command",
+              "scaffold": "scaffold — scaffold new codebase with manifest, git init, fail-first test, and registry entry",
+              "splice": "splice — splice span-safe refactoring: graph-backed patching, rename, code suggestions",
+              "web": "web — web online research: search HTML endpoint, fetch and extract readable page text"
+            }
+          },
+          "token_estimate": 651,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 1200,
+          "truncated": false,
+          "provenance": {
+            "commands": [],
+            "timestamp": "2026-12-15T02:23:24.151123+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        }
+      ],
+      "receipts": [
+        {
+          "argv": [
+            "read",
+            "f.txt",
+            "--lines=1-2"
+          ],
+          "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/ws",
+          "returncode": 0,
+          "stdout": "read 2 lines (1-2) from f.txt",
+          "stderr": "",
+          "started_at": "2026-12-15T02:23:24.142424+00:00",
+          "duration_ms": 1,
+          "timed_out": false,
+          "stdin": "",
+          "sha256": "2ae97da95bf8ae6db29ecf841086976f27d3c4a74e59e87242f4091aec88da05",
+          "prev_sha256": ""
+        },
+        {
+          "argv": [
+            "write",
+            "g.txt",
+            "--bytes=2",
+            "--lines=1"
+          ],
+          "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/ws",
+          "returncode": 0,
+          "stdout": "wrote 2 bytes (1 lines) to g.txt",
+          "stderr": "",
+          "started_at": "2026-12-15T02:23:24.142777+00:00",
+          "duration_ms": 1,
+          "timed_out": false,
+          "stdin": "",
+          "sha256": "871dd24d04197b49c765c2c9621679bcc9bbdb6e673548ee75d7de422914977d",
+          "prev_sha256": ""
+        },
+        {
+          "argv": [
+            "patch",
+            "f.txt"
+          ],
+          "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/ws",
+          "returncode": 0,
+          "stdout": "patched 1 occurrence in f.txt",
+          "stderr": "",
+          "started_at": "2026-12-15T02:23:24.143040+00:00",
+          "duration_ms": 1,
+          "timed_out": false,
+          "stdin": "",
+          "sha256": "1e36a6b768395f40684e47ea96248b4925721bf8e4cef44dce1e5bc077c5ef81",
+          "prev_sha256": ""
+        },
+        {
+          "argv": [
+            "edit",
+            "g.txt"
+          ],
+          "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/ws",
+          "returncode": 0,
+          "stdout": "edited 1 occurrence in g.txt",
+          "stderr": "",
+          "started_at": "2026-12-15T02:23:24.143289+00:00",
+          "duration_ms": 1,
+          "timed_out": false,
+          "stdin": "",
+          "sha256": "b3fd4f6d0daefc719038b6b28991601123a880d2dda1f42ff0d0b4aed7a700e7",
+          "prev_sha256": ""
+        },
+        {
+          "argv": [
+            "sh",
+            "ok.sh"
+          ],
+          "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/ws",
+          "returncode": 0,
+          "stdout": "ok\n",
+          "stderr": "",
+          "started_at": "2026-12-15T02:23:24.143460+00:00",
+          "duration_ms": 3,
+          "timed_out": false,
+          "stdin": "",
+          "sha256": "3a9bbc90aefed62a3583a0f290b6a702ac65693d33ebf9b6e86a5a1a85a545ca",
+          "prev_sha256": ""
+        },
+        {
+          "argv": [
+            "grep",
+            "-rnI",
+            "-E",
+            "--exclude-dir=.git",
+            "--exclude-dir=.venv",
+            "--exclude-dir=venv",
+            "--exclude-dir=target",
+            "--exclude-dir=node_modules",
+            "--exclude-dir=__pycache__",
+            "--exclude-dir=.pytest_cache",
+            "--exclude-dir=.magellan",
+            "--include=*.py",
+            "--include=*.rs",
+            "--include=*.toml",
+            "--include=*.md",
+            "--include=*.json",
+            "--include=*.yaml",
+            "--include=*.yml",
+            "--include=*.sh",
+            "--exclude-dir=tests",
+            "-m",
+            "50",
+            "--",
+            "TWO",
+            "."
+          ],
+          "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-lpuc4yze4ehk/ws",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "",
+          "started_at": "2026-12-15T02:23:24.147252+00:00",
+          "duration_ms": 3,
+          "timed_out": false,
+          "stdin": "",
+          "sha256": "0d034ed3d6fa5ca68d49fbd25f736288ada0183d25a29c6544a7b5456b6e191e",
+          "prev_sha256": ""
+        }
+      ],
+      "host_errors": [],
+      "observation_token_estimate": 797
+    }
+  ],
+  "status": "ok",
+  "totals": {
+    "duration_ms": 36,
+    "k_calls": 7,
+    "receipt_count": 6,
+    "observation_token_estimate": 797,
+    "output_bytes": 45
+  },
+  "snapshot": {
+    "workspace_files": {
+      "f.txt": {
+        "sha256": "ff4bebae5b918eeae9ad25e99951e0690c77d3a8764edf8f805c31f32d904753",
+        "size": 8,
+        "encoding": "utf8",
+        "text": "one\nTWO\n"
+      },
+      "g.txt": {
+        "sha256": "a536732cfc6d708c2a7cf7827f7837d97f24ecef862582eb9d7da2746861150f",
+        "size": 2,
+        "encoding": "utf8",
+        "text": "G\n"
+      },
+      "ok.sh": {
+        "sha256": "75e4387959162f9f89374a4cdc274d92762194964bee78e2e06b94bba8f2a4f7",
+        "size": 24,
+        "encoding": "utf8",
+        "text": "#!/bin/sh\nprintf 'ok\\n'\n"
+      }
+    }
+  }
+}

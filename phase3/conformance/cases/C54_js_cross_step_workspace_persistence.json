@@ -1,0 +1,22 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_cross_step_workspace_persistence",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws"
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "const w = await k.write(\"state.txt\", \"v1\\n\");\nconsole.log(w.ok);"
+    },
+    {
+      "kind": "execute",
+      "source": "const r = await k.read(\"state.txt\");\nconsole.log(r.payload.content.trim());\nconst e = await k.edit(\"state.txt\", {search: \"v1\", replace: \"v2\"});\nconsole.log(e.ok);"
+    }
+  ]
+}

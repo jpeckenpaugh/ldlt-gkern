@@ -1,0 +1,21 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_audit_deliverables",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "notes.txt": "clean notes\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {},
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "const r = await k.audit_deliverables(\".\", {claims: [{command: \"printf gkh-claim-ok\", expected_substring: \"gkh-claim-ok\"}], scan_scope: \"repo\"});\nconsole.log(r.payload.verdict, r.payload.checks.claims.status);"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "multi_step_timeout_already_terminated",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws"
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {
+    "wall_timeout_ms": 1000
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "while (true) {}",
+      "wall_timeout_ms": 400
+    },
+    {
+      "kind": "execute",
+      "source": "console.log(\"after\");"
+    },
+    {
+      "kind": "execute",
+      "source": "await k.status();"
+    }
+  ]
+}

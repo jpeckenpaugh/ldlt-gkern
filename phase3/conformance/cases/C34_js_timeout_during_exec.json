@@ -1,0 +1,23 @@
+{
+  "schema_version": "gkh-codemode-input/1.0",
+  "id": "js_timeout_during_exec",
+  "language": "javascript",
+  "workspace": {
+    "name": "ws",
+    "files": {
+      "a.txt": "hello\n"
+    }
+  },
+  "session": {
+    "session_id": "s1"
+  },
+  "limits": {
+    "wall_timeout_ms": 300
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "source": "await k.exec([\"sh\", \"-c\", \"sleep 5\"], {timeout: 30});\nconsole.log(\"done\");"
+    }
+  ]
+}

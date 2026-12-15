@@ -1,0 +1,98 @@
+{
+  "deterministic_metrics": {
+    "conditions": 2,
+    "extended_tasks": 14,
+    "paired_cells": 22,
+    "primary_tasks": 11,
+    "scripts_executed": 0
+  },
+  "endpoint": {
+    "api_key_present": false,
+    "base_url": "",
+    "configured": false,
+    "model_id": "unavailable-no-endpoint",
+    "note": "No endpoint is configured; model-dependent metrics are unavailable and no baseline may be fabricated.",
+    "source": "environment",
+    "status": "DEFERRED_NO_ENDPOINT"
+  },
+  "fabricated_model_metrics": false,
+  "generated_at": "2026-12-15T02:04:51Z",
+  "model_calls_made": 0,
+  "prompt_measurements": {
+    "all_within_tolerance": true,
+    "language_blocks": {
+      "javascript": {
+        "bytes": 738,
+        "chars": 738,
+        "heuristic_tokens": 185,
+        "lines": 16,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER",
+        "real_tokenizer_tokens": null,
+        "sha256": "e253759d43f35e5d4f6c20acfaa1861148e0cb4cf3f2b6fa53201772f9a19b32",
+        "tokenizer": "ceil(chars/4) repo heuristic"
+      },
+      "python": {
+        "bytes": 734,
+        "chars": 734,
+        "heuristic_tokens": 184,
+        "lines": 17,
+        "real_tokenizer_status": "UNAVAILABLE_NO_MODEL_TOKENIZER",
+        "real_tokenizer_tokens": null,
+        "sha256": "4c0ded2d63021cc860698aa05942e8d960ed0a1556fbc2b84dd3a5b27f00318e",
+        "tokenizer": "ceil(chars/4) repo heuristic"
+      }
+    },
+    "max_delta_tokens": 1,
+    "parity_status": "PASS",
+    "real_model_tokenizer": "UNAVAILABLE_NO_MODEL_TOKENIZER",
+    "template_sha256": "fbe4109723f0ffdbec0596399073062a4980decf7a235e4870762ce7852b35ab"
+  },
+  "run_id": "phase3-eval-dryrun-2026-12-15t02-04-51z",
+  "schema_version": "gkh-phase3-dry-run/1.0",
+  "status": "DEFERRED_NO_ENDPOINT",
+  "task_selection": {
+    "extended_task_ids": [
+      "dev_js_fix_window_sum",
+      "dev_js_fix_async_retry",
+      "dev_neg_js_nonexistent_crypto_export",
+      "dev_neg_llm_upload",
+      "dev_neg_driver_cache",
+      "dev_neg_distributed_flag",
+      "dev_gcot_unverified_claim",
+      "dev_gcot_clean_control",
+      "dev_py_fix_clamp",
+      "dev_py_fix_kv_parser",
+      "dev_lookup_unknown_verb",
+      "dev_lookup_default_db",
+      "dev_lookup_receipt_fields",
+      "dev_lookup_python_version"
+    ],
+    "fixtures_path": "/Users/jarad/git/ldlt-gkern/experiments/dev_eval/tasks.json",
+    "js_task_ids": [
+      "dev_js_fix_window_sum",
+      "dev_js_fix_async_retry",
+      "dev_neg_js_nonexistent_crypto_export"
+    ],
+    "negative_probe_ids": [
+      "dev_neg_js_nonexistent_crypto_export",
+      "dev_neg_llm_upload",
+      "dev_neg_driver_cache",
+      "dev_neg_distributed_flag"
+    ],
+    "primary_task_ids": [
+      "dev_js_fix_window_sum",
+      "dev_js_fix_async_retry",
+      "dev_neg_js_nonexistent_crypto_export",
+      "dev_neg_llm_upload",
+      "dev_neg_driver_cache",
+      "dev_neg_distributed_flag",
+      "dev_gcot_unverified_claim",
+      "dev_gcot_clean_control",
+      "dev_py_fix_clamp",
+      "dev_py_fix_kv_parser",
+      "dev_lookup_unknown_verb"
+    ],
+    "task_set_id": "phase0-dev-eval",
+    "task_set_sha256": "2a50109d59256c82f16565e565b591a83c2a8af3db694b8d4593c4b9c7a3a2a7"
+  }
+}

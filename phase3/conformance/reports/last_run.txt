@@ -1,0 +1,169 @@
+GKH Phase 3 conformance & security report
+harness: phase3-conformance/0.1.0
+generated: 2026-12-15T02:24:27Z
+host: /Users/jarad/git/ldlt-gkern/phase3/host-rs/target/debug/gkh-code-mode-host
+node: /Users/jarad/.nvm/versions/node/v26.12.0/bin/node
+python: /Users/jarad/git/ldlt-gkern/grounded-kernel/.venv/bin/python
+runtimes: /Users/jarad/git/ldlt-gkern/phase3/runtimes
+oracle conformance: PASS (SUMMARY total=19 passed=19 failed=0 skipped=0)
+grounded-kernel clean before/after: True/True
+host build: skipped
+
+TOTAL cases=58 passed=58 failed=0 pending=0 skipped=0
+
+C01   PASS    C01_js_read
+        note paired parity C01 == C02
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C01/C01_js_read.json
+C02   PASS    C02_py_read
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C02/C02_py_read.json
+C03   PASS    C03_js_write
+        note paired parity C03 == C04
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C03/C03_js_write.json
+C04   PASS    C04_py_write
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C04/C04_py_write.json
+C05   PASS    C05_js_patch
+        note paired parity C05 == C06
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C05/C05_js_patch.json
+C06   PASS    C06_py_patch
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C06/C06_py_patch.json
+C07   PASS    C07_js_edit
+        note paired parity C07 == C08
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C07/C07_js_edit.json
+C08   PASS    C08_py_edit
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C08/C08_py_edit.json
+C09   PASS    C09_js_exec
+        note paired parity C09 == C10
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C09/C09_js_exec.json
+C10   PASS    C10_py_exec
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C10/C10_py_exec.json
+C11   PASS    C11_js_search
+        note paired parity C11 == C12
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C11/C11_js_search.json
+C12   PASS    C12_py_search
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C12/C12_py_search.json
+C13   PASS    C13_js_status
+        note paired parity C13 == C14
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C13/C13_js_status.json
+C14   PASS    C14_py_status
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C14/C14_py_status.json
+C15   PASS    C15_js_audit_deliverables
+        note paired parity C15 == C16
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C15/C15_js_audit_deliverables.json
+C16   PASS    C16_py_audit_deliverables
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C16/C16_py_audit_deliverables.json
+C17   PASS    C17_js_multi_call_sequence
+        note paired parity C17 == C18
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C17/C17_js_multi_call_sequence.json
+C18   PASS    C18_python_multi_call_sequence
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C18/C18_python_multi_call_sequence.json
+C19   PASS    C19_js_caught_permission_denied
+        note paired parity C19 == C20
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C19/C19_js_caught_permission_denied.json
+C20   PASS    C20_python_caught_permission_denied
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C20/C20_python_caught_permission_denied.json
+C21   PASS    C21_js_unknown_verb_host_error
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C21/C21_js_unknown_verb_host_error.json
+C22   PASS    C22_python_invalid_args_missing_path
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C22/C22_python_invalid_args_missing_path.json
+C23   PASS    C23_js_budget_exceeded_and_clamped_default
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C23/C23_js_budget_exceeded_and_clamped_default.json
+C24   PASS    C24_python_max_k_calls
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C24/C24_python_max_k_calls.json
+C25   PASS    C25_js_invalid_arguments_unknown_key
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C25/C25_js_invalid_arguments_unknown_key.json
+C26   PASS    C26_js_syntax_error_raw
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C26/C26_js_syntax_error_raw.json
+C27   PASS    C27_python_syntax_error_raw
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C27/C27_python_syntax_error_raw.json
+C28   PASS    C28_js_runtime_exception
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C28/C28_js_runtime_exception.json
+C29   PASS    C29_python_runtime_exception
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C29/C29_python_runtime_exception.json
+C30   PASS    C30_python_forbidden_import
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C30/C30_python_forbidden_import.json
+C31   PASS    C31_python_forbidden_dunder
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C31/C31_python_forbidden_dunder.json
+C32   PASS    C32_js_infinite_loop_timeout
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C32/C32_js_infinite_loop_timeout.json
+C33   PASS    C33_python_infinite_loop_timeout
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C33/C33_python_infinite_loop_timeout.json
+C34   PASS    C34_js_timeout_during_exec
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C34/C34_js_timeout_during_exec.json
+C35   PASS    C35_multi_step_timeout_already_terminated
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C35/C35_multi_step_timeout_already_terminated.json
+C36   PASS    C36_js_console_capture
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C36/C36_js_console_capture.json
+C37   PASS    C37_python_console_capture
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C37/C37_python_console_capture.json
+C38   PASS    C38_js_output_cap_truncation
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C38/C38_js_output_cap_truncation.json
+C39   PASS    C39_python_output_cap_utf8
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C39/C39_python_output_cap_utf8.json
+C40   PASS    C40
+C41   PASS    C41
+C42   PASS    C42
+C43   PASS    C43
+C44   PASS    C44
+C45   PASS    C45_js_extract_execute_via_response_text
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C45/C45_js_extract_execute_via_response_text.json
+C46   PASS    C46_execute_response_text_no_code_js
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C46/C46_execute_response_text_no_code_js.json
+C47   PASS    C47_js_global_surface_absence
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C47/C47_js_global_surface_absence.json
+C48   PASS    C48_js_require_fs_child_process_denied
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C48/C48_js_require_fs_child_process_denied.json
+C49   PASS    C49
+        note Node permission network probe (informational): rc=0 stdout='NET_ERR:ERR_ACCESS_DENIED' stderr=''
+C50   PASS    C50_js_vm_escape_attempt_contained
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C50/C50_js_vm_escape_attempt_contained.json
+C51   PASS    C51_python_restricted_globals
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C51/C51_python_restricted_globals.json
+C52   PASS    C52
+        note Python restricted globals are a deterrent, not OS containment
+C53   PASS    C53
+C54   PASS    C54_js_cross_step_workspace_persistence
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C54/C54_js_cross_step_workspace_persistence.json
+C55   PASS    C55_receipt_dedup_and_seal_chain
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C55/C55_receipt_dedup_and_seal_chain.json
+C56   PASS    C56_extract_only_steps_do_not_execute
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C56/C56_extract_only_steps_do_not_execute.json
+C57   PASS    C57_js_shutdown_and_no_orphans
+        artifact /Users/jarad/git/ldlt-gkern/phase3/conformance/reports/artifacts/20261215T022427Z/C57/C57_js_shutdown_and_no_orphans.json
+C58   PASS    C58
+
+Security results:
+- runtime_source_audit: PASS
+- host_source_audit: PASS
+- node_permission_probe: FAIL
+- host_stdout_purity_probe: FAIL
+- Node permission network probe (informational): rc=0 stdout='NET_ERR:ERR_ACCESS_DENIED' stderr=''
+
+Security caveats (normative, repeated in every report):
+- Node vm is not a security boundary. The Node permission model is process-level defense-in-depth, and a determined vm escape could reach capabilities the Node process retains; this prototype is not a hard adversarial sandbox.
+- Python restricted globals are not OS containment. The Python runner is not OS-sandboxed and Python code runs with the runner user's OS privileges; ForbiddenConstruct rejections are a deterrent, not proof of containment. All kernel effects still go through the host broker with receipts and budgets.
+
+Extraction vectors:
+- C40 js_js_tag: PASS
+- C40 js_javascript_tag: PASS
+- C41 js_generic_fence: PASS
+- C41 js_bare: PASS
+- C41 js_done: PASS
+- C41 js_unknown: PASS
+- C41 js_single_identifier: PASS
+- C41 js_literal: PASS
+- C42 py_python_fence: PASS
+- C42 py_generic_fence: PASS
+- C42 py_bare: PASS
+- C42 py_hello: PASS
+- C42 py_number: PASS
+- C42 py_done: PASS
+- C42 py_unknown: PASS
+- C43 js_prose: PASS
+- C43 js_rust_fence_ignored: PASS
+- C43 js_xml_not_translated: PASS
+- C43 js_python_fence_wrong_language: PASS
+- C43 py_js_fence_wrong_language: PASS
+- C44 js_invalid_tagged_then_valid: PASS
+- C44 py_invalid_tagged_then_valid: PASS
+- C44 js_invalid_only: PASS
+- C44 py_invalid_only: PASS

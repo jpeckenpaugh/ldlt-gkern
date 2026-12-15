@@ -1,0 +1,119 @@
+{
+  "schema_version": "gkh-codemode-result/1.0",
+  "scenario_id": "py_patch",
+  "language": "python",
+  "runtime": {
+    "kind": "python",
+    "version": "3.15.0",
+    "permission_model": false,
+    "flags": [
+      "-I",
+      "-B",
+      "/Users/jarad/git/ldlt-gkern/phase3/runtimes/python_runner.py"
+    ]
+  },
+  "session": {
+    "workspace_name": "ws",
+    "session_id": "s1"
+  },
+  "steps": [
+    {
+      "kind": "execute",
+      "status": "ok",
+      "error": null,
+      "extraction": null,
+      "source_executed": "r = k.patch(\"f.txt\", \"beta\", \"BETA\")\nprint(r.payload.patched, r.payload.occurrences_found)",
+      "timed_out": false,
+      "killed": false,
+      "duration_ms": 0,
+      "console": [
+        {
+          "stream": "stdout",
+          "text": "True 1\n"
+        }
+      ],
+      "stdout": "True 1\n",
+      "stderr": "",
+      "output_bytes": 7,
+      "output_truncated": false,
+      "call_count": 1,
+      "responses": [
+        {
+          "verb": "patch",
+          "payload": {
+            "path": "f.txt",
+            "patched": true,
+            "occurrences_found": 1
+          },
+          "token_estimate": 14,
+          "estimate_method": "len(json.dumps(payload)) // 4 — heuristic chars-to-tokens estimate",
+          "budget": 400,
+          "truncated": false,
+          "provenance": {
+            "commands": [
+              {
+                "argv": [
+                  "patch",
+                  "f.txt"
+                ],
+                "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-bd63xi5vutf6/ws",
+                "returncode": 0,
+                "stdout": "patched 1 occurrence in f.txt",
+                "stderr": "",
+                "started_at": "2026-12-15T02:23:21.091683+00:00",
+                "duration_ms": 1,
+                "timed_out": false,
+                "stdin": "",
+                "sha256": "",
+                "prev_sha256": ""
+              }
+            ],
+            "timestamp": "2026-12-15T02:23:21.091693+00:00",
+            "dbs": {
+              "atheneum": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-bd63xi5vutf6/missing_atheneum.db"
+            },
+            "git_head": null
+          }
+        }
+      ],
+      "receipts": [
+        {
+          "argv": [
+            "patch",
+            "f.txt"
+          ],
+          "cwd": "/private/var/folders/_x/sxrc5jfs0jj6m_vw61z5q2jc0000gn/T/gkh-codemode-bd63xi5vutf6/ws",
+          "returncode": 0,
+          "stdout": "patched 1 occurrence in f.txt",
+          "stderr": "",
+          "started_at": "2026-12-15T02:23:21.091683+00:00",
+          "duration_ms": 1,
+          "timed_out": false,
+          "stdin": "",
+          "sha256": "a084d1d3f22fee0fcafcd5d673d7bd33cad48164d6be47cc3d9b6bce3044ad4c",
+          "prev_sha256": ""
+        }
+      ],
+      "host_errors": [],
+      "observation_token_estimate": 14
+    }
+  ],
+  "status": "ok",
+  "totals": {
+    "duration_ms": 27,
+    "k_calls": 1,
+    "receipt_count": 1,
+    "observation_token_estimate": 14,
+    "output_bytes": 7
+  },
+  "snapshot": {
+    "workspace_files": {
+      "f.txt": {
+        "sha256": "69726aa4696684f51191101c90b115e8cf6e01d6339e158d01b69ca692562fbf",
+        "size": 11,
+        "encoding": "utf8",
+        "text": "alpha\nBETA\n"
+      }
+    }
+  }
+}
